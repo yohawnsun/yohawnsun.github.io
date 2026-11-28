@@ -263,6 +263,11 @@ h1 {
   gap:15px;
 }
 
+.add-person-main {
+  width:100%;
+  margin:0 0 15px;
+}
+
 .person-card {
   background:var(--surface);
   border:1px solid var(--line);
@@ -472,6 +477,25 @@ h1 {
   margin:8px auto 17px;
   max-width:260px;
 }
+
+
+.data-tools {
+  margin-top:30px;
+  padding:19px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:19px;
+  box-shadow:var(--shadow);
+}
+.data-tools-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.data-tools-kicker { color:var(--green); font-size:9px; font-weight:800; letter-spacing:.14em; margin-bottom:5px; }
+.data-tools h2 { margin:0; font-size:17px; letter-spacing:-.03em; }
+.data-tools-icon { display:grid; place-items:center; width:36px; height:36px; border-radius:12px; background:#f0f5f1; color:var(--green); font-size:20px; }
+.data-tools p { color:var(--muted); font-size:12px; line-height:1.5; margin:11px 0 15px; }
+.data-tools-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.data-tools-actions button { min-height:40px; }
+.data-tools-note { color:var(--muted); font-size:10px; line-height:1.45; margin-top:13px; }
+@media (max-width:420px) { .data-tools-actions { flex-direction:column; } .data-tools-actions button { width:100%; } }
 
 footer {
   text-align:center;
@@ -706,7 +730,26 @@ footer {
       <span class="person-count" id="personCount">0 personer</span>
     </div>
 
+    <button class="primary-btn add-person-main" id="addPersonMainBtn" type="button">+ Lägg till person</button>
     <div id="people" class="people"></div>
+
+    <section class="data-tools" aria-labelledby="dataToolsTitle">
+      <div class="data-tools-head">
+        <div>
+          <div class="data-tools-kicker">YOUR DATA</div>
+          <h2 id="dataToolsTitle">Spara och exportera</h2>
+        </div>
+        <span class="data-tools-icon" aria-hidden="true">↗</span>
+      </div>
+      <p>Gör en säkerhetskopia av personer, julklappar och bilder. Du kan också exportera listan till Excel.</p>
+      <div class="data-tools-actions">
+        <button class="primary-btn" id="exportBackupBtn" type="button">Ladda ner backup</button>
+        <button class="secondary-btn" id="importBackupBtn" type="button">Återställ backup</button>
+        <button class="secondary-btn" id="exportCsvBtn" type="button">Exportera CSV</button>
+      </div>
+      <input id="importBackupFile" type="file" accept=".json,application/json" hidden>
+      <div class="data-tools-note">Backupen innehåller även bilder och kan användas för att flytta informationen till en annan enhet.</div>
+    </section>
   </main>
 
   <footer>
@@ -977,19 +1020,10 @@ async function render() {
         <div class="empty-icon">🎄</div>
         <div class="empty-title">Dags att börja julklappshandeln?</div>
         <div class="empty-text">Lägg till en person och börja samla julklapparna på ett ställe.</div>
-        <button class="primary-btn" data-action="add-person">+ Lägg till person</button>
       </div>
     `;
     return;
   }
-
-  const addButton = document.createElement('button');
-  addButton.className = 'primary-btn';
-  addButton.style.width = '100%';
-  addButton.style.marginBottom = '2px';
-  addButton.textContent = '+ Lägg till person';
-  addButton.dataset.action = 'add-person';
-  container.append(addButton);
 
   for (const person of people) {
     const personGifts = gifts.filter(gift => gift.personId === person.id);
@@ -1187,6 +1221,142 @@ $('giftForm').addEventListener('submit',async e => {
     toast('Kunde inte spara julklappen');
   }
 });
+
+
+// Data export and restore
+function blobToDataUrl(blob) {
+  if (!blob) return Promise.resolve(null);
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error || new Error('Kunde inte läsa en bild'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+function dataUrlToBlob(dataUrl) {
+  if (!dataUrl) return null;
+  if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) throw new Error('Ogiltigt bildformat i backupen');
+  const parts = dataUrl.split(',');
+  const match = parts[0].match(/^data:([^;]+);base64$/);
+  if (!match) throw new Error('Ogiltig bilddata i backupen');
+  const binary = atob(parts[1]);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], { type: match[1] });
+}
+
+function downloadFile(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+function dateStamp() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+async function exportBackup() {
+  const [people, gifts] = await Promise.all([getAll('people'), getAll('gifts')]);
+  const backup = {
+    format: 'surmi-christmas-backup',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    people: await Promise.all(people.map(async person => ({ ...person, image: await blobToDataUrl(person.image) }))),
+    gifts: await Promise.all(gifts.map(async gift => ({ ...gift, image: await blobToDataUrl(gift.image) })))
+  };
+  const blob = new Blob([JSON.stringify(backup)], { type:'application/json;charset=utf-8' });
+  downloadFile(blob, `surmi-christmas-backup-${dateStamp()}.json`);
+  toast(`Backup skapad (${people.length} personer, ${gifts.length} julklappar)`);
+}
+
+function restoreBackupData(people, gifts) {
+  return new Promise((resolve,reject) => {
+    const tx = db.transaction(['people','gifts'], 'readwrite');
+    const peopleStore = tx.objectStore('people');
+    const giftsStore = tx.objectStore('gifts');
+    peopleStore.clear();
+    giftsStore.clear();
+    for (const person of people) peopleStore.put(person);
+    for (const gift of gifts) giftsStore.put(gift);
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error || new Error('Kunde inte återställa backupen'));
+    tx.onabort = () => reject(tx.error || new Error('Återställningen avbröts'));
+  });
+}
+
+async function importBackup(file) {
+  const text = await file.text();
+  const backup = JSON.parse(text);
+  if (backup?.format !== 'surmi-christmas-backup' || backup?.version !== 1 || !Array.isArray(backup.people) || !Array.isArray(backup.gifts)) {
+    throw new Error('Filen känns inte igen som en SURMI Christmas-backup');
+  }
+  const people = backup.people.map(person => {
+    if (!person || typeof person.id !== 'string' || typeof person.name !== 'string') throw new Error('Backupen innehåller en ogiltig person');
+    return { ...person, image: dataUrlToBlob(person.image) };
+  });
+  const personIds = new Set(people.map(person => person.id));
+  const gifts = backup.gifts.map(gift => {
+    if (!gift || typeof gift.id !== 'string' || typeof gift.personId !== 'string' || !personIds.has(gift.personId) || typeof gift.name !== 'string') throw new Error('Backupen innehåller en ogiltig julklapp eller personkoppling');
+    return { ...gift, image: dataUrlToBlob(gift.image) };
+  });
+  if (!confirm(`Återställa backupen?
+
+${people.length} personer och ${gifts.length} julklappar kommer att läsas in.
+
+Nuvarande innehåll ersätts helt.`)) return;
+  await restoreBackupData(people, gifts);
+  await render();
+  toast('Backupen har återställts');
+}
+
+function csvCell(value) {
+  const text = String(value ?? '');
+  return `"${text.replace(/"/g,'""')}"`;
+}
+
+async function exportCsv() {
+  const [people, gifts] = await Promise.all([getAll('people'), getAll('gifts')]);
+  const peopleById = new Map(people.map(person => [person.id, person]));
+  const totals = new Map();
+  for (const gift of gifts) totals.set(gift.personId, (totals.get(gift.personId) || 0) + (Number(gift.price) || 0));
+  const rows = [['Person','Julklapp','Kostnad (kr)','Produktlänk','Personens total (kr)']];
+  for (const person of people) {
+    const personGifts = gifts.filter(gift => gift.personId === person.id);
+    if (!personGifts.length) rows.push([person.name,'','','',totals.get(person.id) || 0]);
+    for (const gift of personGifts) rows.push([person.name,gift.name,Number(gift.price) || 0,gift.url || '',totals.get(person.id) || 0]);
+  }
+  // Include any orphaned gift rows rather than silently dropping data.
+  for (const gift of gifts.filter(gift => !peopleById.has(gift.personId))) rows.push(['(Okänd person)',gift.name,Number(gift.price) || 0,gift.url || '',Number(gift.price) || 0]);
+  const csv = '\uFEFF' + rows.map(row => row.map(csvCell).join(';')).join('\r\n');
+  downloadFile(new Blob([csv], { type:'text/csv;charset=utf-8' }), `surmi-christmas-${dateStamp()}.csv`);
+  toast('CSV-filen har skapats');
+}
+
+$('exportBackupBtn').addEventListener('click', async () => {
+  try { await exportBackup(); } catch (err) { console.error(err); toast('Kunde inte skapa backup'); }
+});
+$('importBackupBtn').addEventListener('click', () => $('importBackupFile').click());
+$('importBackupFile').addEventListener('change', async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try { await importBackup(file); }
+  catch (err) { console.error(err); alert(err.message || 'Kunde inte läsa backupfilen'); }
+  finally { e.target.value = ''; }
+});
+$('exportCsvBtn').addEventListener('click', async () => {
+  try { await exportCsv(); } catch (err) { console.error(err); toast('Kunde inte exportera CSV'); }
+});
+
+// Main add-person action (always visible, regardless of the people list state)
+$('addPersonMainBtn').addEventListener('click', () => openPersonModal());
 
 // Click actions
 $('people').addEventListener('click',async e => {
