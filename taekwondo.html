@@ -5,474 +5,720 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>Taekwon-Do – Graderingsträning</title>
+<title>Taekwon-Do – Träna & lär</title>
+
 <style>
 :root {
   --ink: #101827;
   --accent: #ff4d6a;
   --bg: #f3f5f8;
-  --muted: #6b7280;
-  --green: #16865b;
-  --red: #d94b5b;
+  --muted: #687386;
+  --green: #23845b;
+  --yellow: #d99a20;
 }
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
+
 header {
   background: var(--ink);
   color: white;
-  padding: 24px 20px 28px;
-  border-radius: 0 0 25px 25px;
+  padding: 22px 20px;
 }
-.topline {
-  color: #ff9aaa;
-  font-size: 12px;
-  letter-spacing: 2px;
+
+.header-inner {
+  max-width: 650px;
+  margin: auto;
+}
+
+.brand {
+  font-size: 13px;
   font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--accent);
 }
-h1 { margin: 8px 0 5px; font-size: 27px; }
-header p { margin: 0; color: #cbd2df; font-size: 14px; }
-main { max-width: 560px; margin: auto; padding: 20px 16px 40px; }
+
+header h1 {
+  margin: 8px 0 3px;
+  font-size: 25px;
+}
+
+header p {
+  margin: 0;
+  color: #b9c1cf;
+  font-size: 14px;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 22px 16px 40px;
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 18px;
 }
+
 .stat {
   background: white;
-  border-radius: 14px;
+  border-radius: 13px;
   padding: 13px 8px;
   text-align: center;
 }
-.stat strong { display: block; font-size: 23px; }
-.stat span { font-size: 11px; color: var(--muted); }
+
+.stat strong {
+  display: block;
+  font-size: 23px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .progress-track {
   height: 7px;
   background: #dfe3e9;
-  border-radius: 20px;
+  border-radius: 10px;
   overflow: hidden;
-  margin: 8px 0 20px;
+  margin-bottom: 20px;
 }
-.progress-fill {
+
+.progress-bar {
   height: 100%;
-  width: 0%;
-  background: var(--accent);
-  transition: width .2s;
+  width: 0;
+  background: var(--green);
+  transition: width .25s;
 }
-.meta {
+
+.card-info {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
   color: var(--muted);
   font-size: 13px;
-  margin-bottom: 12px;
 }
-.card-wrap { perspective: 1000px; }
+
 .card {
-  min-height: 300px;
-  width: 100%;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-  text-align: left;
   perspective: 1000px;
+  min-height: 290px;
+  cursor: pointer;
+  margin-bottom: 16px;
 }
+
 .card-inner {
   position: relative;
-  min-height: 300px;
+  min-height: 290px;
+  transition: transform .5s;
   transform-style: preserve-3d;
-  transition: transform .45s;
 }
-.card.flipped .card-inner { transform: rotateY(180deg); }
-.face {
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
   position: absolute;
   inset: 0;
-  min-height: 300px;
-  padding: 27px 24px;
-  border-radius: 22px;
+  min-height: 290px;
+  padding: 28px 23px;
+  border-radius: 19px;
+  background: white;
+  box-shadow: 0 5px 22px rgba(16,24,39,.08);
   backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  box-shadow: 0 8px 24px rgba(16,24,39,.08);
 }
-.front { background: white; }
-.back {
+
+.card-back {
+  transform: rotateY(180deg);
   background: var(--ink);
   color: white;
-  transform: rotateY(180deg);
 }
+
 .card-label {
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 2px;
   color: var(--accent);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
-.question {
+
+.card-question {
   font-size: 23px;
   line-height: 1.35;
   font-weight: 750;
-}
-.answer {
-  font-size: 18px;
-  line-height: 1.5;
   white-space: pre-line;
 }
-.hint {
-  font-size: 13px;
-  margin-top: 25px;
+
+.card-answer {
+  font-size: 19px;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.tap-hint {
+  margin-top: 24px;
+  font-size: 12px;
   color: var(--muted);
 }
-.back .hint { color: #aeb8c9; }
+
+.card-back .tap-hint {
+  color: #aab4c3;
+}
+
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin-top: 17px;
+  margin-bottom: 14px;
 }
-button.action, button.secondary {
+
+button {
   border: 0;
-  border-radius: 13px;
-  padding: 15px 10px;
+  border-radius: 12px;
+  padding: 15px 12px;
   font-size: 15px;
   font-weight: 750;
   cursor: pointer;
+  font-family: inherit;
+  transition: transform .1s, opacity .1s;
 }
-.know { background: #dff4e9; color: #116b48; }
-.practice { background: #ffe6e9; color: #b52e43; }
-button:disabled { opacity: .4; cursor: default; }
-.tools {
+
+button:active {
+  transform: scale(.98);
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.btn-green {
+  background: #dff3e9;
+  color: #176a48;
+}
+
+.btn-yellow {
+  background: #fff0cf;
+  color: #865b0b;
+}
+
+.secondary-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 9px;
-  margin-top: 17px;
+  margin-top: 20px;
 }
-.secondary {
+
+.secondary-actions button {
   background: white;
   color: var(--ink);
-  border: 1px solid #e1e5eb !important;
-  font-size: 13px !important;
+  border: 1px solid #e0e4eb;
+  font-size: 13px;
+  padding: 12px 8px;
 }
-.secondary.active {
+
+.secondary-actions button.active {
   background: var(--ink);
   color: white;
 }
-.note {
+
+.restart-actions {
+  margin-top: 9px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.restart-actions button {
+  background: transparent;
   color: var(--muted);
   font-size: 12px;
-  line-height: 1.5;
-  margin: 20px 2px;
+  padding: 11px 5px;
 }
+
 .done {
   display: none;
   background: white;
-  border-radius: 20px;
-  padding: 30px 20px;
+  border-radius: 18px;
+  padding: 35px 20px;
   text-align: center;
 }
-.done h2 { margin-top: 0; }
-.done p { color: var(--muted); line-height: 1.5; }
-.done button { margin-top: 10px; }
-@media (max-width: 380px) {
-  .question { font-size: 21px; }
-  .answer { font-size: 16px; }
+
+.done h2 {
+  margin-top: 0;
+}
+
+.done p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.done button {
+  background: var(--ink);
+  color: white;
+  margin-top: 10px;
+}
+
+@media (max-width: 420px) {
+  main {
+    padding: 17px 13px 30px;
+  }
+
+  .card-question {
+    font-size: 21px;
+  }
+
+  .card-answer {
+    font-size: 17px;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="topline">SURMISE · TRAINING</div>
-  <h1>Taekwon-Do</h1>
-  <p>Graderingsträning · Ett kort i taget</p>
+  <div class="header-inner">
+    <div class="brand">SURMISE TRAINING</div>
+    <h1>Taekwon-Do</h1>
+    <p>Träna, repetera och lär dig inför graderingen</p>
+  </div>
 </header>
 
 <main>
-  <section class="stats">
-    <div class="stat"><strong id="known">0</strong><span>Kunde</span></div>
-    <div class="stat"><strong id="practice">0</strong><span>Träna mer</span></div>
-    <div class="stat"><strong id="remaining">27</strong><span>Kvar</span></div>
-  </section>
 
-  <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+  <div class="stats">
+    <div class="stat">
+      <strong id="knownCount">0</strong>
+      <span>Kunde</span>
+    </div>
+    <div class="stat">
+      <strong id="hardCount">0</strong>
+      <span>Träna mer</span>
+    </div>
+    <div class="stat">
+      <strong id="remainingCount">28</strong>
+      <span>Kvar</span>
+    </div>
+  </div>
 
-  <section id="training">
-    <div class="meta">
-      <span id="modeLabel">Alla frågor</span>
-      <span id="counter">Fråga 1 av 27</span>
+  <div class="progress-track">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div id="training">
+
+    <div class="card-info">
+      <span id="questionNumber">Fråga 1 av 28</span>
+      <span id="questionStatus"></span>
     </div>
 
-    <div class="card-wrap">
-      <button class="card" id="card" type="button" aria-label="Vänd kortet för att visa svaret">
-        <div class="card-inner">
-          <div class="face front">
-            <div class="card-label">FRÅGA</div>
-            <div class="question" id="question"></div>
-            <div class="hint">Tryck på kortet för att visa svaret</div>
-          </div>
-          <div class="face back">
-            <div class="card-label">SVAR</div>
-            <div class="answer" id="answer"></div>
-            <div class="hint">Tryck igen för att vända tillbaka</div>
-          </div>
+    <div class="card" id="card" onclick="flipCard()">
+      <div class="card-inner">
+
+        <div class="card-face card-front">
+          <div class="card-label">Fråga</div>
+          <div class="card-question" id="questionText"></div>
+          <div class="tap-hint">Tryck på kortet för att visa svaret</div>
         </div>
-      </button>
+
+        <div class="card-face card-back">
+          <div class="card-label">Svar</div>
+          <div class="card-answer" id="answerText"></div>
+          <div class="tap-hint">Tryck på kortet för att vända tillbaka</div>
+        </div>
+
+      </div>
     </div>
 
     <div class="actions">
-      <button class="action know" id="know">✓ Kunde</button>
-      <button class="action practice" id="need">↻ Träna mer</button>
+      <button class="btn-green" onclick="markQuestion('known')">
+        ✓ Kunde
+      </button>
+      <button class="btn-yellow" onclick="markQuestion('hard')">
+        ↻ Träna mer
+      </button>
     </div>
 
-    <div class="tools">
-      <button class="secondary" id="shuffle">⇄ Blanda frågor</button>
-      <button class="secondary" id="difficult">Visa svåra frågor</button>
-      <button class="secondary" id="restart">↺ Börja om</button>
-      <button class="secondary" id="reset">Rensa resultat</button>
+    <div class="secondary-actions">
+      <button onclick="shuffleQuestions()">Blanda frågor</button>
+      <button id="hardFilterButton" onclick="toggleHardFilter()">Visa svåra frågor</button>
     </div>
-  </section>
 
-  <section class="done" id="done">
-    <h2 id="doneTitle">Bra jobbat!</h2>
+    <div class="restart-actions">
+      <button onclick="restartTraining()">Börja om</button>
+      <button onclick="clearResults()">Rensa resultat</button>
+    </div>
+
+  </div>
+
+  <div class="done" id="done">
+    <h2>🎉 Bra jobbat!</h2>
     <p id="doneText"></p>
-    <button class="secondary" id="again">Träna igen</button>
-  </section>
+    <button onclick="restartTraining()">Träna igen</button>
+  </div>
 
-  <p class="note">
-    Tips: Läs frågan högt, försök svara själv och vänd sedan kortet.
-    Markera om svaret satt eller behöver tränas mer.
-    Resultatet sparas automatiskt på den här enheten.
-  </p>
 </main>
 
 <script>
 const questions = [
-  ["Vilket år grundades Taekwon-Do och av vem?",
-   "General Choi Hong Hi grundade Taekwon-Do den 11 april 1955."],
 
-  ["När grundades ITF?",
-   "Den 22 mars 1966."],
+  [
+    "Vilket år grundades Taekwon-do?\nOch vem?",
+    "General CHOI HONG HI\nDen 11:e april 1955."
+  ],
 
-  ["Vad heter Taekwon-Do-dräkten?",
-   "Do-Bok."],
+  [
+    "När skapades ITF?",
+    "1966 – 22 mars"
+  ],
 
-  ["Vad kallas träningslokalen?",
-   "Do-Jang."],
+  [
+    "Vad heter er dräkt?",
+    "Do-Bok"
+  ],
 
-  ["Vad betyder Taekwon-Do?",
-   "Tae = fot\nKwon = hand\nDo = levnadssätt / livsstil."],
+  [
+    "Vad heter er träningslokal",
+    "Do-Jang"
+  ],
 
-  ["Vad är Taekwon-Dos yttersta mål?",
-   "Att eliminera slagsmål och skapa en mer fredlig värld."],
+  [
+    "Vad betyder Taekwon-do?",
+    "Tae=  Fot\nkwon= Hand\nDo = Livsstil"
+  ],
 
-  ["Hur ska Taekwon-Do bidra till att eliminera slagsmål?",
-   "Genom att hindra den starkes förtryck av den svage.\n\nDet bygger på styrka grundad i mänsklighet, rättvisa, moral, visdom och tro."],
+  [
+    "Yttersta meningen med Taekwon-do?",
+    "Eliminera strid och skapa fredligare värld"
+  ],
 
-  ["Vilka är Taekwon-Dos fem grundläggande mål?",
-   "Artighet – integritet/ärlighet – uthållighet – självkontroll – okuvlig anda.\n\nArtighet: visa respekt.\nIntegritet: skilja rätt från fel.\nUthållighet: aldrig ge upp.\nSjälvkontroll: kontrollera sig själv.\nOkuvlig anda: stå upp för det man tror på."],
+  [
+    "Hur eliminerar man strid?",
+    "Avskräcka den starkes förtryck av den svaga.\nDet byggs på en styrka grundat på:\nHumanitet\nRättvisa\nMoral\nVishet\nTro"
+  ],
 
-  ["Vad betyder Tul?",
-   "Mönster."],
+  [
+    "Målet med taekwon-do?",
+    "Att uppnå\nArtighet (respekt mot tränare, kamrater)\nÄrlighet, (Fuska ej)\nUthållighet (Ge aldrig upp)\nSjälvkontroll (bli inte arg utan var lugn, skada aldrig ngn)\nOkuvlig anda. (Stå upp för det som är rätt, visa på mod)"
+  ],
 
-  ["Vad utvecklar träning av Tul?",
-   "Smidighet, elegans, balans och koordination."],
+  [
+    "Vad är tull?",
+    "Mönster"
+  ],
 
-  ["Hur många Tul finns det?",
-   "24 stycken."],
+  [
+    "Vad utvecklar tull",
+    "Vighet\nGrace\nbalans\nkoordination"
+  ],
 
-  ["Vad består en Tul av?",
-   "Anfalls- och försvarstekniker i en bestämd och logisk ordning."],
+  [
+    "Hur många mönster finns det?",
+    "24st"
+  ],
 
-  ["Hur många steg har 4-riktningsslaget?",
-   "14 steg."],
+  [
+    "Vad består tull av?",
+    "Anfalls- och försvarstekniker som utförs i en bestämd/logisk ordning"
+  ],
 
-  ["Hur många steg har 4-riktningsblockeringen?",
-   "16 steg."],
+  [
+    "Hur många steg är det i 4 riktningsslag?",
+    "14"
+  ],
 
-  ["Hur många steg har Chon-Ji Tul?",
-   "19 steg."],
+  [
+    "Hur många steg är det i 4 riktningsblock?",
+    "16"
+  ],
 
-  ["Hur många steg har Dan-Gun Tul?",
-   "21 steg."],
+  [
+    "Hur många steg Chon-Ji (tul)",
+    "19"
+  ],
 
-  ["Hur många steg har Do-San Tul?",
- "24 steg."],
+  [
+    "Hur många steg Dan-Gun Tul?",
+    "21"
+  ],
 
-  ["Vad utvecklar sparring?",
-   "Ödmjukhet, mod, uppmärksamhet, precision, smidighet och självkontroll."],
+  [
+    "Hur många steg har Do-San Tul?",
+    "24 steg."
+  ],
 
-  ["Hur många gup-grader finns det, exklusive svartbälten?",
-   "10 stycken."],
+  [
+    "Vad utvecklar sparring",
+    "Ödmjukhet,\nmod\nVakenhet\nprecision\nflexibilitet\nSjälvkontroll"
+  ],
 
-  ["Vilka färger finns på bältena?",
-   "Vitt, gult, grönt, blått och rött."],
+  [
+    "Hur många gup/grader finns det? (ej svarta med)",
+    "10"
+  ],
 
-  ["Hur många Dan-grader finns det?",
-   "9 stycken."],
+  [
+    "Vilka färger?",
+    "Vit, Gul, Grön, Blå, Röd"
+  ],
 
-  ["Vad utvecklar grundträningen?",
-   "Noggrannhet. Den lär oss metod, mening och princip."],
+  [
+    "Hur många svarta?",
+    "9"
+  ],
 
-  ["Vad skiljer Taekwon-Do från andra kampsporter?",
-   "Namnen på saker, teknikerna, metoderna och filosofin."],
+  [
+    "Vad utvecklar grundträningen",
+    "Exakthet! (Christer gillar detta ordet) och lär ut metoden, meningen och principen"
+  ],
 
-  ["Vilka fem delar ingår i Taekwon-Do-eden?",
-   "1. Jag ska alltid följa Taekwon-Dos regler.\n2. Jag ska alltid respektera instruktörer och äldre elever.\n3. Jag ska aldrig missbruka Taekwon-Do.\n4. Jag ska vara en förespråkare för frihet och rättvisa.\n5. Jag ska hjälpa till att bygga en mer fredlig värld."],
+  [
+    "Hur skiljer sig Taekwon-do mot andra kampsporter?",
+    "Namn på saker, tekniker, metoder, filisofi"
+  ],
 
-  ["Vad är självförsvar?",
-   "Försvar mot ett plötsligt angrepp."],
+  [
+    "Taekwon-dos ed",
+    "Jag ska alltid följa Taekwondos regler.\nJag ska alltid respektera instruktörer och seniorelever.\nJag ska aldrig missbruka Taekwondo.\nJag ska bli en förespråkare för frihet och rättvisa.\nJag ska hjälpa till att bygga en fredligare värld"
+  ],
 
-  ["Beskriv gående ställning (Walking stance).",
-   "Längd: 1,5 axelbredder, häl till häl.\nVikt: 50/50.\nBredd: axelbredd."],
+  [
+    "Vad är självförsvar?",
+    "Försvar mot plötslig attack"
+  ],
 
-  ["Beskriv sittande ställning (Sitting stance).",
-   "Längd: fötterna sida vid sida.\nVikt: 50/50.\nBredd: 1,5–2 axelbredder, mätt från mitten av foten till mitten av foten.\n\nKontrollera måttet med instruktören."],
+  [
+    "Hur står du i walking stance? Avstånd, viktfördelning, bredd?",
+    "Avstånd: en och en halv axelbredd, häl till häl\nVikt: 50 / 50\nBredd: axelbrett"
+  ],
 
-  ["Beskriv L-ställning (L-stance).",
-   "Längd: 1,5 axelbredder, häl till häl.\nVikt: 70 % på bakre benet och 30 % på främre.\nBredd: ganska smal."]
+  [
+    "Hur står du i sitting stance? Avstånd, viktfördelning, bredd?",
+    "Avstånd: inget du står med fötterna bredvid\nVikt: 50 / 50\nBredd: 1,5- 2 axelbredd?, mitten fot till mitten fot"
+  ],
+
+  [
+    "Hur står du i L-stance? Avstånd, viktfördelning, bredd?",
+    "Avstånd: en och en halv axelbredd, häl till häl\nVikt: 70 bak 30 fram\nBredd: lite bara"
+  ]
+
 ];
 
 const STORAGE_KEY = "taekwondo-training-v1";
-let saved = {};
-try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
-catch(e) { saved = {}; }
 
+let saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 let order = questions.map((_, i) => i);
-let index = 0;
-let difficultOnly = false;
-let flipped = false;
-
-const $ = id => document.getElementById(id);
+let currentIndex = 0;
+let showingHardOnly = false;
 
 function save() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
 }
 
-function counts() {
-  let known = 0, practice = 0;
-  Object.values(saved).forEach(v => {
-    if (v === "known") known++;
-    if (v === "practice") practice++;
-  });
-  return { known, practice, done: known + practice };
+function getCounts() {
+  const values = Object.values(saved);
+
+  return {
+    known: values.filter(v => v === "known").length,
+    hard: values.filter(v => v === "hard").length,
+    total: questions.length
+  };
 }
 
 function updateStats() {
-  const c = counts();
-  $("known").textContent = c.known;
-  $("practice").textContent = c.practice;
-  $("remaining").textContent = Math.max(0, order.length - index);
-  $("progress").style.width = (c.done / questions.length * 100) + "%";
+  const counts = getCounts();
+  const completed = counts.known + counts.hard;
+
+  document.getElementById("knownCount").textContent = counts.known;
+  document.getElementById("hardCount").textContent = counts.hard;
+  document.getElementById("remainingCount").textContent =
+    Math.max(0, questions.length - completed);
+
+  document.getElementById("progressBar").style.width =
+    (completed / questions.length * 100) + "%";
+}
+
+function getVisibleQuestions() {
+  if (showingHardOnly) {
+    return order.filter(i => saved[i] === "hard");
+  }
+  return order;
 }
 
 function render() {
-  if (index >= order.length) {
-    $("training").style.display = "none";
-    $("done").style.display = "block";
-    const c = counts();
-    $("doneTitle").textContent = difficultOnly ? "Bra tränat!" : "Snyggt jobbat!";
-    $("doneText").textContent =
-      "Du har gått igenom den här omgången. Hittills har du markerat " +
-      c.known + " frågor som kunde och " + c.practice +
-      " som behöver mer träning.";
-    updateStats();
+  const visible = getVisibleQuestions();
+
+  updateStats();
+
+  if (visible.length === 0) {
+    if (showingHardOnly) {
+      document.getElementById("training").style.display = "none";
+      document.getElementById("done").style.display = "block";
+      document.getElementById("doneText").textContent =
+        "Du har inga markerade svåra frågor just nu. Bra jobbat!";
+      return;
+    }
+
+    showDone();
     return;
   }
 
-  $("training").style.display = "block";
-  $("done").style.display = "none";
+  currentIndex = Math.min(currentIndex, visible.length - 1);
 
-  const q = order[index];
-  $("question").textContent = questions[q][0];
-  $("answer").textContent = questions[q][1];
-  $("counter").textContent = "Fråga " + (index + 1) + " av " + order.length;
-  $("modeLabel").textContent = difficultOnly ? "Bara svåra frågor" : "Alla frågor";
+  const questionIndex = visible[currentIndex];
+  const question = questions[questionIndex];
 
-  flipped = false;
-  $("card").classList.remove("flipped");
+  document.getElementById("training").style.display = "block";
+  document.getElementById("done").style.display = "none";
 
-  $("know").disabled = false;
-  $("need").disabled = false;
-  updateStats();
+  document.getElementById("questionText").textContent = question[0];
+  document.getElementById("answerText").textContent = question[1];
+
+  document.getElementById("questionNumber").textContent =
+    "Fråga " + (currentIndex + 1) + " av " + visible.length;
+
+  const status = saved[questionIndex];
+
+  document.getElementById("questionStatus").textContent =
+    status === "known" ? "✓ Kunde" :
+    status === "hard" ? "↻ Träna mer" : "";
+
+  document.getElementById("card").classList.remove("flipped");
 }
 
-function next(status) {
-  if (index >= order.length) return;
-  const q = order[index];
-  saved[q] = status;
+function flipCard() {
+  document.getElementById("card").classList.toggle("flipped");
+}
+
+function nextQuestion() {
+  const visible = getVisibleQuestions();
+
+  if (currentIndex < visible.length - 1) {
+    currentIndex++;
+    render();
+  } else {
+    render();
+  }
+}
+
+function markQuestion(status) {
+  const visible = getVisibleQuestions();
+  if (!visible.length) return;
+
+  const questionIndex = visible[currentIndex];
+
+  saved[questionIndex] = status;
   save();
-  index++;
-  render();
+
+  const remaining = visible.filter(i => {
+    return i !== questionIndex &&
+      (showingHardOnly ? saved[i] === "hard" : true);
+  });
+
+  if (remaining.length === 0) {
+    render();
+  } else {
+    currentIndex = Math.min(currentIndex, remaining.length - 1);
+    const next = remaining[0];
+
+    // Fortsätt till nästa omarkerade fråga i ordningen.
+    const nextPosition = visible.indexOf(questionIndex) + 1;
+    const nextUnmarked = visible.findIndex((i, pos) =>
+      pos >= nextPosition &&
+      (showingHardOnly ? saved[i] === "hard" : !saved[i])
+    );
+
+    if (nextUnmarked !== -1) {
+      currentIndex = nextUnmarked;
+    } else {
+      const firstUnmarked = visible.findIndex(i =>
+        showingHardOnly ? saved[i] === "hard" : !saved[i]
+      );
+      if (firstUnmarked !== -1) currentIndex = firstUnmarked;
+    }
+
+    render();
+  }
 }
 
-function shuffleArray(array) {
-  for (let i = array.length - 1; i > 0; i--) {
+function shuffleQuestions() {
+  for (let i = order.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [array[i], array[j]] = [array[j], array[i]];
+    [order[i], order[j]] = [order[j], order[i]];
   }
-  return array;
+
+  currentIndex = 0;
+  showingHardOnly = false;
+  document.getElementById("hardFilterButton").classList.remove("active");
+  document.getElementById("hardFilterButton").textContent = "Visa svåra frågor";
+  render();
 }
 
-$("card").addEventListener("click", () => {
-  flipped = !flipped;
-  $("card").classList.toggle("flipped", flipped);
-});
+function toggleHardFilter() {
+  showingHardOnly = !showingHardOnly;
+  currentIndex = 0;
 
-$("know").addEventListener("click", () => next("known"));
-$("need").addEventListener("click", () => next("practice"));
+  const button = document.getElementById("hardFilterButton");
 
-$("shuffle").addEventListener("click", () => {
-  difficultOnly = false;
-  order = shuffleArray(questions.map((_, i) => i));
-  index = 0;
+  button.classList.toggle("active", showingHardOnly);
+  button.textContent = showingHardOnly ?
+    "Visa alla frågor" : "Visa svåra frågor";
+
   render();
-});
+}
 
-$("difficult").addEventListener("click", () => {
-  order = questions.map((_, i) => i).filter(i => saved[i] === "practice");
-  difficultOnly = true;
-  index = 0;
-  if (!order.length) {
-    alert("Du har inga frågor markerade som Träna mer just nu!");
-    difficultOnly = false;
-    order = questions.map((_, i) => i);
-  }
-  render();
-});
-
-$("restart").addEventListener("click", () => {
-  difficultOnly = false;
+function restartTraining() {
+  currentIndex = 0;
+  showingHardOnly = false;
   order = questions.map((_, i) => i);
-  index = 0;
-  render();
-});
 
-$("reset").addEventListener("click", () => {
-  if (!confirm("Vill du rensa alla sparade resultat?")) return;
+  document.getElementById("hardFilterButton").classList.remove("active");
+  document.getElementById("hardFilterButton").textContent = "Visa svåra frågor";
+
+  render();
+}
+
+function clearResults() {
+  if (!confirm("Vill du verkligen rensa alla sparade resultat?")) return;
+
   saved = {};
   save();
-  difficultOnly = false;
-  order = questions.map((_, i) => i);
-  index = 0;
-  render();
-});
+  restartTraining();
+}
 
-$("again").addEventListener("click", () => {
-  difficultOnly = false;
-  order = questions.map((_, i) => i);
-  index = 0;
-  render();
-});
+function showDone() {
+  document.getElementById("training").style.display = "none";
+  document.getElementById("done").style.display = "block";
+
+  const counts = getCounts();
+
+  document.getElementById("doneText").textContent =
+    "Du har gått igenom alla frågor! " +
+    counts.known + " kunde och " +
+    counts.hard + " att träna mer på.";
+}
 
 render();
 </script>
+
 </body>
 </html>
