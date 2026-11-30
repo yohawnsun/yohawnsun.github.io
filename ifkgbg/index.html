@@ -1455,6 +1455,39 @@ function renderTransferVisual(){
   (db.transferOut||[]).map(item=>item.playerId)
  );
 
+ // Lägg även till spelare på väg ut som inte finns i startelvan.
+(db.transferOut||[]).forEach(item=>{
+  const player=db.players.find(p=>p.id===item.playerId);
+  if(!player)return;
+
+  // Spelaren finns redan på en position i startelvan.
+  const alreadyPlaced=allSlots.some(
+    slot=>slot.player?.id===player.id
+  );
+  if(alreadyPlaced)return;
+
+  // Försök hitta spelarens exakta position via primär roll.
+  let code=positionCode(player.role)||positionCode(player.position);
+
+  // Om exakt position saknas används spelarens truppkategori.
+  if(!code){
+    const category=String(player.position||"")
+     .normalize("NFD")
+     .replace(/[\u0300-\u036f]/g,"")
+     .toLowerCase();
+
+    if(category.includes("malvakt"))code="MV";
+    else if(category.includes("forsvar"))code="MB";
+    else if(category.includes("mittfalt"))code="CM";
+    else if(category.includes("anfall"))code="AN";
+  }
+
+  if(!code)return;
+
+  const slot=addExtraSlot(code);
+  slot.player=player;
+});
+
  // Placera varje inkommande spelare på en matchande position.
  (db.transferIn||[]).forEach(item=>{
   const code=positionCode(item.position);
