@@ -588,7 +588,7 @@ footer{
 </head>
 <body>
 <header>
- <div><div class="brand">SURMI / LAB</div><div class="logo">BLÅ<span>VIT</span></div></div>
+ <div><div class="brand">SURMI / LAB</div><div class="logo">BLÅ<span>VITT</span></div></div>
  <div class="header-right">SPORTCHEFENS RUM<br><span id="headerSeason">SÄSONG 2027</span></div>
 </header>
 <main>
@@ -648,7 +648,11 @@ footer{
   <div><label>Formation</label><select id="formation" onchange="changeFormation()"><option value="433">4-3-3</option><option value="4231">4-2-3-1</option><option value="442">4-4-2</option><option value="352">3-5-2</option><option value="343">3-4-3</option></select></div>
   <div><label>Namn på laguppställningen</label><input id="lineupName" placeholder="Ex. Min bästa elva"></div>
  </div></div>
- <div class="card"><div class="row"><h3>Taktiktavlan</h3><span class="pill">Välj spelare per position</span></div><div class="pitch" id="pitch"></div><div class="row" style="margin-top:15px"><span class="muted" id="lineupCount">0 av 11 positioner fyllda</span><button class="btn primary" onclick="saveLineup()">Spara laguppställning</button></div></div>
+ <div class="card"><div class="row"><h3>Taktiktavlan</h3><span class="pill">Välj spelare per position</span></div><div class="pitch" id="pitch"></div><div class="row" style="margin-top:15px"><span class="muted" id="lineupCount">0 av 11 positioner fyllda</span>
+    <div class="actions">
+        <button class="btn" onclick="newLineup()">+ Ny startelva</button>
+        <button class="btn primary" onclick="saveLineup()">Spara ändringar</button>
+      </div></div></div>
  <div class="card"><h3>Mina laguppställningar</h3><div id="savedLineups"><p>Inga sparade laguppställningar.</p></div></div>
 </section>
 
@@ -989,6 +993,29 @@ function selectPlayer(index,id){
  if(id&&slots.some((x,i)=>x===id&&i!==index)){alert("Spelaren är redan placerad på en annan position.");renderPitch();return}
  slots[index]=id;renderPitch();renderOverview();
 }
+
+function newLineup(){
+
+if(!confirm("Skapa en helt ny startelva? Dina sparade laguppställningar finns kvar.")){
+  return;
+}
+
+editingLineupId=null;
+currentFormation="433";
+slots=[];
+
+document.getElementById("formation").value="433";
+document.getElementById("lineupName").value="";
+
+renderPitch();
+renderOverview();
+
+}
+
+
+
+
+
 function saveLineup(){
  const name=document.getElementById("lineupName").value.trim()||"Min laguppställning";
 
