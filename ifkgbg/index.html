@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -12,632 +11,298 @@
 
 <style>
 :root{
- --bg:#f3f6fb;
- --panel:#ffffff;
- --panel2:#eaf0f9;
- --text:#172b4d;
- --muted:#687b98;
- --blue:#234b9a;
- --accent:#fcbd00;
- --green:#23845d;
- --yellow:#d99b00;
- --border:#dce4f0;
+ --bg:#f3f6fb;--panel:#fff;--panel2:#eaf0f9;--text:#172b4d;
+ --muted:#687b98;--blue:#234b9a;--accent:#fcbd00;
+ --green:#23845d;--yellow:#d99b00;--border:#dce4f0;
 }
-
 *{box-sizing:border-box}
-
-body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Inter,system-ui,sans-serif;
- font-size:14px;
-}
-
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:14px}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-
 header{
- padding:22px max(20px,calc((100% - 1120px)/2));
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
- background:#142e5b;
- color:white;
+ padding:22px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;
+ justify-content:space-between;gap:15px;background:#142e5b;color:white;
  border-bottom:5px solid transparent;
- border-image:repeating-linear-gradient(90deg,#ffffff 0 30px,#234b9a 30px 60px) 5;
- box-shadow:0 3px 12px #142e5b18;
+ border-image:repeating-linear-gradient(90deg,#fff 0 30px,#234b9a 30px 60px) 5;
+ box-shadow:0 3px 12px #142e5b18
 }
-
-.brand{
- font-size:12px;
- letter-spacing:3px;
- color:#c6d5ef;
-}
-
-.logo{
- font-size:26px;
- font-weight:900;
- letter-spacing:2.5px;
- color:white;
-}
-
+.brand{font-size:12px;letter-spacing:3px;color:#c6d5ef}
+.logo{font-size:26px;font-weight:900;letter-spacing:2.5px;color:white}
 .logo span{color:#fcbd00}
-
-.header-right{
- text-align:right;
- color:#d5e0f2;
- font-size:12px;
-}
-
-main{
- max-width:1120px;
- margin:auto;
- padding:25px 20px 70px;
-}
-
+.header-right{text-align:right;color:#d5e0f2;font-size:12px}
+main{max-width:1120px;margin:auto;padding:25px 20px 70px}
 .hero{
- padding:27px;
- border-radius:14px;
+ padding:27px;border-radius:14px;
  background:linear-gradient(115deg,#142e5b 0%,#234b9a 75%,#315da5 100%);
- margin-bottom:22px;
- position:relative;
- overflow:hidden;
- box-shadow:0 8px 22px #142e5b20;
+ margin-bottom:22px;position:relative;overflow:hidden;box-shadow:0 8px 22px #142e5b20
 }
-
 .hero:after{
- content:"IFK";
- position:absolute;
- right:20px;
- top:5px;
- font-size:100px;
- font-weight:900;
- color:#ffffff0d;
- pointer-events:none;
+ content:"IFK";position:absolute;right:20px;top:5px;font-size:100px;
+ font-weight:900;color:#ffffff0d;pointer-events:none
 }
-
-.eyebrow{
- color:var(--blue);
- font-size:11px;
- font-weight:800;
- letter-spacing:2px;
-}
-
+.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px}
 .hero .eyebrow{color:#fcbd00}
-
-h1{
- font-size:30px;
- margin:9px 0;
- color:white;
- letter-spacing:-.7px;
-}
-
-h2{
- font-size:19px;
- margin:0 0 16px;
- color:#172f5b;
-}
-
-h3{
- font-size:14px;
- margin:0 0 10px;
- color:#234b9a;
-}
-
-p{
- color:var(--muted);
- line-height:1.6;
-}
-
-.hero p{
- max-width:540px;
- margin-bottom:0;
- color:#d9e4f5;
-}
-
+h1{font-size:30px;margin:9px 0;color:white;letter-spacing:-.7px}
+h2{font-size:19px;margin:0 0 16px;color:#172f5b}
+h3{font-size:14px;margin:0 0 10px;color:#234b9a}
+p{color:var(--muted);line-height:1.6}
+.hero p{max-width:540px;margin-bottom:0;color:#d9e4f5}
 .tabs{
- display:flex;
- justify-content:space-between;
- align-items:stretch;
- gap:5px;
- padding:5px;
- background:#fff;
- border:1px solid var(--border);
- border-radius:12px;
- margin-bottom:22px;
+ display:flex;justify-content:space-between;align-items:stretch;gap:5px;padding:5px;
+ background:#fff;border:1px solid var(--border);border-radius:12px;margin-bottom:22px
 }
-
 .tab{
- flex:1;
- display:flex;
- align-items:center;
- justify-content:center;
- gap:7px;
- padding:12px 8px;
- border-radius:8px;
- font-size:12px;
- font-weight:700;
- color:#657894;
- background:transparent;
- border:1px solid transparent;
- transition:.15s;
+ flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;
+ border-radius:8px;font-size:12px;font-weight:700;color:#657894;background:transparent;
+ border:1px solid transparent;transition:.15s
 }
-
-.tab:hover{
- background:#e7edf7;
- color:#234b9a;
-}
-
-.tab.active{
- background:#234b9a;
- color:white;
- border-color:#234b9a;
- box-shadow:inset 0 -3px 0 #fcbd00;
-}
-
-.tab svg{
- width:17px;
- height:17px;
- flex-shrink:0;
-}
-
+.tab:hover{background:#e7edf7;color:#234b9a}
+.tab.active{background:#234b9a;color:white;border-color:#234b9a;box-shadow:inset 0 -3px 0 #fcbd00}
+.tab svg{width:17px;height:17px;flex-shrink:0}
 .mobile-label{display:none}
-
 .view{display:none}
 .view.active{display:block}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:12px;
- margin-bottom:18px;
-}
-
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
 .grid.two{grid-template-columns:repeat(2,1fr)}
-
 .card{
- background:white;
- border:1px solid #e1e8f2;
- border-radius:11px;
- padding:17px;
- margin-bottom:14px;
- box-shadow:0 2px 8px #1a37600a;
+ background:white;border:1px solid #e1e8f2;border-radius:11px;padding:17px;
+ margin-bottom:14px;box-shadow:0 2px 8px #1a37600a
 }
-
-.stat-label{
- font-size:11px;
- color:#74849c;
- font-weight:700;
- letter-spacing:.5px;
-}
-
-.stat-value{
- font-size:29px;
- font-weight:800;
- margin:8px 0 2px;
- color:#172f5b;
-}
-
-.stat-note{
- font-size:11px;
- color:#8492a8;
-}
-
+.stat-label{font-size:11px;color:#74849c;font-weight:700;letter-spacing:.5px}
+.stat-value{font-size:29px;font-weight:800;margin:8px 0 2px;color:#172f5b}
+.stat-note{font-size:11px;color:#8492a8}
 .accent,.blue{color:#234b9a}
 .green{color:#23845d}
 .yellow{color:#bd8500}
 .muted{color:#7889a2}
-
-.row{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
-}
-
-.actions{
- display:flex;
- gap:7px;
- flex-wrap:wrap;
-}
-
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
 .btn{
- padding:10px 14px;
- border:1px solid #d6e0ef;
- border-radius:7px;
- background:#edf2f9;
- color:#234b9a;
- font-weight:700;
- transition:all .15s ease;
+ padding:10px 14px;border:1px solid #d6e0ef;border-radius:7px;
+ background:#edf2f9;color:#234b9a;font-weight:700;transition:all .15s ease
 }
-
-.btn:hover{
- background:#e0e9f6;
- filter:none;
-}
-
+.btn:hover{background:#e0e9f6;filter:none}
 .btn.primary{
- background:#234b9a;
- color:white;
- border-color:#234b9a;
- border-bottom:3px solid #fcbd00;
- padding-bottom:8px;
- box-shadow:0 2px 5px #234b9a20;
+ background:#234b9a;color:white;border-color:#234b9a;border-bottom:3px solid #fcbd00;
+ padding-bottom:8px;box-shadow:0 2px 5px #234b9a20
 }
-
-.btn.primary:hover{
- background:#183b7c;
- border-color:#183b7c;
-}
-
+.btn.primary:hover{background:#183b7c;border-color:#183b7c}
 .btn.primary:active{transform:translateY(1px)}
-
-.btn.small{
- padding:6px 9px;
- font-size:12px;
-}
-
-.btn.current{
- background:#e7f5ed;
- color:#23845d;
- border-color:#b9dfca;
-}
-
+.btn.small{padding:6px 9px;font-size:12px}
+.btn.current{background:#e7f5ed;color:#23845d;border-color:#b9dfca}
 input,select,textarea{
- background:#f8fafd;
- color:#172b4d;
- border:1px solid #d7e1ef;
- border-radius:8px;
- padding:10px;
- width:100%;
- outline:none;
+ background:#f8fafd;color:#172b4d;border:1px solid #d7e1ef;
+ border-radius:8px;padding:10px;width:100%;outline:none
 }
-
 input::placeholder,textarea::placeholder{color:#9aa8bb}
-
-input:focus,select:focus,textarea:focus{
- border-color:#234b9a;
- box-shadow:0 0 0 3px #234b9a15;
-}
-
-label{
- display:block;
- color:var(--muted);
- font-size:12px;
- margin-bottom:6px;
-}
-
+input:focus,select:focus,textarea:focus{border-color:#234b9a;box-shadow:0 0 0 3px #234b9a15}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
 .field{margin-bottom:13px}
-
-.form-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-
-table{
- width:100%;
- border-collapse:collapse;
-}
-
-th,td{
- padding:12px 9px;
- text-align:left;
- border-bottom:1px solid #e7edf5;
-}
-
-th{
- color:#73839b;
- font-size:11px;
- font-weight:600;
-}
-
-td{
- font-size:13px;
- color:#273c5c;
-}
-
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 9px;text-align:left;border-bottom:1px solid #e7edf5}
+th{color:#73839b;font-size:11px;font-weight:600}
+td{font-size:13px;color:#273c5c}
 .table-wrap{overflow-x:auto}
-
 .pill{
- display:inline-block;
- padding:4px 8px;
- border-radius:20px;
- font-size:10px;
- background:#eaf0f9;
- color:#234b9a;
- font-weight:700;
+ display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;
+ background:#eaf0f9;color:#234b9a;font-weight:700
 }
-
-.pill.high{
- background:#fff0e9;
- color:#bd5838;
-}
-
-.pill.medium{
- background:#fff5d9;
- color:#a87500;
-}
-
-.pill.low{
- background:#e7f5ed;
- color:#23845d;
-}
-
-#squadTable tr td[colspan="6"]{
- background:#eaf0f9!important;
- color:#234b9a!important;
- border-bottom:2px solid #d6e1f1;
-}
-
+.pill.high{background:#fff0e9;color:#bd5838}
+.pill.medium{background:#fff5d9;color:#a87500}
+.pill.low{background:#e7f5ed;color:#23845d}
+#squadTable tr td[colspan="6"]{background:#eaf0f9!important;color:#234b9a!important;border-bottom:2px solid #d6e1f1}
 #squadTable tr td[colspan="6"] span{color:#7889a2!important}
-
 .pitch{
- background:linear-gradient(90deg,#176044,#24734f);
- border:5px solid #dce8df;
- border-radius:12px;
- padding:20px 10px;
- position:relative;
- min-height:440px;
- display:flex;
- flex-direction:column;
- justify-content:space-around;
- overflow:hidden;
- box-shadow:inset 0 0 0 1px #ffffff20;
+ background:linear-gradient(90deg,#176044,#24734f);border:5px solid #dce8df;
+ border-radius:12px;padding:20px 10px;position:relative;min-height:440px;
+ display:flex;flex-direction:column;justify-content:space-around;overflow:hidden;
+ box-shadow:inset 0 0 0 1px #ffffff20
 }
-
-.pitch:before{
- content:"";
- position:absolute;
- inset:50% 0 auto;
- border-top:1px solid #ffffff45;
-}
-
+.pitch:before{content:"";position:absolute;inset:50% 0 auto;border-top:1px solid #ffffff45}
 .pitch:after{
- content:"";
- position:absolute;
- width:100px;
- height:100px;
- border:1px solid #ffffff45;
- border-radius:50%;
- top:calc(50% - 50px);
- left:calc(50% - 50px);
+ content:"";position:absolute;width:100px;height:100px;border:1px solid #ffffff45;
+ border-radius:50%;top:calc(50% - 50px);left:calc(50% - 50px)
 }
-
-.pitch-row{
- display:flex;
- justify-content:space-evenly;
- gap:4px;
- position:relative;
- z-index:1;
-}
-
-.slot{
- width:19%;
- max-width:115px;
- text-align:center;
- min-width:0;
-}
-
-.slot select{
- font-size:10px;
- padding:7px 2px;
- background:#ffffff;
- border-color:#ffffff;
- text-align:center;
-}
-
+.pitch-row{display:flex;justify-content:space-evenly;gap:4px;position:relative;z-index:1}
+.slot{width:19%;max-width:115px;text-align:center;min-width:0}
+.slot select{font-size:10px;padding:7px 2px;background:#fff;border-color:#fff;text-align:center}
 .slot-name{
- font-size:10px;
- color:white;
- margin-top:4px;
- min-height:14px;
- overflow:hidden;
- text-overflow:ellipsis;
- white-space:nowrap;
- font-weight:700;
- text-shadow:0 1px 3px #0008;
+ font-size:10px;color:white;margin-top:4px;min-height:14px;overflow:hidden;
+ text-overflow:ellipsis;white-space:nowrap;font-weight:700;text-shadow:0 1px 3px #0008
 }
-
 .position{
- display:inline-block;
- background:#ffffff;
- color:#234b9a;
- border:2px solid #fcbd00;
- border-radius:50%;
- width:30px;
- height:30px;
- line-height:26px;
- font-weight:900;
- font-size:11px;
- box-shadow:0 2px 5px #0002;
+ display:inline-block;background:#fff;color:#234b9a;border:2px solid #fcbd00;
+ border-radius:50%;width:30px;height:30px;line-height:26px;font-weight:900;
+ font-size:11px;box-shadow:0 2px 5px #0002
 }
-
 .player-photo{
- width:42px;
- height:42px;
- border-radius:50%;
- object-fit:cover;
- background:linear-gradient(135deg,#234b9a,#142e5b);
- border:2px solid #ffffff;
- display:inline-flex;
- align-items:center;
- justify-content:center;
- color:white;
- font-weight:800;
- flex-shrink:0;
- box-shadow:0 2px 5px #0003;
+ width:42px;height:42px;border-radius:50%;object-fit:cover;
+ background:linear-gradient(135deg,#234b9a,#142e5b);border:2px solid #fff;
+ display:inline-flex;align-items:center;justify-content:center;color:white;
+ font-weight:800;flex-shrink:0;box-shadow:0 2px 5px #0003
 }
-
-.player-photo.large{
- width:52px;
- height:52px;
-}
-
-.pitch-photo{
- width:42px;
- height:42px;
- margin:5px auto 0;
-}
-
-.player-cell{
- display:flex;
- align-items:center;
- gap:10px;
- min-width:150px;
-}
-
-.need{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- padding:12px 0;
- border-bottom:1px solid #e5ebf3;
-}
-
+.player-photo.large{width:52px;height:52px}
+.pitch-photo{width:42px;height:42px;margin:5px auto 0}
+.player-cell{display:flex;align-items:center;gap:10px;min-width:150px}
+.need{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e5ebf3}
 .need:last-child{border:0}
-
-.meter{
- height:6px;
- background:#e5ebf3;
- border-radius:10px;
- margin-top:8px;
- overflow:hidden;
-}
-
-.meter span{
- display:block;
- height:100%;
- background:#234b9a;
-}
-
-.empty{
- padding:25px;
- text-align:center;
- color:#8492a8;
-}
-
+.meter{height:6px;background:#e5ebf3;border-radius:10px;margin-top:8px;overflow:hidden}
+.meter span{display:block;height:100%;background:#234b9a}
+.empty{padding:25px;text-align:center;color:#8492a8}
 footer{
- text-align:center;
- padding:25px;
- color:#c6d5ef;
- font-size:11px;
- background:#142e5b;
+ text-align:center;padding:25px;color:#c6d5ef;font-size:11px;background:#142e5b;
  border-top:5px solid transparent;
- border-image:repeating-linear-gradient(90deg,#ffffff 0 30px,#234b9a 30px 60px) 5;
+ border-image:repeating-linear-gradient(90deg,#fff 0 30px,#234b9a 30px 60px) 5
 }
-
 dialog{
- background:#ffffff;
- color:#172b4d;
- border:1px solid #dce4f0;
- border-radius:14px;
- width:min(480px,calc(100% - 30px));
- padding:22px;
- box-shadow:0 15px 50px #142e5b30;
+ background:#fff;color:#172b4d;border:1px solid #dce4f0;border-radius:14px;
+ width:min(480px,calc(100% - 30px));padding:22px;box-shadow:0 15px 50px #142e5b30
 }
-
 dialog::backdrop{background:#142e5b80}
 dialog h2{color:#234b9a}
 .close{float:right}
-
-.photo-preview{
- display:flex;
- align-items:center;
- gap:12px;
- margin-top:8px;
-}
+.photo-preview{display:flex;align-items:center;gap:12px;margin-top:8px}
 
 /* AKTUELL STARTELVA – ÖVERSIKT */
-
 .active-lineup{
- background:linear-gradient(145deg,#142e5b,#234b9a);
- border:0;
- border-radius:16px;
- padding:20px;
- color:white;
- box-shadow:0 8px 24px #142e5b20;
+ background:linear-gradient(145deg,#142e5b,#234b9a);border:0;border-radius:16px;
+ padding:20px;color:white;box-shadow:0 8px 24px #142e5b20
 }
-
-.active-lineup-header{
- display:flex;
- justify-content:space-between;
- align-items:flex-start;
- gap:12px;
- margin-bottom:18px;
-}
-
-.active-lineup h3{
- color:white;
- font-size:20px;
- margin:5px 0;
-}
-
+.active-lineup-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.active-lineup h3{color:white;font-size:20px;margin:5px 0}
 .active-lineup .eyebrow{color:#fcbd00}
-
-.active-lineup-meta{
- color:#d5e0f2;
- font-size:12px;
-}
-
-.active-badge{
- background:#fcbd00;
- color:#142e5b;
- padding:5px 9px;
- border-radius:20px;
- font-size:10px;
- font-weight:900;
- white-space:nowrap;
-}
-
+.active-lineup-meta{color:#d5e0f2;font-size:12px}
+.active-badge{background:#fcbd00;color:#142e5b;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:900;white-space:nowrap}
 .presentation-pitch{
- background:linear-gradient(90deg,#176044,#24734f);
- border:4px solid #ffffff50;
- border-radius:12px;
- padding:18px 7px;
- min-height:420px;
- display:flex;
- flex-direction:column;
- justify-content:space-around;
- position:relative;
- overflow:hidden;
- box-shadow:inset 0 0 0 1px #ffffff20;
+ background:linear-gradient(90deg,#176044,#24734f);border:4px solid #ffffff50;
+ border-radius:12px;padding:18px 7px;min-height:420px;display:flex;
+ flex-direction:column;justify-content:space-around;position:relative;overflow:hidden;
+ box-shadow:inset 0 0 0 1px #ffffff20
 }
-
-.presentation-pitch:before{
- content:"";
- position:absolute;
- left:0;
- right:0;
- top:50%;
- border-top:1px solid #ffffff55;
-}
-
+.presentation-pitch:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #ffffff55}
 .presentation-pitch:after{
- content:"";
- position:absolute;
- width:85px;
- height:85px;
- border:1px solid #ffffff55;
- border-radius:50%;
- left:50%;
- top:50%;
- transform:translate(-50%,-50%);
+ content:"";position:absolute;width:85px;height:85px;border:1px solid #ffffff55;
+ border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)
+}
+.presentation-row{display:flex;justify-content:space-evenly;align-items:center;gap:2px;position:relative;z-index:1}
+.presentation-player{width:20%;max-width:110px;min-width:0;text-align:center;color:white}
+.presentation-player-photo{
+ width:46px;height:46px;margin:0 auto 5px;border-radius:50%;border:2px solid white;
+ background:#234b9a;box-shadow:0 2px 7px #0005;display:flex;align-items:center;
+ justify-content:center;overflow:hidden;font-size:13px;font-weight:900
+}
+.presentation-player-photo img{width:100%;height:100%;object-fit:cover}
+.presentation-player-number{display:inline-block;background:#fcbd00;color:#142e5b;border-radius:5px;padding:2px 5px;font-size:10px;font-weight:900;margin-bottom:3px}
+.presentation-player-name{font-size:11px;font-weight:800;line-height:1.2;text-shadow:0 1px 3px #000;overflow-wrap:anywhere}
+.presentation-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px;color:#d5e0f2;font-size:11px}
+.presentation-empty{text-align:center;padding:35px 15px;background:#f8fafd;border:1px dashed #cbd7e8;border-radius:12px;color:#7889a2}
+.lineup-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #e5ebf3}
+.lineup-item:last-child{border-bottom:0}
+.lineup-item-info{min-width:0}
+.lineup-item-info strong{display:block;overflow-wrap:anywhere}
+.lineup-item-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+/* TRANSFERPLANERING */
+.transfer-section-title{
+ display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px
+}
+.transfer-item{
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+ padding:13px 0;border-bottom:1px solid #e5ebf3
+}
+.transfer-item:last-child{border-bottom:0}
+.transfer-item-main{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.transfer-item-info{min-width:0}
+.transfer-item-info strong{display:block;overflow-wrap:anywhere}
+.transfer-meta{font-size:12px;color:#7889a2;margin-top:4px;line-height:1.5}
+.transfer-money{font-weight:800;color:#172f5b;white-space:nowrap}
+.transfer-budget-card{background:linear-gradient(145deg,#142e5b,#234b9a);color:white;border:0}
+.transfer-budget-card h3,.transfer-budget-card .stat-label{color:#d5e0f2}
+.transfer-budget-card .stat-value{color:white}
+.transfer-budget-card .stat-note{color:#d5e0f2}
+.transfer-budget-total{border-top:1px solid #ffffff35;padding-top:13px;margin-top:13px}
+.transfer-budget-total .stat-value{font-size:34px}
+.transfer-budget-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.transfer-budget-breakdown .stat-value{font-size:21px}
+.transfer-category{background:#edf2f9;color:#234b9a}
+.transfer-income{color:#23845d}
+.transfer-expense{color:#bd5838}
+.transfer-empty{padding:18px 10px;text-align:center;color:#8492a8}
+.transfer-player-photo{width:42px;height:42px;flex-shrink:0}
+@media(max-width:700px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .grid.two{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ header{padding:17px 15px 21px}
+ .logo{font-size:24px}
+ main{padding:17px 13px 50px}
+ .hero{padding:20px;border-radius:11px}
+ .hero h1{font-size:25px}
+ .tabs{gap:2px}
+ .tab{min-width:0;flex:1;flex-direction:column;gap:3px;padding:7px 1px;font-size:9px;border-radius:7px;white-space:nowrap}
+ .tab svg{width:20px;height:20px}
+ .desktop-label{display:none}
+ .mobile-label{display:inline}
+ body{padding-bottom:78px}
+ .tabs{
+  position:fixed;z-index:1000;bottom:0;left:0;right:0;margin:0;
+  padding:7px 3px calc(7px + env(safe-area-inset-bottom));
+  border-radius:13px 13px 0 0;border:1px solid #dce4f0;border-bottom:0;
+  box-shadow:0 -4px 18px #142e5b15;background:#fff
+ }
+ .card{border-radius:10px;padding:14px}
+ .pitch{min-height:370px;padding:12px 3px}
+ .slot select{font-size:9px}
+ .position{width:26px;height:26px;line-height:22px}
+ .pitch-photo{width:34px;height:34px}
+ .slot-name{font-size:9px}
+ th,td{padding:10px 7px}
+ main{padding-bottom:35px}
+ .presentation-pitch{min-height:370px;padding:12px 2px}
+ .presentation-player-photo{width:36px;height:36px;font-size:11px}
+ .presentation-player-name{font-size:9px}
+ .presentation-player-number{font-size:9px;padding:2px 4px}
+ .active-lineup{padding:15px}
+ .active-lineup h3{font-size:18px}
+ .lineup-item{align-items:flex-start;flex-direction:column}
+ .lineup-item-actions{width:100%;justify-content:flex-start}
+ .lineup-item-actions .btn{flex:1}
+ .transfer-item{align-items:flex-start;flex-wrap:wrap}
+ .transfer-item-main{min-width:100%}
+ .transfer-item-actions{width:100%;justify-content:flex-start}
+ .transfer-item-actions .btn{flex:1}
+ .transfer-budget-breakdown{grid-template-columns:1fr 1fr}
 }
 
-.presentation-row{
+
+.transfer-visual{
+ margin-top:20px;
+}
+
+.transfer-legend{
  display:flex;
- justify-content:space-evenly;
- align-items:center;
- gap:2px;
- position:relative;
- z-index:1;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:16px;
+ color:#d5e0f2;
+ font-size:11px;
 }
 
-.presentation-player{
+.legend-dot{
+ display:inline-block;
+ width:9px;
+ height:9px;
+ border-radius:50%;
+ margin-right:4px;
+}
+
+.legend-dot.outgoing{background:#ffb36b}
+.legend-dot.incoming{background:#69dfaa}
+.legend-dot.missing{background:#ff7777}
+.legend-dot.unchanged{background:#dce5f2}
+
+.transfer-pitch-slot{
  width:20%;
  max-width:110px;
  min-width:0;
@@ -645,14 +310,108 @@ dialog h2{color:#234b9a}
  color:white;
 }
 
-.presentation-player-photo{
- width:46px;
- height:46px;
- margin:0 auto 5px;
- border-radius:50%;
+.transfer-pitch-slot .presentation-player-photo{
+ margin:5px auto;
+}
+
+.transfer-pitch-slot.is-out .presentation-player-photo{
+ opacity:.45;
+ border:2px solid #ffb36b;
+}
+
+.transfer-slot-status{
+ display:inline-block;
+ padding:3px 5px;
+ border-radius:5px;
+ font-size:9px;
+ font-weight:800;
+ margin-top:4px;
+}
+
+.transfer-slot-status.out{
+ background:#ffb36b;
+ color:#142e5b;
+}
+
+.transfer-slot-status.in{
+ background:#69dfaa;
+ color:#142e5b;
+}
+
+.transfer-slot-status.missing{
+ background:#ff7777;
+ color:#142e5b;
+}
+
+.transfer-incoming-name{
+ display:block;
+ font-size:10px;
+ font-weight:800;
+ color:#69dfaa;
+ margin-top:4px;
+ overflow-wrap:anywhere;
+}
+/* TRANSFERPLAN – VISA ENDAST FÖRÄNDRINGAR OCH BEHOV */
+.transfer-changes-only{
+ min-height:0;
+ height:auto;
+ padding:22px 10px;
+ gap:22px;
+ background:#176044;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ overflow:visible;
+}
+
+.transfer-changes-only:before,
+.transfer-changes-only:after{
+ display:none;
+}
+
+.transfer-changes-row{
+ display:flex;
+ justify-content:center;
+ align-items:flex-start;
+ flex-wrap:wrap;
+ gap:18px;
+ position:relative;
+ z-index:1;
+}
+
+.transfer-pitch-slot{
+ width:120px;
+ max-width:30%;
+ min-width:85px;
+ text-align:center;
+ color:white;
+}
+
+.transfer-position-label{
+ display:inline-block;
+ background:#ffffff20;
+ color:white;
+ border:1px solid #ffffff50;
+ border-radius:5px;
+ padding:3px 8px;
+ font-size:11px;
+ font-weight:900;
+ margin-bottom:8px;
+}
+
+.transfer-slot-person{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ margin:4px 0 10px;
+}
+
+.transfer-slot-photo{
+ width:48px;
+ height:48px;
  border:2px solid white;
+ border-radius:50%;
  background:#234b9a;
- box-shadow:0 2px 7px #0005;
  display:flex;
  align-items:center;
  justify-content:center;
@@ -661,192 +420,73 @@ dialog h2{color:#234b9a}
  font-weight:900;
 }
 
-.presentation-player-photo img{
+.transfer-slot-photo img{
  width:100%;
  height:100%;
  object-fit:cover;
 }
 
-.presentation-player-number{
- display:inline-block;
- background:#fcbd00;
- color:#142e5b;
- border-radius:5px;
- padding:2px 5px;
- font-size:10px;
- font-weight:900;
- margin-bottom:3px;
-}
-
-.presentation-player-name{
+.transfer-slot-name{
+ color:white;
  font-size:11px;
  font-weight:800;
  line-height:1.2;
- text-shadow:0 1px 3px #000;
  overflow-wrap:anywhere;
+ margin-top:5px;
 }
 
-.presentation-footer{
+.transfer-slot-status{
+ display:inline-block;
+ padding:3px 6px;
+ border-radius:5px;
+ font-size:9px;
+ font-weight:800;
+ margin-top:5px;
+}
+
+.transfer-slot-status.out{
+ background:#ffb36b;
+ color:#142e5b;
+}
+
+.transfer-slot-status.in{
+ background:#69dfaa;
+ color:#142e5b;
+}
+
+.transfer-slot-status.filled{
+ background:#dce5f2;
+ color:#142e5b;
+}
+
+.transfer-slot-status.missing{
+ background:#ff7777;
+ color:#142e5b;
+}
+
+.transfer-missing{
  display:flex;
- justify-content:space-between;
+ flex-direction:column;
  align-items:center;
- gap:10px;
- margin-top:15px;
- color:#d5e0f2;
- font-size:11px;
+ margin:5px 0 10px;
 }
 
-.presentation-empty{
- text-align:center;
- padding:35px 15px;
- background:#f8fafd;
- border:1px dashed #cbd7e8;
- border-radius:12px;
- color:#7889a2;
-}
-
-.lineup-item{
+.transfer-missing-circle{
+ width:48px;
+ height:48px;
+ border:2px dashed #ff9999;
+ border-radius:50%;
  display:flex;
  align-items:center;
- justify-content:space-between;
- gap:12px;
- padding:13px 0;
- border-bottom:1px solid #e5ebf3;
-}
-
-.lineup-item:last-child{border-bottom:0}
-
-.lineup-item-info{
- min-width:0;
-}
-
-.lineup-item-info strong{
- display:block;
- overflow-wrap:anywhere;
-}
-
-.lineup-item-actions{
- display:flex;
- gap:6px;
- flex-wrap:wrap;
- justify-content:flex-end;
-}
-
-/* MOBIL */
-
-@media(max-width:700px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .grid.two{grid-template-columns:1fr}
- .form-grid{grid-template-columns:1fr}
-
- header{padding:17px 15px 21px}
- .logo{font-size:24px}
-
- main{padding:17px 13px 50px}
- .hero{padding:20px;border-radius:11px}
- .hero h1{font-size:25px}
-
- .tabs{gap:2px}
- .tab{
-  min-width:0;
-  flex:1;
-  flex-direction:column;
-  gap:3px;
-  padding:7px 1px;
-  font-size:9px;
-  border-radius:7px;
-  white-space:nowrap;
- }
-
- .tab svg{
-  width:20px;
-  height:20px;
- }
-
- .desktop-label{display:none}
- .mobile-label{display:inline}
-
- body{padding-bottom:78px}
-
- .tabs{
-  position:fixed;
-  z-index:1000;
-  bottom:0;
-  left:0;
-  right:0;
-  margin:0;
-  padding:7px 3px calc(7px + env(safe-area-inset-bottom));
-  border-radius:13px 13px 0 0;
-  border:1px solid #dce4f0;
-  border-bottom:0;
-  box-shadow:0 -4px 18px #142e5b15;
-  background:#fff;
- }
-
- .card{
-  border-radius:10px;
-  padding:14px;
- }
-
- .pitch{
-  min-height:370px;
-  padding:12px 3px;
- }
-
- .slot select{font-size:9px}
- .position{
-  width:26px;
-  height:26px;
-  line-height:22px;
- }
-
- .pitch-photo{
-  width:34px;
-  height:34px;
- }
-
- .slot-name{font-size:9px}
- th,td{padding:10px 7px}
- main{padding-bottom:35px}
-
- .presentation-pitch{
-  min-height:370px;
-  padding:12px 2px;
- }
-
- .presentation-player-photo{
-  width:36px;
-  height:36px;
-  font-size:11px;
- }
-
- .presentation-player-name{font-size:9px}
-
- .presentation-player-number{
-  font-size:9px;
-  padding:2px 4px;
- }
-
- .active-lineup{padding:15px}
- .active-lineup h3{font-size:18px}
-
- .lineup-item{
-  align-items:flex-start;
-  flex-direction:column;
- }
-
- .lineup-item-actions{
-  width:100%;
-  justify-content:flex-start;
- }
-
- .lineup-item-actions .btn{flex:1}
+ justify-content:center;
+ color:#ffb0b0;
+ font-size:21px;
+ font-weight:700;
 }
 </style>
 </head>
 
 <body>
-
 <header>
  <div>
   <div class="brand">SURMI / LAB</div>
@@ -859,7 +499,6 @@ dialog h2{color:#234b9a}
 </header>
 
 <main>
-
 <section class="hero">
  <div class="eyebrow">IFK GÖTEBORG · SPORTCHEFENS RUM</div>
  <h1>Bygg framtidens Blåvit.</h1>
@@ -867,21 +506,11 @@ dialog h2{color:#234b9a}
 </section>
 
 <nav class="tabs">
- <button class="tab active" data-view="overview">
-  <i data-lucide="layout-dashboard"></i><span>Översikt</span>
- </button>
- <button class="tab" data-view="squad">
-  <i data-lucide="users"></i><span>Truppen</span>
- </button>
- <button class="tab" data-view="lineup">
-  <i data-lucide="clipboard-list"></i><span>Lagbygget</span>
- </button>
- <button class="tab" data-view="transfers">
-  <i data-lucide="arrow-left-right"></i><span>Transfer</span>
- </button>
- <button class="tab" data-view="season">
-  <i data-lucide="trophy"></i><span>Prognos</span>
- </button>
+ <button class="tab active" data-view="overview"><i data-lucide="layout-dashboard"></i><span>Översikt</span></button>
+ <button class="tab" data-view="squad"><i data-lucide="users"></i><span>Truppen</span></button>
+ <button class="tab" data-view="lineup"><i data-lucide="clipboard-list"></i><span>Lagbygget</span></button>
+ <button class="tab" data-view="transfers"><i data-lucide="arrow-left-right"></i><span>Transfer</span></button>
+ <button class="tab" data-view="season"><i data-lucide="trophy"></i><span>Prognos</span></button>
  <button class="tab" data-view="data">
   <i data-lucide="database"></i>
   <span class="desktop-label">Data & export</span>
@@ -890,43 +519,17 @@ dialog h2{color:#234b9a}
 </nav>
 
 <!-- ÖVERSIKT -->
-
 <section class="view active" id="overview">
-
  <div class="row">
-  <div>
-   <div class="eyebrow">SPORTCHEFENS ÖVERSIKT</div>
-   <h2>Så ser mitt Blåvit ut</h2>
-  </div>
+  <div><div class="eyebrow">SPORTCHEFENS ÖVERSIKT</div><h2>Så ser mitt Blåvit ut</h2></div>
   <span class="pill">EGEN ANALYS</span>
  </div>
-
  <div class="grid">
-  <div class="card">
-   <div class="stat-label">SPELARE I TRUPPEN</div>
-   <div class="stat-value" id="statPlayers">0</div>
-   <div class="stat-note">Registrerade spelare</div>
-  </div>
-
-  <div class="card">
-   <div class="stat-label">STARTELVAN</div>
-   <div class="stat-value" id="statLineup">0/11</div>
-   <div class="stat-note">Valda spelare</div>
-  </div>
-
-  <div class="card">
-   <div class="stat-label">TRANSFERBEHOV</div>
-   <div class="stat-value" id="statNeeds">0</div>
-   <div class="stat-note">Positioner att förstärka</div>
-  </div>
-
-  <div class="card">
-   <div class="stat-label">MITT POÄNGMÅL</div>
-   <div class="stat-value" id="statPoints">50</div>
-   <div class="stat-note">Poäng under säsongen</div>
-  </div>
+  <div class="card"><div class="stat-label">SPELARE I TRUPPEN</div><div class="stat-value" id="statPlayers">0</div><div class="stat-note">Registrerade spelare</div></div>
+  <div class="card"><div class="stat-label">STARTELVAN</div><div class="stat-value" id="statLineup">0/11</div><div class="stat-note">Valda spelare</div></div>
+  <div class="card"><div class="stat-label">TRANSFERBEHOV</div><div class="stat-value" id="statNeeds">0</div><div class="stat-note">Positioner att förstärka</div></div>
+  <div class="card"><div class="stat-label">MITT POÄNGMÅL</div><div class="stat-value" id="statPoints">50</div><div class="stat-note">Poäng under säsongen</div></div>
  </div>
-
  <div class="grid two">
   <div class="card">
    <h3>Min målsättning</h3>
@@ -934,14 +537,12 @@ dialog h2{color:#234b9a}
    <p id="overviewGoal"></p>
    <button class="btn small" onclick="showView('season')">Ändra målsättning →</button>
   </div>
-
   <div class="card">
    <h3>Mina viktigaste prioriteringar</h3>
    <div id="overviewNeeds"><p>Inga transferbehov registrerade ännu.</p></div>
    <button class="btn small" onclick="showView('transfers')">Hantera transferbehov →</button>
   </div>
  </div>
-
  <div class="active-lineup">
   <div class="active-lineup-header">
    <div>
@@ -951,62 +552,35 @@ dialog h2{color:#234b9a}
    </div>
    <span class="active-badge">STARTELVA</span>
   </div>
-
-  <div id="overviewLineup" class="presentation-empty">
-   Du har ännu inte valt någon aktuell startelva.
-  </div>
-
+  <div id="overviewLineup" class="presentation-empty">Du har ännu inte valt någon aktuell startelva.</div>
   <div class="presentation-footer">
    <span id="overviewLineupFormation">IFK GÖTEBORG</span>
    <button class="btn small" onclick="showView('lineup')">Hantera elvor →</button>
   </div>
  </div>
-
 </section>
 
 <!-- TRUPPEN -->
-
 <section class="view" id="squad">
  <div class="row">
-  <div>
-   <div class="eyebrow">SPELARREGISTER</div>
-   <h2>Truppen</h2>
-  </div>
+  <div><div class="eyebrow">SPELARREGISTER</div><h2>Truppen</h2></div>
   <button class="btn primary" onclick="openPlayer()">+ Lägg till spelare</button>
  </div>
-
  <div class="card">
   <div class="form-grid">
-   <div>
-    <label>Sök spelare</label>
-    <input id="playerSearch" placeholder="Sök namn..." oninput="renderSquad()">
-   </div>
+   <div><label>Sök spelare</label><input id="playerSearch" placeholder="Sök namn..." oninput="renderSquad()"></div>
    <div>
     <label>Filtrera position</label>
     <select id="positionFilter" onchange="renderSquad()">
-     <option value="">Alla positioner</option>
-     <option>Målvakt</option>
-     <option>Försvarare</option>
-     <option>Mittfältare</option>
-     <option>Anfallare</option>
+     <option value="">Alla positioner</option><option>Målvakt</option><option>Försvarare</option><option>Mittfältare</option><option>Anfallare</option>
     </select>
    </div>
   </div>
  </div>
-
  <div class="card">
   <div class="table-wrap">
    <table>
-    <thead>
-     <tr>
-      <th>Spelare</th>
-      <th>Position</th>
-      <th>Ålder</th>
-      <th>Betyg</th>
-      <th>Roll</th>
-      <th></th>
-     </tr>
-    </thead>
+    <thead><tr><th>Spelare</th><th>Position</th><th>Ålder</th><th>Betyg</th><th>Roll</th><th></th></tr></thead>
     <tbody id="squadTable"></tbody>
    </table>
   </div>
@@ -1015,38 +589,23 @@ dialog h2{color:#234b9a}
 </section>
 
 <!-- LAGBYGGET -->
-
 <section class="view" id="lineup">
  <div class="eyebrow">TAKTIK & FORMATION</div>
  <h2>Bygg din startelva</h2>
-
  <div class="card">
   <div class="form-grid">
    <div>
     <label>Formation</label>
     <select id="formation" onchange="changeFormation()">
-     <option value="433">4-3-3</option>
-     <option value="4231">4-2-3-1</option>
-     <option value="442">4-4-2</option>
-     <option value="352">3-5-2</option>
-     <option value="343">3-4-3</option>
+     <option value="433">4-3-3</option><option value="4231">4-2-3-1</option><option value="442">4-4-2</option><option value="352">3-5-2</option><option value="343">3-4-3</option>
     </select>
    </div>
-   <div>
-    <label>Namn på laguppställningen</label>
-    <input id="lineupName" placeholder="Ex. Min bästa elva">
-   </div>
+   <div><label>Namn på laguppställningen</label><input id="lineupName" placeholder="Ex. Min bästa elva"></div>
   </div>
  </div>
-
  <div class="card">
-  <div class="row">
-   <h3>Taktiktavlan</h3>
-   <span class="pill">Välj spelare per position</span>
-  </div>
-
+  <div class="row"><h3>Taktiktavlan</h3><span class="pill">Välj spelare per position</span></div>
   <div class="pitch" id="pitch"></div>
-
   <div class="row" style="margin-top:15px">
    <span class="muted" id="lineupCount">0 av 11 positioner fyllda</span>
    <div class="actions">
@@ -1055,7 +614,6 @@ dialog h2{color:#234b9a}
    </div>
   </div>
  </div>
-
  <div class="card">
   <h3>Mina laguppställningar</h3>
   <p>Välj vilken av dina sparade elvor som ska visas på översiktssidan.</p>
@@ -1064,94 +622,131 @@ dialog h2{color:#234b9a}
 </section>
 
 <!-- TRANSFER -->
-
 <section class="view" id="transfers">
- <div class="row">
   <div>
-   <div class="eyebrow">SPORTCHEFENS ARBETSYTA</div>
-   <h2>Vad behöver laget?</h2>
+  <div class="eyebrow">SPORTCHEFENS ARBETSYTA</div>
+  <h2>Vad behöver laget?</h2>
+ </div>
+
+ <div class="card transfer-budget-card">
+  <div class="eyebrow" style="color:#fcbd00">TRANSFERBUDGET</div>
+  <h3>Ekonomisk överblick</h3>
+  <div class="transfer-budget-breakdown">
+   <div><div class="stat-label">FÖRSÄLJNINGAR</div><div class="stat-value" id="budgetSales">0 kr</div><div class="stat-note">Uppskattad intäkt</div></div>
+   <div><div class="stat-label">LÅNEINTÄKTER</div><div class="stat-value" id="budgetLoans">0 kr</div><div class="stat-note">Uppskattade avgifter</div></div>
+   <div><div class="stat-label">NYFÖRVÄRV</div><div class="stat-value" id="budgetPurchases">0 kr</div><div class="stat-note">Uppskattade kostnader</div></div>
   </div>
-  <button class="btn primary" onclick="openNeed()">+ Lägg till behov</button>
+  <div class="transfer-budget-total">
+   <div class="stat-label">NETTO – TRANSFERFÖNSTER</div>
+   <div class="stat-value" id="budgetNet">0 kr</div>
+   <div class="stat-note" id="budgetNetNote">Intäkter minus kostnader för inkommande spelare</div>
+  </div>
  </div>
 
  <div class="card">
+  <div class="transfer-section-title">
+   <div><h3>Spelare ut</h3><p style="margin:3px 0 0">Planerade försäljningar och utlåningar från truppen.</p></div>
+   <button class="btn primary" onclick="openTransferOut()">+ Lägg till</button>
+  </div>
+  <div id="transferOutList"></div>
+  <div id="transferOutEmpty" class="transfer-empty">Inga spelare planerade för försäljning eller utlåning.</div>
+ </div>
+
+ <div class="card">
+  <div class="transfer-section-title">
+   <div><h3>Spelare in</h3><p style="margin:3px 0 0">Spelare du vill värva till laget.</p></div>
+   <button class="btn primary" onclick="openTransferIn()">+ Lägg till</button>
+  </div>
+  <div id="transferInList"></div>
+  <div id="transferInEmpty" class="transfer-empty">Inga nyförvärv registrerade ännu.</div>
+ </div>
+
+ <div class="card">
+  <div class="row">
+   <h3>Transferbehov</h3>
+   <button class="btn primary" onclick="openNeed()">+ Lägg till behov</button>
+  </div>
+ 
   <p>Identifiera lagets svagheter och beskriv vilken typ av spelare du vill rekrytera.</p>
+ 
   <div id="needsList"></div>
   <div id="needsEmpty" class="empty">Du har inte identifierat några behov ännu.</div>
  </div>
 
  <div class="card">
+  <div class="row">
   <h3>Transferstrategi</h3>
+ 
+  <button class="btn primary" onclick="saveStrategy()">Spara strategi</button>
+</div>
+ 
   <label>Min övergripande tanke med transferfönstret</label>
   <textarea id="transferStrategy" rows="4" placeholder="Ex. Prioritera en etablerad mittback och en central mittfältare..."></textarea>
-  <button class="btn primary" style="margin-top:10px" onclick="saveStrategy()">Spara strategi</button>
+ 
  </div>
+
+<!-- VISUELL TRANSFERPLAN -->
+<div class="active-lineup transfer-visual">
+  <div class="active-lineup-header">
+   <div>
+    <div class="eyebrow">SPORTCHEFENS RUM · TRUPPPLANERING</div>
+    <h3>Var behöver vi förstärka?</h3>
+    <div class="active-lineup-meta">
+     Var finns det ett gap mot behov in och köp in?
+    </div>
+   </div>
+   <span class="active-badge">TRANSFERPLAN</span>
+  </div>
+ 
+  <div id="transferPitch" class="presentation-empty">
+   Laddar transferplan...
+  </div>
+ 
+  <div class="presentation-footer">
+   <span id="transferPitchInfo">Truppens tänkta utseende</span>
+  </div>
+ 
+  <div class="transfer-legend">
+   <span><i class="legend-dot outgoing"></i> På väg ut</span>
+   <span><i class="legend-dot incoming"></i> På väg in</span>
+   <span><i class="legend-dot missing"></i> Behov saknas</span>
+   <span><i class="legend-dot unchanged"></i> Oförändrad</span>
+  </div>
+ </div>
+
+
 </section>
 
 <!-- PROGNOS -->
-
 <section class="view" id="season">
  <div class="eyebrow">ALLSVENSKAN</div>
  <h2>Min säsongsprognos</h2>
-
  <div class="card">
   <div class="form-grid">
-   <div>
-    <label>Säsong</label>
-    <input id="seasonYear" type="number" value="2027" onchange="saveSeason()">
-   </div>
+   <div><label>Säsong</label><input id="seasonYear" type="number" value="2027" onchange="saveSeason()"></div>
    <div>
     <label>Mitt mål med placeringen</label>
     <select id="targetPosition" onchange="saveSeason()">
-     <option value="1">Guld</option>
-     <option value="3">Topp 3</option>
-     <option value="6" selected>Topp 6</option>
-     <option value="8">Topp 8</option>
-     <option value="10">Topp 10</option>
-     <option value="12">Undvika nedre halvan</option>
+     <option value="1">Guld</option><option value="3">Topp 3</option><option value="6" selected>Topp 6</option><option value="8">Topp 8</option><option value="10">Topp 10</option><option value="12">Undvika nedre halvan</option>
     </select>
    </div>
-   <div>
-    <label>Mitt poängmål</label>
-    <input id="targetPoints" type="number" min="0" max="100" value="50" onchange="saveSeason()">
-   </div>
-   <div>
-    <label>Förväntad slutplacering</label>
-    <input id="expectedPosition" type="number" min="1" max="16" value="6" onchange="saveSeason()">
-   </div>
+   <div><label>Mitt poängmål</label><input type="number" id="targetPoints" min="0" max="100" value="50" onchange="saveSeason()"></div>
+   <div><label>Förväntad slutplacering</label><input type="number" id="expectedPosition" min="1" max="16" value="6" onchange="saveSeason()"></div>
   </div>
  </div>
-
  <div class="card">
   <h3>Vad krävs för att nå målet?</h3>
   <div class="grid two">
-   <div>
-    <label>Förväntade vinster</label>
-    <input type="number" id="expectedWins" value="14" min="0" max="30" onchange="calculatePoints()">
-   </div>
-   <div>
-    <label>Förväntade oavgjorda</label>
-    <input type="number" id="expectedDraws" value="8" min="0" max="30" onchange="calculatePoints()">
-   </div>
+   <div><label>Förväntade vinster</label><input type="number" id="expectedWins" value="14" min="0" max="30" onchange="calculatePoints()"></div>
+   <div><label>Förväntade oavgjorda</label><input type="number" id="expectedDraws" value="8" min="0" max="30" onchange="calculatePoints()"></div>
   </div>
-
   <div class="grid">
-   <div>
-    <div class="stat-label">BERÄKNADE POÄNG</div>
-    <div class="stat-value blue" id="calculatedPoints">50</div>
-   </div>
-   <div>
-    <div class="stat-label">MATCHER</div>
-    <div class="stat-value" id="calculatedMatches">22/30</div>
-   </div>
-   <div>
-    <div class="stat-label">KVARVARANDE</div>
-    <div class="stat-value" id="remainingMatches">8</div>
-   </div>
+   <div><div class="stat-label">BERÄKNADE POÄNG</div><div class="stat-value blue" id="calculatedPoints">50</div></div>
+   <div><div class="stat-label">MATCHER</div><div class="stat-value" id="calculatedMatches">22/30</div></div>
+   <div><div class="stat-label">KVARVARANDE</div><div class="stat-value" id="remainingMatches">8</div></div>
   </div>
   <p>Poäng räknas med 3 poäng för seger och 1 för oavgjort.</p>
  </div>
-
  <div class="card">
   <h3>Min analys av säsongen</h3>
   <label>Vad tror jag kommer att avgöra IFK:s säsong?</label>
@@ -1161,188 +756,152 @@ dialog h2{color:#234b9a}
 </section>
 
 <!-- DATA -->
-
 <section class="view" id="data">
  <div class="eyebrow">DIN INFORMATION</div>
  <h2>Data & export</h2>
-
  <div class="card">
   <h3>Din databas</h3>
   <p>All information lagras lokalt i din webbläsare. Du äger din data och kan exportera den när du vill.</p>
-
   <div class="grid">
-   <div>
-    <div class="stat-label">SPELARE</div>
-    <div class="stat-value" id="dataPlayers">0</div>
-   </div>
-   <div>
-    <div class="stat-label">LAGUPPSTÄLLNINGAR</div>
-    <div class="stat-value" id="dataLineups">0</div>
-   </div>
-   <div>
-    <div class="stat-label">TRANSFERBEHOV</div>
-    <div class="stat-value" id="dataNeeds">0</div>
-   </div>
-   <div>
-    <div class="stat-label">SÄSONG</div>
-    <div class="stat-value" id="dataYear">2027</div>
-   </div>
+   <div><div class="stat-label">SPELARE</div><div class="stat-value" id="dataPlayers">0</div></div>
+   <div><div class="stat-label">LAGUPPSTÄLLNINGAR</div><div class="stat-value" id="dataLineups">0</div></div>
+   <div><div class="stat-label">TRANSFERBEHOV</div><div class="stat-value" id="dataNeeds">0</div></div>
+   <div><div class="stat-label">SÄSONG</div><div class="stat-value" id="dataYear">2027</div></div>
   </div>
  </div>
-
  <div class="grid two">
-  <div class="card">
-   <h3>JSON – komplett backup</h3>
-   <p>Exportera hela databasen.</p>
-   <button class="btn primary" onclick="exportJSON()">Exportera JSON</button>
-  </div>
-  <div class="card">
-   <h3>CSV – spelarregister</h3>
-   <p>Öppna truppen i Excel.</p>
-   <button class="btn" onclick="exportCSV()">Exportera CSV</button>
-  </div>
+  <div class="card"><h3>JSON – komplett backup</h3><p>Exportera hela databasen.</p><button class="btn primary" onclick="exportJSON()">Exportera JSON</button></div>
+  <div class="card"><h3>CSV – spelarregister</h3><p>Öppna truppen i Excel.</p><button class="btn" onclick="exportCSV()">Exportera CSV</button></div>
  </div>
-
  <div class="card">
-  <h3>Återställ databas</h3>
-  <p>Importera en tidigare JSON-export.</p>
+  <h3>Återställ databas</h3><p>Importera en tidigare JSON-export.</p>
   <input type="file" id="importFile" accept=".json,application/json">
   <button class="btn primary" style="margin-top:12px" onclick="importJSON()">Importera JSON</button>
  </div>
-
- <div class="card">
-  <h3>Återställ appen</h3>
-  <p>Radera all lokal data och börja om från början.</p>
-  <button class="btn" onclick="resetData()">Radera all data</button>
- </div>
+ <div class="card"><h3>Återställ appen</h3><p>Radera all lokal data och börja om från början.</p><button class="btn" onclick="resetData()">Radera all data</button></div>
 </section>
-
 </main>
 
-<footer>
- SURMI.SE · BLÅVIT<br>
- Think big. Ship small. Learn fast.
-</footer>
+<footer>SURMI.SE · BLÅVIT<br>Think big. Ship small. Learn fast.</footer>
 
 <!-- SPELARDIALOG -->
-
 <dialog id="playerDialog">
- <button class="btn small close" onclick="playerDialog.close()">Stäng</button>
+ <button class="btn small close" onclick="document.getElementById('playerDialog').close()">Stäng</button>
  <h2 id="playerDialogTitle">Ny spelare</h2>
  <input type="hidden" id="editPlayerId">
-
- <div class="field">
-  <label>Namn</label>
-  <input id="pName" placeholder="Spelarens namn">
- </div>
-
+ <div class="field"><label>Namn</label><input id="pName" placeholder="Spelarens namn"></div>
  <div class="form-grid">
-  <div class="field">
-   <label>Position</label>
-   <select id="pPosition">
-    <option>Målvakt</option>
-    <option>Försvarare</option>
-    <option>Mittfältare</option>
-    <option>Anfallare</option>
-   </select>
-  </div>
-  <div class="field">
-   <label>Ålder</label>
-   <input id="pAge" type="number" min="15" max="50">
-  </div>
-  <div class="field">
-   <label>Primär roll / position</label>
-   <input id="pRole" placeholder="Ex. Mittback">
-  </div>
-  <div class="field">
-   <label>Tröjnummer</label>
-   <input id="pNumber" type="number">
-  </div>
-  <div class="field">
-   <label>Kontrakt till</label>
-   <input id="pContract" placeholder="Ex. 2028">
-  </div>
-  <div class="field">
-   <label>Ditt betyg (1–10)</label>
-   <input id="pRating" type="number" min="1" max="10" value="5">
-  </div>
+  <div class="field"><label>Position</label><select id="pPosition"><option>Målvakt</option><option>Försvarare</option><option>Mittfältare</option><option>Anfallare</option></select></div>
+  <div class="field"><label>Ålder</label><input id="pAge" type="number" min="15" max="50"></div>
+  <div class="field"><label>Primär roll / position</label><input id="pRole" placeholder="Ex. Mittback"></div>
+  <div class="field"><label>Tröjnummer</label><input id="pNumber" type="number"></div>
+  <div class="field"><label>Kontrakt till</label><input id="pContract" placeholder="Ex. 2028"></div>
+  <div class="field"><label>Ditt betyg (1–10)</label><input id="pRating" type="number" min="1" max="10" value="5"></div>
   <div class="field">
    <label>Truppstatus</label>
-   <select id="pStatus">
-    <option>Startspelare</option>
-    <option>Rotation</option>
-    <option>Talang</option>
-    <option>Reserv</option>
-    <option>Utlånad</option>
-    <option>Överflödig</option>
-   </select>
+   <select id="pStatus"><option>Startspelare</option><option>Rotation</option><option>Talang</option><option>Reserv</option><option>Utlånad</option><option>Överflödig</option></select>
   </div>
  </div>
-
  <div class="field">
-  <label>Porträtt – bildadress (URL)</label>
-  <input id="pPhoto" placeholder="https://...jpg">
-  <div class="photo-preview">
-   <div id="photoPreview" class="player-photo">?</div>
-   <span class="muted">Klistra in en bildadress för spelarens porträtt.</span>
-  </div>
+  <label>Porträtt – bildadress (URL)</label><input id="pPhoto" placeholder="https://...jpg">
+  <div class="photo-preview"><div id="photoPreview" class="player-photo">?</div><span class="muted">Klistra in en bildadress för spelarens porträtt.</span></div>
  </div>
-
- <div class="field">
-  <label>Egna kommentarer</label>
-  <textarea id="pNotes" rows="3"></textarea>
- </div>
-
+ <div class="field"><label>Egna kommentarer</label><textarea id="pNotes" rows="3"></textarea></div>
  <button class="btn primary" onclick="savePlayer()">Spara spelare</button>
 </dialog>
 
-<!-- TRANSFERDIALOG -->
-
+<!-- TRANSFERBEHOVSDIALOG -->
 <dialog id="needDialog">
- <button class="btn small close" onclick="needDialog.close()">Stäng</button>
+ <button class="btn small close" onclick="document.getElementById('needDialog').close()">Stäng</button>
  <h2>Nytt transferbehov</h2>
  <input type="hidden" id="editNeedId">
-
  <div class="field">
   <label>Position</label>
   <select id="nPosition">
-   <option>Målvakt</option>
-   <option>Mittback</option>
-   <option>Högerback</option>
-   <option>Vänsterback</option>
-   <option>Central mittfältare</option>
-   <option>Defensiv mittfältare</option>
-   <option>Offensiv mittfältare</option>
-   <option>Högerytter</option>
-   <option>Vänsterytter</option>
-   <option>Anfallare</option>
+   <option>Målvakt</option><option>Mittback</option><option>Högerback</option><option>Vänsterback</option>
+   <option>Central mittfältare</option><option>Defensiv mittfältare</option><option>Offensiv mittfältare</option>
+   <option>Högerytter</option><option>Vänsterytter</option><option>Anfallare</option>
   </select>
  </div>
-
  <div class="field">
   <label>Prioritet</label>
-  <select id="nPriority">
-   <option value="high">Högt behov</option>
-   <option value="medium">Medel</option>
-   <option value="low">Lågt behov</option>
-  </select>
+  <select id="nPriority"><option value="high">Högt behov</option><option value="medium">Medel</option><option value="low">Lågt behov</option></select>
  </div>
-
- <div class="field">
-  <label>Vilken typ av spelare behöver vi?</label>
-  <textarea id="nDescription" rows="4"></textarea>
- </div>
-
+ <div class="field"><label>Vilken typ av spelare behöver vi?</label><textarea id="nDescription" rows="4"></textarea></div>
  <button class="btn primary" onclick="saveNeed()">Spara behov</button>
 </dialog>
 
-<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<!-- SPELARE UT -->
+<dialog id="transferOutDialog">
+ <button class="btn small close" onclick="document.getElementById('transferOutDialog').close()">Stäng</button>
+ <h2 id="transferOutTitle">Planera spelare ut</h2>
+ <input type="hidden" id="transferOutId">
+ <div class="field">
+  <label>Spelare</label>
+  <select id="transferOutPlayer"></select>
+ </div>
+ <div class="field">
+  <label>Typ av övergång</label>
+  <select id="transferOutType" onchange="toggleTransferOutFields()">
+   <option value="sale">Försäljning</option>
+   <option value="loan">Utlåning</option>
+  </select>
+ </div>
+ <div class="field">
+  <label id="transferOutFeeLabel">Uppskattad försäljningssumma (kr)</label>
+  <input id="transferOutFee" type="number" min="0" step="100000" placeholder="Ex. 5000000">
+ </div>
+ <div class="field" id="transferOutPeriodField" style="display:none">
+  <label>Låneperiod</label>
+  <input id="transferOutPeriod" placeholder="Ex. resten av säsongen 2027">
+ </div>
+ <div class="field">
+  <label>Kommentar (valfritt)</label>
+  <textarea id="transferOutNotes" rows="3" placeholder="Ex. Kan säljas vid rätt bud..."></textarea>
+ </div>
+ <button class="btn primary" onclick="saveTransferOut()">Spara</button>
+</dialog>
 
+<!-- SPELARE IN -->
+<dialog id="transferInDialog">
+ <button class="btn small close" onclick="document.getElementById('transferInDialog').close()">Stäng</button>
+ <h2 id="transferInTitle">Registrera nyförvärv</h2>
+ <input type="hidden" id="transferInId">
+ <div class="field"><label>Spelare / namn</label><input id="transferInName" placeholder="Spelarens namn"></div>
+ <div class="field">
+  <label>Position</label>
+  <select id="transferInPosition">
+   <option>Målvakt</option><option>Mittback</option><option>Högerback</option><option>Vänsterback</option>
+   <option>Central mittfältare</option><option>Defensiv mittfältare</option><option>Offensiv mittfältare</option>
+   <option>Högerytter</option><option>Vänsterytter</option><option>Anfallare</option>
+  </select>
+ </div>
+ <div class="field">
+  <label>Kategori</label>
+  <select id="transferInCategory">
+   <option>Ung potential</option><option>Leverera direkt</option><option>Utvecklingsbar</option>
+   <option>Spetsvärvning</option><option>Backup / bredd</option>
+  </select>
+ </div>
+ <div class="form-grid">
+  <div class="field">
+   <label>Prioritet</label>
+   <select id="transferInPriority"><option value="high">Hög</option><option value="medium">Medel</option><option value="low">Låg</option></select>
+  </div>
+  <div class="field">
+   <label>Uppskattad kostnad (kr)</label>
+   <input id="transferInFee" type="number" min="0" step="100000" placeholder="Ex. 3000000">
+  </div>
+ </div>
+ <div class="field"><label>Kommentar / kravprofil</label><textarea id="transferInNotes" rows="4" placeholder="Ex. Snabb, vänsterfotad, erfarenhet från Allsvenskan..."></textarea></div>
+ <button class="btn primary" onclick="saveTransferIn()">Spara nyförvärv</button>
+</dialog>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <script>
 const KEY="surmi_blavit_v1";
 
 /* TRUPPUNDERLAG */
-
 const initialSquad=[
 ["Jonathan Rasheed","Målvakt",1,"Målvakt"],
 ["Viktor Andersson","Målvakt",12,"Målvakt"],
@@ -1378,33 +937,14 @@ const initialSquad=[
 const defaultData=()=>({
  version:2,
  club:"IFK Göteborg",
- season:{
-  year:2027,
-  targetPosition:6,
-  targetPoints:50,
-  expectedPosition:6,
-  wins:14,
-  draws:8,
-  analysis:""
- },
+ season:{year:2027,targetPosition:6,targetPoints:50,expectedPosition:6,wins:14,draws:8,analysis:""},
  players:initialSquad.map((p,i)=>({
-  id:"ifk_"+i,
-  name:p[0],
-  position:p[1],
-  number:p[2],
-  role:p[3],
-  age:"",
-  contract:"",
-  rating:5,
-  status:p[3]==="Utlånad"?"Utlånad":"Rotation",
-  notes:"",
-  photo:"",
-  source:"IFK Göteborg A-lag 2026"
+  id:"ifk_"+i,name:p[0],position:p[1],number:p[2],role:p[3],age:"",
+  contract:"",rating:5,status:p[3]==="Utlånad"?"Utlånad":"Rotation",
+  notes:"",photo:"",source:"IFK Göteborg A-lag 2026"
  })),
- lineups:[],
- activeLineup:null,
- needs:[],
- strategy:""
+ lineups:[],activeLineup:null,needs:[],strategy:"",
+ transferOut:[],transferIn:[]
 });
 
 let db=defaultData();
@@ -1413,46 +953,27 @@ let currentFormation="433";
 let editingLineupId=null;
 
 /* DATABAS */
-
 function loadData(){
  try{
   const saved=localStorage.getItem(KEY);
-
   if(saved){
    const parsed=JSON.parse(saved);
    db={...defaultData(),...parsed};
    db.season={...defaultData().season,...(parsed.season||{})};
+   db.transferOut=Array.isArray(parsed.transferOut)?parsed.transferOut:[];
+   db.transferIn=Array.isArray(parsed.transferIn)?parsed.transferIn:[];
+   db.players=(parsed.players||[]).map(p=>({...p,photo:p.photo||"",number:p.number||""}));
 
-   db.players=(parsed.players||[]).map(p=>({
-    ...p,
-    photo:p.photo||"",
-    number:p.number||""
-   }));
-
-   const existingNames=new Set(
-    db.players.map(p=>String(p.name||"").trim().toLowerCase())
-   );
-
+   const existingNames=new Set(db.players.map(p=>String(p.name||"").trim().toLowerCase()));
    defaultData().players.forEach(player=>{
     const name=String(player.name||"").trim().toLowerCase();
-
-    if(!existingNames.has(name)){
-     db.players.push({...player});
-     existingNames.add(name);
-    }
+    if(!existingNames.has(name)){db.players.push({...player});existingNames.add(name)}
    });
 
-   // Säkerställ att aktiv elva finns kvar.
-   if(!db.lineups.some(l=>l.id===db.activeLineup)){
-    db.activeLineup=db.lineups[0]?.id||null;
-   }
-
+   if(!db.lineups.some(l=>l.id===db.activeLineup))db.activeLineup=db.lineups[0]?.id||null;
    localStorage.setItem(KEY,JSON.stringify(db));
   }
- }catch(e){
-  console.error("Kunde inte läsa databasen",e);
- }
-
+ }catch(e){console.error("Kunde inte läsa databasen",e)}
  renderAll();
 }
 
@@ -1460,66 +981,45 @@ function saveData(){
  localStorage.setItem(KEY,JSON.stringify(db));
  renderOverview();
  renderData();
+ renderTransferPlans();
+ renderTransferVisual();
 }
-
-function uid(){
- return Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-}
-
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
 function initials(name){
- return String(name||"?")
-  .split(/\s+/)
-  .slice(0,2)
-  .map(x=>x[0]||"")
-  .join("")
-  .toUpperCase();
+ return String(name||"?").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
 }
-
 function photoHTML(p,large=false){
  const cls=large?"player-photo large":"player-photo";
-
  return p.photo
   ? `<img class="${cls}" src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="this.outerHTML='<span class=\\'${cls}\\'>${esc(initials(p.name))}</span>'">`
   : `<span class="${cls}">${esc(initials(p.name))}</span>`;
 }
-
-function refreshIcons(){
- if(window.lucide)lucide.createIcons();
-}
+function refreshIcons(){if(window.lucide)lucide.createIcons()}
 
 /* NAVIGATION */
-
 function showView(name){
  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
-
  document.getElementById(name).classList.add("active");
  document.querySelector(`[data-view="${name}"]`).classList.add("active");
 
  renderAll();
+
+ if(name==="transfers"){
+  renderTransferVisual();
+ }
+
  refreshIcons();
  window.scrollTo({top:0,behavior:"smooth"});
 }
-
-document.querySelectorAll(".tab").forEach(t=>{
- t.addEventListener("click",()=>showView(t.dataset.view));
-});
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>showView(t.dataset.view)));
 
 /* SPELARE */
-
 function openPlayer(id=null){
  const p=db.players.find(x=>x.id===id);
-
  document.getElementById("playerDialogTitle").textContent=p?"Redigera spelare":"Ny spelare";
  document.getElementById("editPlayerId").value=id||"";
  document.getElementById("pName").value=p?.name||"";
@@ -1532,35 +1032,26 @@ function openPlayer(id=null){
  document.getElementById("pStatus").value=p?.status||"Rotation";
  document.getElementById("pNotes").value=p?.notes||"";
  document.getElementById("pPhoto").value=p?.photo||"";
-
  updatePhotoPreview();
- playerDialog.showModal();
+ document.getElementById("playerDialog").showModal();
 }
-
 function updatePhotoPreview(){
  const url=document.getElementById("pPhoto").value.trim();
  const name=document.getElementById("pName").value||"?";
  const box=document.getElementById("photoPreview");
-
  box.innerHTML=url
   ? `<img src="${esc(url)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.parentElement.textContent='${esc(initials(name))}'">`
   : esc(initials(name));
 }
-
 document.getElementById("pPhoto").addEventListener("input",updatePhotoPreview);
 document.getElementById("pName").addEventListener("input",updatePhotoPreview);
 
 function savePlayer(){
  const name=document.getElementById("pName").value.trim();
-
  if(!name)return alert("Ange spelarens namn.");
-
  const id=document.getElementById("editPlayerId").value;
-
  const player={
-  id:id||uid(),
-  name,
-  position:document.getElementById("pPosition").value,
+  id:id||uid(),name,position:document.getElementById("pPosition").value,
   age:Number(document.getElementById("pAge").value)||"",
   role:document.getElementById("pRole").value.trim(),
   number:document.getElementById("pNumber").value,
@@ -1570,91 +1061,46 @@ function savePlayer(){
   notes:document.getElementById("pNotes").value.trim(),
   photo:document.getElementById("pPhoto").value.trim()
  };
-
- if(id){
-  db.players=db.players.map(p=>p.id===id?player:p);
- }else{
-  db.players.push(player);
- }
-
+ if(id)db.players=db.players.map(p=>p.id===id?player:p);
+ else db.players.push(player);
  saveData();
- playerDialog.close();
+ document.getElementById("playerDialog").close();
  renderAll();
 }
-
 function deletePlayer(id){
  if(!confirm("Ta bort spelaren?"))return;
-
  db.players=db.players.filter(p=>p.id!==id);
-
- db.lineups.forEach(l=>{
-  l.slots=l.slots.map(x=>x===id?"":x);
- });
-
- saveData();
- renderAll();
+ db.lineups.forEach(l=>{l.slots=l.slots.map(x=>x===id?"":x)});
+ saveData();renderAll();
 }
 
 /* SPELARREGISTER */
-
 function renderSquad(){
  const search=(document.getElementById("playerSearch")?.value||"").toLowerCase();
  const filter=document.getElementById("positionFilter")?.value||"";
-
  const groups=["Målvakt","Försvarare","Mittfältare","Anfallare"];
-
- const filtered=db.players.filter(p=>
-  p.name.toLowerCase().includes(search)&&
-  (!filter||p.position===filter)
- );
-
+ const filtered=db.players.filter(p=>p.name.toLowerCase().includes(search)&&(!filter||p.position===filter));
  const sorted=groups.map(group=>({
   name:group,
-  players:filtered
-   .filter(p=>p.position===group)
-   .sort((a,b)=>{
-    const na=Number(a.number)||999;
-    const nb=Number(b.number)||999;
-    return na-nb;
-   })
+  players:filtered.filter(p=>p.position===group).sort((a,b)=>(Number(a.number)||999)-(Number(b.number)||999))
  })).filter(group=>group.players.length);
-
  document.getElementById("squadEmpty").style.display=filtered.length?"none":"block";
-
  document.getElementById("squadTable").innerHTML=sorted.map(group=>`
-  <tr>
-   <td colspan="6" style="background:#eaf0f9;color:#234b9a;font-weight:800;letter-spacing:1px;padding:14px 9px">
-    ${group.name.toUpperCase()}
-    <span style="color:#7889a2;font-weight:400">(${group.players.length})</span>
-   </td>
-  </tr>
-
+  <tr><td colspan="6" style="background:#eaf0f9;color:#234b9a;font-weight:800;letter-spacing:1px;padding:14px 9px">
+   ${group.name.toUpperCase()} <span style="color:#7889a2;font-weight:400">(${group.players.length})</span>
+  </td></tr>
   ${group.players.map(p=>`
    <tr>
-    <td>
-     <div class="player-cell">
-      ${photoHTML(p)}
-      <div>
-       <strong>${esc(p.number?p.number+". ":"")}${esc(p.name)}</strong>
-       <br><span class="muted">${esc(p.contract||"Kontrakt ej angivet")}</span>
-      </div>
-     </div>
-    </td>
-    <td>${esc(p.role||p.position)}</td>
-    <td>${esc(p.age||"–")}</td>
-    <td><strong>${esc(p.rating)}/10</strong></td>
+    <td><div class="player-cell">${photoHTML(p)}<div><strong>${esc(p.number?p.number+". ":"")}${esc(p.name)}</strong><br><span class="muted">${esc(p.contract||"Kontrakt ej angivet")}</span></div></div></td>
+    <td>${esc(p.role||p.position)}</td><td>${esc(p.age||"–")}</td><td><strong>${esc(p.rating)}/10</strong></td>
     <td><span class="pill">${esc(p.status)}</span></td>
-    <td>
-     <button class="btn small" onclick="openPlayer('${p.id}')">Ändra</button>
-     <button class="btn small" onclick="deletePlayer('${p.id}')">×</button>
-    </td>
+    <td><button class="btn small" onclick="openPlayer('${esc(p.id)}')">Ändra</button> <button class="btn small" onclick="deletePlayer('${esc(p.id)}')">×</button></td>
    </tr>
   `).join("")}
  `).join("");
 }
 
 /* FORMATIONER */
-
 const formations={
  "433":[["MV"],["VB","MB","MB","HB"],["CM","DM","CM"],["VY","AN","HY"]],
  "4231":[["MV"],["VB","MB","MB","HB"],["DM","DM"],["VY","OM","HY"],["AN"]],
@@ -1662,336 +1108,510 @@ const formations={
  "352":[["MV"],["MB","MB","MB"],["VB","CM","DM","CM","HB"],["AN","AN"]],
  "343":[["MV"],["MB","MB","MB"],["VB","CM","CM","HB"],["VY","AN","HY"]]
 };
-
 function changeFormation(){
  const next=document.getElementById("formation").value;
-
  if(!confirm("Byta formation? Din nuvarande laguppställning återställs.")){
-  document.getElementById("formation").value=currentFormation;
-  return;
+  document.getElementById("formation").value=currentFormation;return;
  }
-
- currentFormation=next;
- slots=[];
- renderPitch();
+ currentFormation=next;slots=[];renderPitch();
 }
-
-function getSlotCount(){
- return formations[currentFormation].flat().length;
-}
-
+function getSlotCount(){return formations[currentFormation].flat().length}
 function groupPlayers(){
  const groups=["Målvakt","Försvarare","Mittfältare","Anfallare"];
-
- return groups.map(g=>({
-  name:g,
-  players:db.players.filter(p=>p.position===g&&p.status!=="Utlånad")
- }));
+ return groups.map(g=>({name:g,players:db.players.filter(p=>p.position===g&&p.status!=="Utlånad")}));
 }
-
 function renderPitch(){
  const formation=formations[currentFormation];
- const pitch=document.getElementById("pitch");
-
- pitch.innerHTML=formation.map((line,lineIndex)=>`
+ document.getElementById("pitch").innerHTML=formation.map((line,lineIndex)=>`
   <div class="pitch-row">
    ${line.map((pos,index)=>{
     const slotIndex=formation.slice(0,lineIndex).reduce((a,b)=>a+b.length,0)+index;
     const selected=slots[slotIndex]||"";
     const player=db.players.find(p=>p.id===selected);
-
-    return `
-     <div class="slot">
-      <div class="position">${esc(pos)}</div>
-      ${player?photoHTML(player):'<div class="player-photo pitch-photo">?</div>'}
-      <div class="slot-name">${esc(player?.name||"Välj spelare")}</div>
-      <select onchange="selectPlayer(${slotIndex},this.value)">
-       <option value="">Välj spelare</option>
-       ${groupPlayers().map(g=>g.players.length?`
-        <optgroup label="${g.name}">
-         ${g.players.map(p=>`
-          <option value="${p.id}" ${selected===p.id?"selected":""}>
-           ${esc(p.number?p.number+" – ":"")}${esc(p.name)}
-          </option>
-         `).join("")}
-        </optgroup>
-       `:"").join("")}
-      </select>
-     </div>
-    `;
+    return `<div class="slot">
+     <div class="position">${esc(pos)}</div>
+     ${player?photoHTML(player):'<div class="player-photo pitch-photo">?</div>'}
+     <div class="slot-name">${esc(player?.name||"Välj spelare")}</div>
+     <select onchange="selectPlayer(${slotIndex},this.value)">
+      <option value="">Välj spelare</option>
+      ${groupPlayers().map(g=>g.players.length?`<optgroup label="${g.name}">
+       ${g.players.map(p=>`<option value="${esc(p.id)}" ${selected===p.id?"selected":""}>${esc(p.number?p.number+" – ":"")}${esc(p.name)}</option>`).join("")}
+      </optgroup>`:"").join("")}
+     </select>
+    </div>`;
    }).join("")}
   </div>
  `).join("");
-
- const count=slots.filter(Boolean).length;
-
- document.getElementById("lineupCount").textContent=
-  count+" av "+getSlotCount()+" positioner fyllda";
+ document.getElementById("lineupCount").textContent=slots.filter(Boolean).length+" av "+getSlotCount()+" positioner fyllda";
 }
-
 function selectPlayer(index,id){
- if(id&&slots.some((x,i)=>x===id&&i!==index)){
-  alert("Spelaren är redan placerad på en annan position.");
-  renderPitch();
-  return;
- }
-
- slots[index]=id;
- renderPitch();
+ if(id&&slots.some((x,i)=>x===id&&i!==index)){alert("Spelaren är redan placerad på en annan position.");renderPitch();return}
+ slots[index]=id;renderPitch();
 }
 
 /* NY STARTELVA */
-
 function newLineup(){
- if(!confirm("Skapa en helt ny startelva? Dina sparade laguppställningar finns kvar.")){
-  return;
- }
-
- editingLineupId=null;
- currentFormation="433";
- slots=[];
-
+ if(!confirm("Skapa en helt ny startelva? Dina sparade laguppställningar finns kvar."))return;
+ editingLineupId=null;currentFormation="433";slots=[];
  document.getElementById("formation").value="433";
  document.getElementById("lineupName").value="";
-
  renderPitch();
 }
 
 /* SPARA LAGUPPSTÄLLNING */
-
 function saveLineup(){
  const name=document.getElementById("lineupName").value.trim()||"Min laguppställning";
-
- if(!slots.some(Boolean)){
-  return alert("Välj minst en spelare.");
- }
-
- const duplicate=db.lineups.find(l=>
-  l.name.trim().toLowerCase()===name.toLowerCase()&&
-  l.id!==editingLineupId
- );
-
- if(duplicate){
-  return alert("Det finns redan en laguppställning med namnet \""+duplicate.name+"\". Välj ett annat namn.");
- }
-
+ if(!slots.some(Boolean))return alert("Välj minst en spelare.");
+ const duplicate=db.lineups.find(l=>l.name.trim().toLowerCase()===name.toLowerCase()&&l.id!==editingLineupId);
+ if(duplicate)return alert("Det finns redan en laguppställning med namnet \""+duplicate.name+"\". Välj ett annat namn.");
  if(editingLineupId){
   const index=db.lineups.findIndex(l=>l.id===editingLineupId);
-
-  if(index!==-1){
-   db.lineups[index]={
-    ...db.lineups[index],
-    name,
-    formation:currentFormation,
-    slots:[...slots],
-    updated:new Date().toISOString()
-   };
-  }else{
-   editingLineupId=null;
-   return saveLineup();
-  }
-
+  if(index!==-1)db.lineups[index]={...db.lineups[index],name,formation:currentFormation,slots:[...slots],updated:new Date().toISOString()};
+  else{editingLineupId=null;return saveLineup()}
  }else{
-  const lineup={
-   id:uid(),
-   name,
-   formation:currentFormation,
-   slots:[...slots],
-   updated:new Date().toISOString()
-  };
-
-  db.lineups.push(lineup);
-  editingLineupId=lineup.id;
-
-  // Första sparade elvan blir automatiskt aktuell.
-  if(!db.activeLineup){
-   db.activeLineup=lineup.id;
-  }
+  const lineup={id:uid(),name,formation:currentFormation,slots:[...slots],updated:new Date().toISOString()};
+  db.lineups.push(lineup);editingLineupId=lineup.id;
+  if(!db.activeLineup)db.activeLineup=lineup.id;
  }
-
- saveData();
- renderSavedLineups();
- renderOverview();
-
- alert("Laguppställningen har sparats!");
+ saveData();renderSavedLineups();renderOverview();alert("Laguppställningen har sparats!");
 }
 
 /* SPARADE ELVOR */
-
 function renderSavedLineups(){
  const c=document.getElementById("savedLineups");
-
- if(!db.lineups.length){
-  c.innerHTML="<p>Inga sparade laguppställningar.</p>";
-  return;
- }
-
+ if(!db.lineups.length){c.innerHTML="<p>Inga sparade laguppställningar.</p>";return}
  c.innerHTML=db.lineups.map(l=>{
   const isActive=l.id===db.activeLineup;
-
-  return `
-   <div class="lineup-item">
-    <div class="lineup-item-info">
-     <strong>${esc(l.name)}</strong>
-     <span class="muted">
-      ${esc(l.formation)} · ${l.slots.filter(Boolean).length} spelare
-     </span>
-     ${isActive?'<br><span class="pill low">Aktuell startelva</span>':""}
-    </div>
-
-    <div class="lineup-item-actions">
-     ${isActive
-      ? '<button class="btn small current" disabled>✓ Aktuell</button>'
-      : `<button class="btn small primary" onclick="setActiveLineup('${l.id}')">Ange som aktuell</button>`
-     }
-
-     <button class="btn small" onclick="loadLineup('${l.id}')">Öppna</button>
-     <button class="btn small" onclick="deleteLineup('${l.id}')">×</button>
-    </div>
+  return `<div class="lineup-item">
+   <div class="lineup-item-info">
+    <strong>${esc(l.name)}</strong><span class="muted">${esc(l.formation)} · ${l.slots.filter(Boolean).length} spelare</span>
+    ${isActive?'<br><span class="pill low">Aktuell startelva</span>':""}
    </div>
-  `;
+   <div class="lineup-item-actions">
+    ${isActive?'<button class="btn small current" disabled>✓ Aktuell</button>':`<button class="btn small primary" onclick="setActiveLineup('${esc(l.id)}')">Ange som aktuell</button>`}
+    <button class="btn small" onclick="loadLineup('${esc(l.id)}')">Öppna</button>
+    <button class="btn small" onclick="deleteLineup('${esc(l.id)}')">×</button>
+   </div>
+  </div>`;
  }).join("");
 }
-
-/* VÄLJ AKTUELL STARTELVA */
-
 function setActiveLineup(id){
- const lineup=db.lineups.find(l=>l.id===id);
- if(!lineup)return;
-
- db.activeLineup=id;
-
- saveData();
- renderSavedLineups();
- renderOverview();
+ const lineup=db.lineups.find(l=>l.id===id);if(!lineup)return;
+ db.activeLineup=id;saveData();renderSavedLineups();renderOverview();
 }
-
-/* ÖPPNA OCH REDIGERA */
-
 function loadLineup(id){
- const l=db.lineups.find(x=>x.id===id);
- if(!l)return;
-
- editingLineupId=l.id;
- currentFormation=l.formation;
- slots=[...l.slots];
-
+ const l=db.lineups.find(x=>x.id===id);if(!l)return;
+ editingLineupId=l.id;currentFormation=l.formation;slots=[...l.slots];
  document.getElementById("formation").value=currentFormation;
  document.getElementById("lineupName").value=l.name;
-
  showView("lineup");
 }
-
-/* TA BORT ELVA */
-
 function deleteLineup(id){
  if(!confirm("Ta bort laguppställningen?"))return;
-
  db.lineups=db.lineups.filter(l=>l.id!==id);
-
- if(db.activeLineup===id){
-  db.activeLineup=db.lineups[0]?.id||null;
- }
-
+ if(db.activeLineup===id)db.activeLineup=db.lineups[0]?.id||null;
  if(editingLineupId===id){
-  editingLineupId=null;
-  slots=[];
-  currentFormation="433";
-
+  editingLineupId=null;slots=[];currentFormation="433";
   document.getElementById("formation").value="433";
   document.getElementById("lineupName").value="";
  }
-
- saveData();
- renderSavedLineups();
- renderOverview();
- renderPitch();
+ saveData();renderSavedLineups();renderOverview();renderPitch();
 }
 
 /* TRANSFERBEHOV */
-
 function openNeed(id=null){
  const n=db.needs.find(x=>x.id===id);
-
  document.getElementById("editNeedId").value=id||"";
  document.getElementById("nPosition").value=n?.position||"Mittback";
  document.getElementById("nPriority").value=n?.priority||"high";
  document.getElementById("nDescription").value=n?.description||"";
-
- needDialog.showModal();
+ document.getElementById("needDialog").showModal();
 }
-
 function saveNeed(){
  const id=document.getElementById("editNeedId").value;
-
- const need={
-  id:id||uid(),
-  position:document.getElementById("nPosition").value,
-  priority:document.getElementById("nPriority").value,
-  description:document.getElementById("nDescription").value.trim()
- };
-
- if(id){
-  db.needs=db.needs.map(n=>n.id===id?need:n);
- }else{
-  db.needs.push(need);
- }
-
- saveData();
- needDialog.close();
- renderNeeds();
+ const need={id:id||uid(),position:document.getElementById("nPosition").value,priority:document.getElementById("nPriority").value,description:document.getElementById("nDescription").value.trim()};
+ if(id)db.needs=db.needs.map(n=>n.id===id?need:n);else db.needs.push(need);
+ saveData();document.getElementById("needDialog").close();renderNeeds();
 }
-
 function deleteNeed(id){
  if(!confirm("Ta bort behovet?"))return;
-
- db.needs=db.needs.filter(n=>n.id!==id);
- saveData();
- renderNeeds();
+ db.needs=db.needs.filter(n=>n.id!==id);saveData();renderNeeds();
 }
-
 function renderNeeds(){
  const c=document.getElementById("needsList");
-
- document.getElementById("needsEmpty").style.display=
-  db.needs.length?"none":"block";
-
- const labels={
-  high:"Högt behov",
-  medium:"Medel",
-  low:"Lågt behov"
- };
-
+ document.getElementById("needsEmpty").style.display=db.needs.length?"none":"block";
+ const labels={high:"Högt behov",medium:"Medel",low:"Lågt behov"};
  c.innerHTML=db.needs.map(n=>`
   <div class="need">
-   <div style="flex:1">
-    <strong>${esc(n.position)}</strong>
-    <span class="pill ${n.priority}">${labels[n.priority]}</span>
-    <p style="margin:5px 0 0">${esc(n.description)}</p>
+   <div style="flex:1"><strong>${esc(n.position)}</strong> <span class="pill ${esc(n.priority)}">${labels[n.priority]||"Medel"}</span><p style="margin:5px 0 0">${esc(n.description)}</p></div>
+   <div class="actions"><button class="btn small" onclick="openNeed('${esc(n.id)}')">Ändra</button><button class="btn small" onclick="deleteNeed('${esc(n.id)}')">×</button></div>
+  </div>
+ `).join("");
+ const high=db.needs.filter(n=>n.priority==="high");
+ document.getElementById("overviewNeeds").innerHTML=high.length?high.slice(0,3).map(n=>`<p>• ${esc(n.position)}</p>`).join(""):"<p>Inga högt prioriterade behov.</p>";
+}
+function saveStrategy(){
+ db.strategy=document.getElementById("transferStrategy").value;
+ saveData();alert("Strategin är sparad.");
+}
+
+/* TRANSFERPLANERING – SPELARE UT */
+function openTransferOut(id=null){
+ const item=db.transferOut.find(x=>x.id===id);
+ const select=document.getElementById("transferOutPlayer");
+ const currentlySelected=item?.playerId||"";
+ select.innerHTML='<option value="">Välj spelare</option>'+db.players.map(p=>
+  `<option value="${esc(p.id)}">${esc(p.name)}${p.number?" (#"+esc(p.number)+")":""}</option>`
+ ).join("");
+ document.getElementById("transferOutTitle").textContent=item?"Ändra spelare ut":"Planera spelare ut";
+ document.getElementById("transferOutId").value=id||"";
+ select.value=currentlySelected;
+ document.getElementById("transferOutType").value=item?.type||"sale";
+ document.getElementById("transferOutFee").value=item?.fee??"";
+ document.getElementById("transferOutPeriod").value=item?.period||"";
+ document.getElementById("transferOutNotes").value=item?.notes||"";
+ toggleTransferOutFields();
+ document.getElementById("transferOutDialog").showModal();
+}
+function toggleTransferOutFields(){
+ const type=document.getElementById("transferOutType").value;
+ document.getElementById("transferOutPeriodField").style.display=type==="loan"?"block":"none";
+ document.getElementById("transferOutFeeLabel").textContent=type==="loan"?"Uppskattad låneavgift (kr)":"Uppskattad försäljningssumma (kr)";
+}
+function saveTransferOut(){
+ const id=document.getElementById("transferOutId").value;
+ const playerId=document.getElementById("transferOutPlayer").value;
+ const player=db.players.find(p=>p.id===playerId);
+ if(!player)return alert("Välj en spelare.");
+ const duplicate=db.transferOut.find(x=>x.playerId===playerId&&x.id!==id);
+ if(duplicate)return alert("Spelaren finns redan i listan Spelare ut.");
+ const item={
+  id:id||uid(),playerId,playerName:player.name,
+  type:document.getElementById("transferOutType").value,
+  fee:Math.max(0,Number(document.getElementById("transferOutFee").value)||0),
+  period:document.getElementById("transferOutPeriod").value.trim(),
+  notes:document.getElementById("transferOutNotes").value.trim()
+ };
+ if(id)db.transferOut=db.transferOut.map(x=>x.id===id?item:x);
+ else db.transferOut.push(item);
+ saveData();document.getElementById("transferOutDialog").close();
+}
+function deleteTransferOut(id){
+ if(!confirm("Ta bort spelaren från transferlistan?"))return;
+ db.transferOut=db.transferOut.filter(x=>x.id!==id);saveData();
+}
+
+/* TRANSFERPLANERING – SPELARE IN */
+function openTransferIn(id=null){
+ const item=db.transferIn.find(x=>x.id===id);
+ document.getElementById("transferInTitle").textContent=item?"Ändra nyförvärv":"Registrera nyförvärv";
+ document.getElementById("transferInId").value=id||"";
+ document.getElementById("transferInName").value=item?.name||"";
+ document.getElementById("transferInPosition").value=item?.position||"Mittback";
+ document.getElementById("transferInCategory").value=item?.category||"Ung potential";
+ document.getElementById("transferInPriority").value=item?.priority||"medium";
+ document.getElementById("transferInFee").value=item?.fee??"";
+ document.getElementById("transferInNotes").value=item?.notes||"";
+ document.getElementById("transferInDialog").showModal();
+}
+function saveTransferIn(){
+ const id=document.getElementById("transferInId").value;
+ const name=document.getElementById("transferInName").value.trim();
+ if(!name)return alert("Ange spelarens namn.");
+ const item={
+  id:id||uid(),name,
+  position:document.getElementById("transferInPosition").value,
+  category:document.getElementById("transferInCategory").value,
+  priority:document.getElementById("transferInPriority").value,
+  fee:Math.max(0,Number(document.getElementById("transferInFee").value)||0),
+  notes:document.getElementById("transferInNotes").value.trim()
+ };
+ if(id)db.transferIn=db.transferIn.map(x=>x.id===id?item:x);
+ else db.transferIn.push(item);
+ saveData();document.getElementById("transferInDialog").close();
+}
+function deleteTransferIn(id){
+ if(!confirm("Ta bort nyförvärvet från listan?"))return;
+ db.transferIn=db.transferIn.filter(x=>x.id!==id);saveData();
+}
+
+/* TRANSFERPLANERING – VISNING OCH BUDGET */
+function formatSEK(value){
+ return new Intl.NumberFormat("sv-SE",{maximumFractionDigits:0}).format(value||0)+" kr";
+}
+function renderTransferPlans(){
+ if(!db.transferOut)db.transferOut=[];
+ if(!db.transferIn)db.transferIn=[];
+
+ const sales=db.transferOut.filter(x=>x.type==="sale").reduce((sum,x)=>sum+(Number(x.fee)||0),0);
+ const loans=db.transferOut.filter(x=>x.type==="loan").reduce((sum,x)=>sum+(Number(x.fee)||0),0);
+ const purchases=db.transferIn.reduce((sum,x)=>sum+(Number(x.fee)||0),0);
+ const net=sales+loans-purchases;
+
+ document.getElementById("budgetSales").textContent=formatSEK(sales);
+ document.getElementById("budgetLoans").textContent=formatSEK(loans);
+ document.getElementById("budgetPurchases").textContent=formatSEK(purchases);
+ document.getElementById("budgetNet").textContent=(net>0?"+":"")+formatSEK(net);
+ document.getElementById("budgetNet").style.color=net<0?"#ffd0c4":"white";
+ document.getElementById("budgetNetNote").textContent=net<0
+  ?"Planen innebär ett underskott på "+formatSEK(Math.abs(net))
+  :net>0?"Planen ger ett överskott på "+formatSEK(net)
+  :"Intäkter och kostnader balanserar.";
+
+ const outList=document.getElementById("transferOutList");
+ const outEmpty=document.getElementById("transferOutEmpty");
+ outEmpty.style.display=db.transferOut.length?"none":"block";
+ outList.innerHTML=db.transferOut.map(item=>{
+  const player=db.players.find(p=>p.id===item.playerId);
+  const playerName=player?.name||item.playerName||"Okänd spelare";
+  const typeLabel=item.type==="loan"?"Utlåning":"Försäljning";
+  const feeLabel=item.type==="loan"?"Låneavgift":"Försäljningssumma";
+  return `<div class="transfer-item">
+   <div class="transfer-item-main">
+    ${player?photoHTML(player):`<span class="player-photo transfer-player-photo">${esc(initials(playerName))}</span>`}
+    <div class="transfer-item-info">
+     <strong>${esc(playerName)} <span class="pill">${typeLabel}</span></strong>
+     <div class="transfer-meta">${feeLabel}: ${formatSEK(item.fee)}${item.period?" · Period: "+esc(item.period):""}${item.notes?"<br>"+esc(item.notes):""}</div>
+    </div>
    </div>
-   <div class="actions">
-    <button class="btn small" onclick="openNeed('${n.id}')">Ändra</button>
-    <button class="btn small" onclick="deleteNeed('${n.id}')">×</button>
+   <div class="actions transfer-item-actions">
+    <span class="transfer-money">${formatSEK(item.fee)}</span>
+    <button class="btn small" onclick="openTransferOut('${esc(item.id)}')">Ändra</button>
+    <button class="btn small" onclick="deleteTransferOut('${esc(item.id)}')">×</button>
+   </div>
+  </div>`;
+ }).join("");
+
+ const inList=document.getElementById("transferInList");
+ const inEmpty=document.getElementById("transferInEmpty");
+ inEmpty.style.display=db.transferIn.length?"none":"block";
+ const priorityLabels={high:"Hög prioritet",medium:"Medelprioritet",low:"Låg prioritet"};
+ inList.innerHTML=db.transferIn.map(item=>`
+  <div class="transfer-item">
+   <div class="transfer-item-main">
+    <span class="player-photo transfer-player-photo">${esc(initials(item.name))}</span>
+    <div class="transfer-item-info">
+     <strong>${esc(item.name)} <span class="pill transfer-category">${esc(item.category)}</span></strong>
+     <div class="transfer-meta">${esc(item.position)} · <span class="pill ${esc(item.priority)}">${priorityLabels[item.priority]||"Medelprioritet"}</span>${item.notes?"<br>"+esc(item.notes):""}</div>
+    </div>
+   </div>
+   <div class="actions transfer-item-actions">
+    <span class="transfer-money">${formatSEK(item.fee)}</span>
+    <button class="btn small" onclick="openTransferIn('${esc(item.id)}')">Ändra</button>
+    <button class="btn small" onclick="deleteTransferIn('${esc(item.id)}')">×</button>
    </div>
   </div>
  `).join("");
-
- const high=db.needs.filter(n=>n.priority==="high");
-
- document.getElementById("overviewNeeds").innerHTML=
-  high.length
-   ? high.slice(0,3).map(n=>`<p>• ${esc(n.position)}</p>`).join("")
-   : "<p>Inga högt prioriterade behov.</p>";
 }
 
-function saveStrategy(){
- db.strategy=document.getElementById("transferStrategy").value;
- saveData();
- alert("Strategin är sparad.");
+/* VISUELL TRANSFERPLAN */
+
+/* VISUELL TRANSFERPLAN – ENDAST FÖRÄNDRINGAR */
+function renderTransferVisual(){
+ const pitch=document.getElementById("transferPitch");
+ const info=document.getElementById("transferPitchInfo");
+ if(!pitch)return;
+
+ // Översätt de exakta positionsnamnen till formationens positionskoder.
+ function positionCode(position){
+  const p=String(position||"").normalize("NFD")
+   .replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+
+  const map={
+   "malvakt":"MV",
+   "mittback":"MB",
+   "hogerback":"HB",
+   "vansterback":"VB",
+   "central mittfaltare":"CM",
+   "defensiv mittfaltare":"DM",
+   "offensiv mittfaltare":"OM",
+   "hogerytter":"HY",
+   "vansterytter":"VY",
+   "anfallare":"AN"
+  };
+
+  return map[p]||null;
+ }
+
+ // Läs aktuell startelva. Ändra aldrig db.lineups eller db.activeLineup här.
+ const active=db.lineups.find(l=>l.id===db.activeLineup);
+ const formation=active&&formations[active.formation]
+  ?formations[active.formation]
+  :formations["433"];
+ const selectedSlots=active?.slots||[];
+
+ const rows=formation.map((line,lineIndex)=>line.map((pos,index)=>{
+  const slotIndex=formation.slice(0,lineIndex).reduce((a,b)=>a+b.length,0)+index;
+  const playerId=selectedSlots[slotIndex]||"";
+
+  return {
+   code:pos,
+   player:db.players.find(p=>p.id===playerId)||null,
+   incoming:null,
+   need:null
+  };
+ }));
+
+ const allSlots=rows.flat();
+ const extraRow=[];
+
+ function getSlots(code){
+  return allSlots.filter(s=>s.code===code);
+ }
+
+ function addExtraSlot(code){
+  const slot={code,player:null,incoming:null,need:null};
+  allSlots.push(slot);
+  extraRow.push(slot);
+  return slot;
+ }
+
+ // Markera spelare som är på väg ut.
+ const outgoingIds=new Set((db.transferOut||[]).map(x=>x.playerId));
+
+ // Placera varje nyförvärv på EN enda motsvarande position.
+ (db.transferIn||[]).forEach(item=>{
+  const code=positionCode(item.position);
+  if(!code)return;
+
+  const candidates=getSlots(code);
+  let slot=candidates.find(s=>!s.incoming&&(!s.player||outgoingIds.has(s.player.id)));
+  if(!slot)slot=candidates.find(s=>!s.incoming);
+  if(!slot)slot=addExtraSlot(code);
+
+  slot.incoming=item;
+ });
+
+ // Placera varje behov på EN enda motsvarande position.
+ // Finns en ny spelare på positionen räknas behovet som uppfyllt.
+ (db.needs||[]).forEach(need=>{
+  const code=positionCode(need.position);
+  if(!code)return;
+
+  const candidates=getSlots(code);
+  let slot=candidates.find(s=>!s.need&&s.incoming);
+
+  if(!slot){
+   slot=candidates.find(s=>!s.need&&s.player&&!outgoingIds.has(s.player.id));
+  }
+
+  if(!slot){
+   slot=candidates.find(s=>!s.need&&s.player);
+  }
+
+  if(!slot){
+   slot=candidates.find(s=>!s.need);
+  }
+
+  if(!slot)slot=addExtraSlot(code);
+  slot.need=need;
+ });
+
+ if(extraRow.length)rows.push(extraRow);
+
+ // Bygg endast de positioner som har en faktisk förändring eller ett behov.
+ let visibleCount=0;
+ let outgoingCount=0;
+ let incomingCount=0;
+ let missingCount=0;
+ let filledCount=0;
+
+ function personHTML(name,photo,status,statusClass){
+  const photoHTML=photo
+   ?`<img src="${esc(photo)}" alt="${esc(name)}">`
+   :esc(initials(name));
+
+  return `<div class="transfer-slot-person ${statusClass||""}">
+   <div class="transfer-slot-photo">${photoHTML}</div>
+   <div class="transfer-slot-name">${esc(name)}</div>
+   <span class="transfer-slot-status ${statusClass||""}">${status}</span>
+  </div>`;
+ }
+
+ pitch.className="presentation-pitch transfer-changes-only";
+
+ pitch.innerHTML=rows.map(row=>{
+  const visible=row.filter(slot=>
+   outgoingIds.has(slot.player?.id)||
+   slot.incoming||
+   slot.need
+  );
+
+  if(!visible.length)return "";
+
+  return `<div class="transfer-changes-row">
+   ${visible.map(slot=>{
+    const isOut=slot.player&&outgoingIds.has(slot.player.id);
+    const isIncoming=!!slot.incoming;
+    const isFilled=slot.need&&slot.player&&!isOut&&!isIncoming;
+    const isMissing=slot.need&&!isIncoming&&(!slot.player||isOut);
+
+    visibleCount++;
+    if(isOut)outgoingCount++;
+    if(isIncoming)incomingCount++;
+    if(isFilled)filledCount++;
+    if(isMissing)missingCount++;
+
+    let content="";
+
+    if(isOut){
+     content+=personHTML(
+      slot.player.name,
+      slot.player.photo,
+      "På väg ut",
+      "out"
+     );
+    }
+
+    if(isIncoming){
+     content+=personHTML(
+      slot.incoming.name,
+      "",
+      "På väg in",
+      "in"
+     );
+    }
+
+    if(isFilled){
+     content+=personHTML(
+      slot.player.name,
+      slot.player.photo,
+      "Behov uppfyllt",
+      "filled"
+     );
+    }
+
+    if(isMissing){
+     content+=`<div class="transfer-missing">
+      <div class="transfer-missing-circle">?</div>
+      <span class="transfer-slot-status missing">Behov ej uppfyllt</span>
+     </div>`;
+    }
+
+    return `<div class="transfer-pitch-slot">
+     <div class="transfer-position-label">${esc(slot.code)}</div>
+     ${content}
+    </div>`;
+   }).join("")}
+  </div>`;
+ }).join("");
+
+ if(!visibleCount){
+  pitch.className="presentation-empty";
+  pitch.innerHTML="Inga planerade förändringar eller registrerade behov att visa.";
+ }
+
+ if(info){
+  info.textContent=visibleCount
+   ?`${visibleCount} positioner visas · ${outgoingCount} på väg ut · ${incomingCount} på väg in · ${missingCount} ej uppfyllda behov · ${filledCount} behov uppfyllda`
+   :"Ingen förändring registrerad";
+ }
 }
+
+
+
 
 /* SÄSONG */
-
 function saveSeason(){
  db.season.year=Number(document.getElementById("seasonYear").value)||2027;
  db.season.targetPosition=Number(document.getElementById("targetPosition").value);
@@ -2000,108 +1620,66 @@ function saveSeason(){
  db.season.analysis=document.getElementById("seasonAnalysis").value;
  db.season.wins=Number(document.getElementById("expectedWins").value)||0;
  db.season.draws=Number(document.getElementById("expectedDraws").value)||0;
-
- saveData();
- calculatePoints();
+ saveData();calculatePoints();
 }
-
 function calculatePoints(){
  const wins=Number(document.getElementById("expectedWins").value)||0;
  const draws=Number(document.getElementById("expectedDraws").value)||0;
  const played=wins+draws;
-
  document.getElementById("calculatedPoints").textContent=wins*3+draws;
  document.getElementById("calculatedMatches").textContent=played+"/30";
  document.getElementById("remainingMatches").textContent=Math.max(0,30-played);
 }
 
 /* ÖVERSIKT – AKTUELL STARTELVA */
-
 function renderOverview(){
  document.getElementById("statPlayers").textContent=db.players.length;
  document.getElementById("statNeeds").textContent=db.needs.length;
  document.getElementById("statPoints").textContent=db.season.targetPoints;
-
  const pos=db.season.targetPosition;
-
- document.getElementById("overviewPosition").textContent=
-  pos===1?"Guld":"Topp "+pos;
-
- document.getElementById("overviewGoal").textContent=
-  "Målsättning: slutplacering "+pos+". Poängmål: "+db.season.targetPoints+" poäng.";
-
+ document.getElementById("overviewPosition").textContent=pos===1?"Guld":"Topp "+pos;
+ document.getElementById("overviewGoal").textContent="Målsättning: slutplacering "+pos+". Poängmål: "+db.season.targetPoints+" poäng.";
  const active=db.lineups.find(l=>l.id===db.activeLineup);
-
  const nameElement=document.getElementById("overviewLineupName");
  const metaElement=document.getElementById("overviewLineupMeta");
  const formationElement=document.getElementById("overviewLineupFormation");
  const pitchElement=document.getElementById("overviewLineup");
-
  if(!active){
-  nameElement.textContent="Ingen startelva vald";
-  metaElement.textContent="Välj en startelva i lagbygget";
+  nameElement.textContent="Ingen startelva vald";metaElement.textContent="Välj en startelva i lagbygget";
   formationElement.textContent="IFK GÖTEBORG";
-
   pitchElement.className="presentation-empty";
   pitchElement.innerHTML="Du har ännu inte valt någon aktuell startelva.";
-
-  document.getElementById("statLineup").textContent="0/11";
-  return;
+  document.getElementById("statLineup").textContent="0/11";return;
  }
-
  const formation=formations[active.formation]||formations["433"];
  const selectedSlots=active.slots||[];
  const count=selectedSlots.filter(Boolean).length;
-
  nameElement.textContent=active.name;
  metaElement.textContent="IFK Göteborg · "+active.formation;
  formationElement.textContent=active.formation+" · "+count+" AV 11 SPELARE";
-
  document.getElementById("statLineup").textContent=count+"/11";
-
  pitchElement.className="presentation-pitch";
-
- pitchElement.innerHTML=formation.map((line,lineIndex)=>{
-  return `
-   <div class="presentation-row">
-    ${line.map((pos,index)=>{
-     const slotIndex=formation
-      .slice(0,lineIndex)
-      .reduce((a,b)=>a+b.length,0)+index;
-
-     const playerId=selectedSlots[slotIndex]||"";
-     const player=db.players.find(p=>p.id===playerId);
-
-     if(!player){
-      return `
-       <div class="presentation-player">
-        <div class="presentation-player-photo">?</div>
-        <div class="presentation-player-name">–</div>
-       </div>
-      `;
-     }
-
-     const photo=player.photo
-      ? `<img src="${esc(player.photo)}" alt="${esc(player.name)}" onerror="this.style.display='none';this.parentElement.textContent='${esc(initials(player.name))}'">`
-      : esc(initials(player.name));
-
-     return `
-      <div class="presentation-player">
-       <div class="presentation-player-photo">${photo}</div>
-       <div class="presentation-player-number">
-        ${esc(player.number||pos)}
-       </div>
-       <div class="presentation-player-name">${esc(player.name)}</div>
-      </div>
-     `;
-    }).join("")}
-   </div>
-  `;
- }).join("");
+ pitchElement.innerHTML=formation.map((line,lineIndex)=>`
+  <div class="presentation-row">
+   ${line.map((pos,index)=>{
+    const slotIndex=formation.slice(0,lineIndex).reduce((a,b)=>a+b.length,0)+index;
+    const playerId=selectedSlots[slotIndex]||"";
+    const player=db.players.find(p=>p.id===playerId);
+    if(!player)return `<div class="presentation-player"><div class="presentation-player-photo">?</div><div class="presentation-player-name">–</div></div>`;
+    const photo=player.photo
+     ?`<img src="${esc(player.photo)}" alt="${esc(player.name)}" onerror="this.style.display='none';this.parentElement.textContent='${esc(initials(player.name))}'">`
+     :esc(initials(player.name));
+    return `<div class="presentation-player">
+     <div class="presentation-player-photo">${photo}</div>
+     <div class="presentation-player-number">${esc(player.number||pos)}</div>
+     <div class="presentation-player-name">${esc(player.name)}</div>
+    </div>`;
+   }).join("")}
+  </div>
+ `).join("");
 }
 
 /* RENDERING */
-
 function renderSeason(){
  document.getElementById("seasonYear").value=db.season.year;
  document.getElementById("targetPosition").value=db.season.targetPosition;
@@ -2110,10 +1688,8 @@ function renderSeason(){
  document.getElementById("expectedWins").value=db.season.wins;
  document.getElementById("expectedDraws").value=db.season.draws;
  document.getElementById("seasonAnalysis").value=db.season.analysis||"";
-
  calculatePoints();
 }
-
 function renderData(){
  document.getElementById("dataPlayers").textContent=db.players.length;
  document.getElementById("dataLineups").textContent=db.lineups.length;
@@ -2121,133 +1697,65 @@ function renderData(){
  document.getElementById("dataYear").textContent=db.season.year;
  document.getElementById("headerSeason").textContent="SÄSONG "+db.season.year;
 }
-
 function renderAll(){
- renderSquad();
- renderPitch();
- renderSavedLineups();
- renderNeeds();
- renderOverview();
- renderSeason();
- renderData();
-
+ renderSquad();renderPitch();renderSavedLineups();renderNeeds();
+ renderOverview();renderSeason();renderData();renderTransferPlans();
  document.getElementById("transferStrategy").value=db.strategy||"";
 }
 
 /* EXPORT / IMPORT */
-
 function downloadFile(filename,content,type){
  const blob=new Blob([content],{type});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
-
- a.href=url;
- a.download=filename;
- a.click();
-
- URL.revokeObjectURL(url);
+ a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
 }
-
 function exportJSON(){
  downloadFile(
   "blavit-"+db.season.year+".json",
-  JSON.stringify({
-   ...db,
-   exported:new Date().toISOString(),
-   application:"SURMI BLÅVIT",
-   schemaVersion:2
-  },null,2),
+  JSON.stringify({...db,exported:new Date().toISOString(),application:"SURMI BLÅVIT",schemaVersion:2},null,2),
   "application/json"
  );
 }
-
 function exportCSV(){
- const cols=[
-  "name","number","position","age","role",
-  "contract","rating","status","photo","notes"
- ];
-
- const rows=[
-  cols.join(";"),
-  ...db.players.map(p=>
-   cols.map(c=>'"'+String(p[c]??"").replace(/"/g,'""')+'"').join(";")
-  )
- ];
-
- downloadFile(
-  "blavit-trupp-"+db.season.year+".csv",
-  "\uFEFF"+rows.join("\r\n"),
-  "text/csv;charset=utf-8"
- );
+ const cols=["name","number","position","age","role","contract","rating","status","photo","notes"];
+ const rows=[cols.join(";"),...db.players.map(p=>cols.map(c=>'"'+String(p[c]??"").replace(/"/g,'""')+'"').join(";"))];
+ downloadFile("blavit-trupp-"+db.season.year+".csv","\uFEFF"+rows.join("\r\n"),"text/csv;charset=utf-8");
 }
-
 function importJSON(){
  const file=document.getElementById("importFile").files[0];
-
  if(!file)return alert("Välj en JSON-fil först.");
-
  if(!confirm("Importen ersätter din nuvarande databas. Fortsätta?"))return;
-
  const reader=new FileReader();
-
  reader.onload=()=>{
   try{
    const imported=JSON.parse(reader.result);
-
-   if(
-    !Array.isArray(imported.players)||
-    !Array.isArray(imported.needs)||
-    !Array.isArray(imported.lineups)||
-    !imported.season
-   ){
+   if(!Array.isArray(imported.players)||!Array.isArray(imported.needs)||!Array.isArray(imported.lineups)||!imported.season){
     throw new Error("Ogiltig databasstruktur");
    }
-
    db={...defaultData(),...imported};
    db.season={...defaultData().season,...imported.season};
-
-   if(!db.lineups.some(l=>l.id===db.activeLineup)){
-    db.activeLineup=db.lineups[0]?.id||null;
-   }
-
-   slots=[];
-   editingLineupId=null;
-   currentFormation="433";
-
+   db.transferOut=Array.isArray(imported.transferOut)?imported.transferOut:[];
+   db.transferIn=Array.isArray(imported.transferIn)?imported.transferIn:[];
+   if(!db.lineups.some(l=>l.id===db.activeLineup))db.activeLineup=db.lineups[0]?.id||null;
+   slots=[];editingLineupId=null;currentFormation="433";
    document.getElementById("formation").value="433";
-
-   saveData();
-   renderAll();
-
-   alert("Databasen har importerats!");
-  }catch(e){
-   alert("Kunde inte importera filen: "+e.message);
-  }
+   saveData();renderAll();alert("Databasen har importerats!");
+  }catch(e){alert("Kunde inte importera filen: "+e.message)}
  };
-
  reader.readAsText(file);
 }
-
 function resetData(){
  if(!confirm("Vill du verkligen radera all din data? Exportera en backup först om du vill behålla den."))return;
-
  localStorage.removeItem(KEY);
-
- db=defaultData();
- slots=[];
- editingLineupId=null;
- currentFormation="433";
-
+ db=defaultData();slots=[];editingLineupId=null;currentFormation="433";
  document.getElementById("formation").value="433";
-
  renderAll();
 }
 
 /* START */
-
 loadData();
 refreshIcons();
-
 </script>
 </body>
 </html>
