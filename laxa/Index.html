@@ -1,0 +1,1567 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Läxhjälpen</title>
+
+<style>
+:root {
+  --ink: #101827;
+  --accent: #ff4d6a;
+  --bg: #f3f5f8;
+  --muted: #687386;
+  --green: #23845b;
+  --yellow: #d99a20;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+header {
+  background: var(--ink);
+  color: white;
+  padding: 22px 20px;
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: auto;
+}
+
+.brand {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+
+header h1 {
+  margin: 8px 0 3px;
+  font-size: 25px;
+}
+
+header h2 {
+  margin: 0 0 3px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+header p {
+  margin: 0;
+  color: #b9c1cf;
+  font-size: 14px;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px 16px 42px;
+}
+
+/* Flikar */
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  background: #e5e9ef;
+  color: var(--ink);
+  padding: 12px;
+}
+
+.tabs button.active {
+  background: var(--ink);
+  color: white;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+/* Statistik */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.stat {
+  background: white;
+  border-radius: 13px;
+  padding: 13px 8px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 23px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.progress-track {
+  height: 7px;
+  background: #dfe3e9;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  transition: width .25s;
+}
+
+/* Förhörskort */
+
+.card-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card {
+  perspective: 1000px;
+  min-height: 290px;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.card-inner {
+  position: relative;
+  min-height: 290px;
+  transition: transform .5s;
+  transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  min-height: 290px;
+  padding: 28px 23px;
+  border-radius: 19px;
+  background: white;
+  box-shadow: 0 5px 22px rgba(16,24,39,.08);
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  background: var(--ink);
+  color: white;
+}
+
+.card-label {
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.card-question {
+  font-size: 23px;
+  line-height: 1.35;
+  font-weight: 750;
+  white-space: pre-line;
+}
+
+.card-answer {
+  font-size: 19px;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.tap-hint {
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.card-back .tap-hint {
+  color: #aab4c3;
+}
+
+/* Knappar */
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 12px;
+  font-size: 15px;
+  font-weight: 750;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform .1s, opacity .1s;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.actions,
+.secondary-actions,
+.restart-actions,
+.navigation-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-green {
+  background: #dff3e9;
+  color: #176a48;
+}
+
+.btn-yellow {
+  background: #fff0cf;
+  color: #865b0b;
+}
+
+.secondary-actions {
+  margin-top: 20px;
+  gap: 9px;
+}
+
+.secondary-actions button {
+  background: white;
+  color: var(--ink);
+  border: 1px solid #e0e4eb;
+  font-size: 13px;
+  padding: 12px 8px;
+}
+
+.secondary-actions button.active {
+  background: var(--ink);
+  color: white;
+}
+
+.restart-actions {
+  margin-top: 9px;
+  gap: 9px;
+}
+
+.restart-actions button {
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 11px 5px;
+}
+
+.navigation-actions {
+  margin-top: 14px;
+  gap: 12px;
+}
+
+.navigation-actions button {
+  background: white;
+  color: var(--ink);
+  border: 1px solid #e0e4eb;
+  font-size: 27px;
+  padding: 12px;
+  border-radius: 14px;
+}
+
+/* Klart */
+
+.done {
+  display: none;
+  background: white;
+  border-radius: 18px;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.done h2 {
+  margin-top: 0;
+}
+
+.done p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.done button {
+  background: var(--ink);
+  color: white;
+  margin-top: 10px;
+}
+
+/* Redigeringsläge */
+
+.editor-toolbar {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.editor-toolbar button {
+  background: white;
+  border: 1px solid #dfe3e9;
+  color: var(--ink);
+  padding: 11px 13px;
+  font-size: 13px;
+}
+
+.editor-toolbar .primary {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+
+.editor-heading {
+  background: white;
+  border-radius: 15px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  border: 1px solid #dfe3e9;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 78px;
+  line-height: 1.4;
+}
+
+.heading-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Frågekort i redigeraren */
+
+.question-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.question-editor {
+  background: white;
+  border: 1px solid #e5e9ef;
+  border-radius: 14px;
+  padding: 13px;
+  min-width: 0;
+}
+
+.question-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.question-number {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.drag-handle {
+  cursor: grab;
+  color: var(--muted);
+  font-size: 19px;
+  padding: 2px 7px;
+  touch-action: none;
+}
+
+.question-fields {
+  display: grid;
+  gap: 9px;
+}
+
+.question-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.question-actions button {
+  padding: 8px 10px;
+  font-size: 12px;
+  background: #f0f2f6;
+  color: var(--ink);
+}
+
+.question-actions .delete {
+  color: #a32e42;
+  background: #fff0f2;
+}
+
+.question-editor.dragging {
+  opacity: .45;
+  border: 2px dashed var(--accent);
+}
+
+.question-editor.drag-over {
+  outline: 2px solid var(--accent);
+}
+
+.empty-state {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 14px;
+  color: var(--muted);
+}
+
+.editor-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 12px 2px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: white;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  display: none;
+  z-index: 10;
+  max-width: 90%;
+  text-align: center;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+/* Mobil */
+
+@media (max-width: 600px) {
+  main {
+    padding: 16px 13px 30px;
+  }
+
+  .question-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .heading-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .card-question {
+    font-size: 21px;
+  }
+
+  .card-answer {
+    font-size: 17px;
+  }
+
+  .editor-toolbar > * {
+    flex: 1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">SURMISE TRAINING</div>
+    <h1>Läxhjälpen</h1>
+    <h2 id="headerTopic">ämne </h2>
+    <p id="headerSubtitle">Förklaring av läxan Träna, repetera och lär dig inför provet</p>
+  </div>
+</header>
+
+<main>
+
+  <div class="tabs">
+    <button id="quizTab" class="active" onclick="showPanel('quiz')">
+      Förhör
+    </button>
+    <button id="editTab" onclick="showPanel('edit')">
+      Redigera frågor
+    </button>
+  </div>
+
+  <!-- FÖRHÖR -->
+
+  <section id="quizPanel" class="panel active">
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="knownCount">0</strong>
+        <span>Kunde</span>
+      </div>
+      <div class="stat">
+        <strong id="hardCount">0</strong>
+        <span>Träna mer</span>
+      </div>
+      <div class="stat">
+        <strong id="remainingCount">0</strong>
+        <span>Kvar</span>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div id="training">
+
+      <div class="card-info">
+        <span id="questionNumber">Fråga 1</span>
+        <span id="questionStatus"></span>
+      </div>
+
+      <div class="card" id="card" onclick="flipCard()">
+        <div class="card-inner">
+
+          <div class="card-face card-front">
+            <div class="card-label">Fråga</div>
+            <div class="card-question" id="questionText"></div>
+            <div class="tap-hint">Tryck på kortet för att visa svaret</div>
+          </div>
+
+          <div class="card-face card-back">
+            <div class="card-label">Svar</div>
+            <div class="card-answer" id="answerText"></div>
+            <div class="tap-hint">Tryck på kortet för att vända tillbaka</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-green" onclick="markQuestion('known')">
+          ✓ Kunde
+        </button>
+        <button class="btn-yellow" onclick="markQuestion('hard')">
+          ↻ Träna mer
+        </button>
+      </div>
+
+      <div class="secondary-actions">
+        <button onclick="shuffleQuestions()">Blanda frågor</button>
+        <button id="hardFilterButton" onclick="toggleHardFilter()">
+          Visa svåra frågor
+        </button>
+      </div>
+
+      <div class="restart-actions">
+        <button onclick="restartTraining()">Börja om</button>
+        <button onclick="clearResults()">Rensa resultat</button>
+      </div>
+
+      <div class="navigation-actions">
+        <button onclick="previousQuestion()" aria-label="Föregående fråga">‹</button>
+        <button onclick="nextQuestion()" aria-label="Nästa fråga">›</button>
+      </div>
+
+    </div>
+
+    <div class="done" id="done">
+      <h2>🎉 Bra jobbat!</h2>
+      <p id="doneText"></p>
+      <button onclick="restartTraining()">Träna igen</button>
+    </div>
+
+  </section>
+
+  <!-- REDIGERA FRÅGOR -->
+
+  <section id="editPanel" class="panel">
+
+    <div class="editor-toolbar">
+
+      <button class="primary" onclick="addQuestion()">
+        ＋ Lägg till fråga
+      </button>
+
+      <button onclick="exportLesson()">
+        ↓ Exportera läxa
+      </button>
+
+      <button onclick="document.getElementById('importFile').click()">
+        ↑ Importera läxa
+      </button>
+
+      <input
+        id="importFile"
+        type="file"
+        accept=".json,application/json"
+        onchange="importLesson(event)"
+      >
+
+    </div>
+
+    <div class="editor-heading">
+
+      <div class="heading-fields">
+
+        <div>
+          <label class="field-label" for="topicInput">
+            Ämne / rubrik
+          </label>
+          <input
+            id="topicInput"
+            type="text"
+            oninput="updateHeading('topic',this.value)"
+          >
+        </div>
+
+        <div>
+          <label class="field-label" for="subtitleInput">
+            Underrubrik
+          </label>
+          <input
+            id="subtitleInput"
+            type="text"
+            oninput="updateHeading('subtitle',this.value)"
+          >
+        </div>
+
+      </div>
+
+    </div>
+
+    <div id="questionGrid" class="question-grid"></div>
+
+    <p class="editor-note">
+      Dra i handtaget ☰ för att ändra ordningen på frågorna.
+      Ändringar sparas automatiskt i den här webbläsaren.
+      Exportera varje läxa som en egen JSON-fil för att kunna
+      importera den igen senare.
+    </p>
+
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* =========================================
+   FRÅGOR – TAekWON-DO
+========================================= */
+
+const DEFAULT_QUESTIONS = [
+
+  [
+    "Fråga 1",
+    "Svar rad 1\nRad2 svar."
+  ],
+
+  [
+    "När skapades ITF?",
+    "1966 – 22 mars"
+  ]
+];
+
+
+/* =========================================
+   LAGRING OCH GRUNDINSTÄLLNINGAR
+========================================= */
+
+const STORAGE_KEY = "surmise-laxhjalpen-v1";
+
+function cloneDefaults() {
+  return DEFAULT_QUESTIONS.map(q => ({
+    question: q[0],
+    answer: q[1]
+  }));
+}
+
+function loadLesson() {
+
+  try {
+
+    const raw = localStorage.getItem(STORAGE_KEY);
+
+    if (raw) {
+
+      const parsed = JSON.parse(raw);
+
+      if (
+        parsed &&
+        Array.isArray(parsed.questions) &&
+        parsed.questions.every(q =>
+          q &&
+          typeof q.question === "string" &&
+          typeof q.answer === "string"
+        )
+      ) {
+
+        return {
+          topic: parsed.topic || "Taekwon-Do",
+          subtitle: parsed.subtitle ||
+            "Träna, repetera och lär dig inför graderingen",
+          questions: parsed.questions
+        };
+
+      }
+
+    }
+
+  } catch (e) {}
+
+  return {
+    topic: "Taekwon-Do",
+    subtitle: "Träna, repetera och lär dig inför graderingen",
+    questions: cloneDefaults()
+  };
+
+}
+
+let lesson = loadLesson();
+
+let saved = {};
+
+let order = lesson.questions.map((_, i) => i);
+
+let currentIndex = 0;
+
+let showingHardOnly = false;
+
+let draggedIndex = null;
+
+
+/* =========================================
+   SPARA
+========================================= */
+
+function persist() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(lesson));
+}
+
+function saveResults() {
+  localStorage.setItem(
+    STORAGE_KEY + "-results",
+    JSON.stringify(saved)
+  );
+}
+
+try {
+  saved = JSON.parse(
+    localStorage.getItem(STORAGE_KEY + "-results") || "{}"
+  ) || {};
+} catch (e) {
+  saved = {};
+}
+
+
+/* =========================================
+   VÄXLA MELLAN SIDORNA
+========================================= */
+
+function showPanel(which) {
+
+  document.getElementById("quizPanel")
+    .classList.toggle("active", which === "quiz");
+
+  document.getElementById("editPanel")
+    .classList.toggle("active", which === "edit");
+
+  document.getElementById("quizTab")
+    .classList.toggle("active", which === "quiz");
+
+  document.getElementById("editTab")
+    .classList.toggle("active", which === "edit");
+
+  if (which === "quiz") {
+    render();
+  }
+
+}
+
+
+/* =========================================
+   RUBRIK OCH UNDERRUBRIK
+========================================= */
+
+function updateHeader() {
+
+  document.getElementById("headerTopic").textContent =
+    lesson.topic || "Ny läxa";
+
+  document.getElementById("headerSubtitle").textContent =
+    lesson.subtitle || "";
+
+  document.title =
+    (lesson.topic || "Läxhjälpen") + " – Läxhjälpen";
+
+}
+
+function updateHeading(field, value) {
+
+  lesson[field] = value;
+
+  persist();
+
+  updateHeader();
+
+}
+
+
+/* =========================================
+   REDIGERA FRÅGOR
+========================================= */
+
+function renderEditor() {
+
+  document.getElementById("topicInput").value =
+    lesson.topic;
+
+  document.getElementById("subtitleInput").value =
+    lesson.subtitle;
+
+  const grid = document.getElementById("questionGrid");
+
+  grid.innerHTML = "";
+
+  if (!lesson.questions.length) {
+
+    grid.innerHTML =
+      '<div class="empty-state">Inga frågor ännu. Tryck på ”Lägg till fråga” för att börja.</div>';
+
+    return;
+
+  }
+
+  lesson.questions.forEach((q, index) => {
+
+    const card = document.createElement("article");
+
+    card.className = "question-editor";
+
+    card.draggable = true;
+
+    card.dataset.index = index;
+
+    card.innerHTML = `
+      <div class="question-top">
+        <span class="question-number">Fråga ${index + 1}</span>
+        <span class="drag-handle"
+          title="Dra för att ändra ordning"
+          aria-label="Dra för att ändra ordning">☰</span>
+      </div>
+
+      <div class="question-fields">
+
+        <div>
+          <label class="field-label">Fråga</label>
+          <textarea class="q-input" rows="2"></textarea>
+        </div>
+
+        <div>
+          <label class="field-label">Svar</label>
+          <textarea class="a-input" rows="3"></textarea>
+        </div>
+
+      </div>
+
+      <div class="question-actions">
+        <button class="delete" type="button">Ta bort</button>
+      </div>
+    `;
+
+    card.querySelector(".q-input").value = q.question;
+
+    card.querySelector(".a-input").value = q.answer;
+
+    card.querySelector(".q-input").addEventListener(
+      "input",
+      e => {
+        lesson.questions[index].question = e.target.value;
+        persist();
+      }
+    );
+
+    card.querySelector(".a-input").addEventListener(
+      "input",
+      e => {
+        lesson.questions[index].answer = e.target.value;
+        persist();
+      }
+    );
+
+    card.querySelector(".delete").addEventListener(
+      "click",
+      () => deleteQuestion(index)
+    );
+
+    /* Dra och släpp */
+
+    card.addEventListener("dragstart", e => {
+
+      draggedIndex = index;
+
+      card.classList.add("dragging");
+
+      e.dataTransfer.effectAllowed = "move";
+
+      e.dataTransfer.setData("text/plain", String(index));
+
+    });
+
+    card.addEventListener("dragend", () => {
+
+      draggedIndex = null;
+
+      document.querySelectorAll(".question-editor")
+        .forEach(el => {
+          el.classList.remove("dragging", "drag-over");
+        });
+
+    });
+
+    card.addEventListener("dragover", e => {
+
+      e.preventDefault();
+
+      card.classList.add("drag-over");
+
+    });
+
+    card.addEventListener("dragleave", () => {
+      card.classList.remove("drag-over");
+    });
+
+    card.addEventListener("drop", e => {
+
+      e.preventDefault();
+
+      card.classList.remove("drag-over");
+
+      const from = draggedIndex === null
+        ? Number(e.dataTransfer.getData("text/plain"))
+        : draggedIndex;
+
+      moveQuestion(from, index);
+
+    });
+
+    grid.appendChild(card);
+
+  });
+
+}
+
+
+/* Lägg till fråga sist */
+
+function addQuestion() {
+
+  lesson.questions.push({
+    question: "",
+    answer: ""
+  });
+
+  persist();
+
+  renderEditor();
+
+  const fields = document.querySelectorAll(
+    ".question-editor .q-input"
+  );
+
+  if (fields.length) {
+
+    const last = fields[fields.length - 1];
+
+    last.focus();
+
+    last.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  }
+
+}
+
+
+/* Ta bort fråga */
+
+function deleteQuestion(index) {
+
+  if (!confirm("Ta bort fråga " + (index + 1) + "?")) {
+    return;
+  }
+
+  lesson.questions.splice(index, 1);
+
+  saved = {};
+
+  saveResults();
+
+  order = lesson.questions.map((_, i) => i);
+
+  currentIndex = 0;
+
+  persist();
+
+  renderEditor();
+
+  render();
+
+}
+
+
+/* Flytta fråga */
+
+function moveQuestion(from, to) {
+
+  if (
+    from === to ||
+    from < 0 ||
+    to < 0 ||
+    from >= lesson.questions.length ||
+    to >= lesson.questions.length
+  ) {
+    return;
+  }
+
+  const [item] = lesson.questions.splice(from, 1);
+
+  lesson.questions.splice(to, 0, item);
+
+  /* Resultaten rensas eftersom frågornas positioner ändras. */
+
+  saved = {};
+
+  saveResults();
+
+  order = lesson.questions.map((_, i) => i);
+
+  currentIndex = 0;
+
+  persist();
+
+  renderEditor();
+
+  render();
+
+}
+
+
+/* =========================================
+   EXPORTERA LÄXA
+========================================= */
+
+function exportLesson() {
+
+  const data = {
+    format: "surmise-laxhjalpen",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    topic: lesson.topic,
+    subtitle: lesson.subtitle,
+    questions: lesson.questions
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(data, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+
+  const safe = (lesson.topic || "laxa")
+    .toLowerCase()
+    .replace(/[^a-z0-9åäö-]+/g, "-")
+    .replace(/^-|-$/g, "") || "laxa";
+
+  a.href = url;
+
+  a.download = safe + ".json";
+
+  document.body.appendChild(a);
+
+  a.click();
+
+  a.remove();
+
+  URL.revokeObjectURL(url);
+
+  toast("Läxan har exporterats.");
+
+}
+
+
+/* =========================================
+   IMPORTERA LÄXA
+========================================= */
+
+function importLesson(event) {
+
+  const file = event.target.files &&
+    event.target.files[0];
+
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+
+    try {
+
+      const data = JSON.parse(reader.result);
+
+      if (
+        !data ||
+        !Array.isArray(data.questions) ||
+        !data.questions.every(q =>
+          q &&
+          typeof q.question === "string" &&
+          typeof q.answer === "string"
+        )
+      ) {
+        throw new Error("Fel format");
+      }
+
+      if (!confirm(
+        "Importera ”" +
+        (data.topic || file.name) +
+        "” och ersätta läxan som finns öppen?"
+      )) {
+        return;
+      }
+
+      lesson = {
+        topic: typeof data.topic === "string"
+          ? data.topic
+          : "Ny läxa",
+
+        subtitle: typeof data.subtitle === "string"
+          ? data.subtitle
+          : "Träna, repetera och lär dig",
+
+        questions: data.questions
+      };
+
+      saved = {};
+
+      saveResults();
+
+      order = lesson.questions.map((_, i) => i);
+
+      currentIndex = 0;
+
+      showingHardOnly = false;
+
+      persist();
+
+      renderEditor();
+
+      updateHeader();
+
+      render();
+
+      toast("Läxan har importerats.");
+
+    } catch (e) {
+
+      alert(
+        "Filen kunde inte läsas. Kontrollera att det är en exporterad Läxhjälpen-fil."
+      );
+
+    } finally {
+
+      event.target.value = "";
+
+    }
+
+  };
+
+  reader.readAsText(file);
+
+}
+
+
+/* =========================================
+   MEDDELANDE
+========================================= */
+
+let toastTimer;
+
+function toast(message) {
+
+  const el = document.getElementById("toast");
+
+  el.textContent = message;
+
+  el.style.display = "block";
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    el.style.display = "none";
+  }, 2200);
+
+}
+
+
+/* =========================================
+   FÖRHÖR – STATISTIK
+========================================= */
+
+function getCounts() {
+
+  const values = Object.values(saved);
+
+  return {
+    known: values.filter(v => v === "known").length,
+    hard: values.filter(v => v === "hard").length,
+    total: lesson.questions.length
+  };
+
+}
+
+function updateStats() {
+
+  const c = getCounts();
+
+  const completed = c.known + c.hard;
+
+  document.getElementById("knownCount").textContent =
+    c.known;
+
+  document.getElementById("hardCount").textContent =
+    c.hard;
+
+  document.getElementById("remainingCount").textContent =
+    Math.max(0, lesson.questions.length - completed);
+
+  document.getElementById("progressBar").style.width =
+    (lesson.questions.length
+      ? completed / lesson.questions.length * 100
+      : 0) + "%";
+
+}
+
+
+/* =========================================
+   FÖRHÖR – VISA FRÅGOR
+========================================= */
+
+function getVisibleQuestions() {
+
+  if (showingHardOnly) {
+    return order.filter(i => saved[i] === "hard");
+  }
+
+  return order;
+
+}
+
+function render() {
+
+  updateStats();
+
+  const visible = getVisibleQuestions();
+
+  if (!lesson.questions.length) {
+
+    document.getElementById("training").style.display = "none";
+
+    document.getElementById("done").style.display = "block";
+
+    document.getElementById("doneText").textContent =
+      "Lägg till frågor under Redigera frågor för att komma igång.";
+
+    return;
+
+  }
+
+  if (!visible.length) {
+
+    document.getElementById("training").style.display = "none";
+
+    document.getElementById("done").style.display = "block";
+
+    document.getElementById("doneText").textContent =
+      showingHardOnly
+        ? "Du har inga markerade svåra frågor just nu. Bra jobbat!"
+        : "Du har gått igenom alla frågor!";
+
+    return;
+
+  }
+
+  currentIndex = Math.min(
+    currentIndex,
+    visible.length - 1
+  );
+
+  const qi = visible[currentIndex];
+
+  const q = lesson.questions[qi];
+
+  document.getElementById("training").style.display = "block";
+
+  document.getElementById("done").style.display = "none";
+
+  document.getElementById("questionText").textContent =
+    q.question;
+
+  document.getElementById("answerText").textContent =
+    q.answer;
+
+  document.getElementById("questionNumber").textContent =
+    "Fråga " + (currentIndex + 1) + " av " + visible.length;
+
+  document.getElementById("questionStatus").textContent =
+    saved[qi] === "known"
+      ? "✓ Kunde"
+      : saved[qi] === "hard"
+        ? "↻ Träna mer"
+        : "";
+
+  document.getElementById("card").classList.remove("flipped");
+
+}
+
+
+/* Vänd kort */
+
+function flipCard() {
+
+  document.getElementById("card")
+    .classList.toggle("flipped");
+
+}
+
+
+/* Nästa fråga */
+
+function nextQuestion() {
+
+  const visible = getVisibleQuestions();
+
+  if (!visible.length) return;
+
+  currentIndex = (currentIndex + 1) % visible.length;
+
+  render();
+
+}
+
+
+/* Föregående fråga */
+
+function previousQuestion() {
+
+  const visible = getVisibleQuestions();
+
+  if (!visible.length) return;
+
+  currentIndex =
+    (currentIndex - 1 + visible.length) % visible.length;
+
+  render();
+
+}
+
+
+/* Markera fråga */
+
+function markQuestion(status) {
+
+  const visible = getVisibleQuestions();
+
+  if (!visible.length) return;
+
+  const qi = visible[currentIndex];
+
+  saved[qi] = status;
+
+  saveResults();
+
+  const next = visible.findIndex((i, pos) =>
+    pos > currentIndex &&
+    (showingHardOnly ? saved[i] === "hard" : !saved[i])
+  );
+
+  const first = visible.findIndex(i =>
+    showingHardOnly ? saved[i] === "hard" : !saved[i]
+  );
+
+  if (next !== -1) {
+    currentIndex = next;
+  } else if (first !== -1) {
+    currentIndex = first;
+  }
+
+  render();
+
+}
+
+
+/* Blanda frågor */
+
+function shuffleQuestions() {
+
+  for (let i = order.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [order[i], order[j]] = [order[j], order[i]];
+
+  }
+
+  currentIndex = 0;
+
+  showingHardOnly = false;
+
+  const b = document.getElementById("hardFilterButton");
+
+  b.classList.remove("active");
+
+  b.textContent = "Visa svåra frågor";
+
+  render();
+
+}
+
+
+/* Visa svåra frågor */
+
+function toggleHardFilter() {
+
+  showingHardOnly = !showingHardOnly;
+
+  currentIndex = 0;
+
+  const b = document.getElementById("hardFilterButton");
+
+  b.classList.toggle("active", showingHardOnly);
+
+  b.textContent = showingHardOnly
+    ? "Visa alla frågor"
+    : "Visa svåra frågor";
+
+  render();
+
+}
+
+
+/* Börja om */
+
+function restartTraining() {
+
+  currentIndex = 0;
+
+  showingHardOnly = false;
+
+  order = lesson.questions.map((_, i) => i);
+
+  const b = document.getElementById("hardFilterButton");
+
+  b.classList.remove("active");
+
+  b.textContent = "Visa svåra frågor";
+
+  render();
+
+}
+
+
+/* Rensa resultat */
+
+function clearResults() {
+
+  if (!confirm("Vill du verkligen rensa alla sparade resultat?")) {
+    return;
+  }
+
+  saved = {};
+
+  saveResults();
+
+  restartTraining();
+
+}
+
+
+/* =========================================
+   STARTA
+========================================= */
+
+updateHeader();
+
+renderEditor();
+
+render();
+
+</script>
+
+</body>
+</html>
+
