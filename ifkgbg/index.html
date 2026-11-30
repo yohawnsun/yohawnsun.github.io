@@ -275,11 +275,9 @@ dialog h2{color:#234b9a}
  .transfer-budget-breakdown{grid-template-columns:1fr 1fr}
 }
 
-
 .transfer-visual{
  margin-top:20px;
 }
-
 .transfer-legend{
  display:flex;
  flex-wrap:wrap;
@@ -288,7 +286,6 @@ dialog h2{color:#234b9a}
  color:#d5e0f2;
  font-size:11px;
 }
-
 .legend-dot{
  display:inline-block;
  width:9px;
@@ -296,12 +293,10 @@ dialog h2{color:#234b9a}
  border-radius:50%;
  margin-right:4px;
 }
-
 .legend-dot.outgoing{background:#ffb36b}
 .legend-dot.incoming{background:#69dfaa}
 .legend-dot.missing{background:#ff7777}
 .legend-dot.unchanged{background:#dce5f2}
-
 .transfer-pitch-slot{
  width:20%;
  max-width:110px;
@@ -309,16 +304,13 @@ dialog h2{color:#234b9a}
  text-align:center;
  color:white;
 }
-
 .transfer-pitch-slot .presentation-player-photo{
  margin:5px auto;
 }
-
 .transfer-pitch-slot.is-out .presentation-player-photo{
  opacity:.45;
  border:2px solid #ffb36b;
 }
-
 .transfer-slot-status{
  display:inline-block;
  padding:3px 5px;
@@ -327,22 +319,18 @@ dialog h2{color:#234b9a}
  font-weight:800;
  margin-top:4px;
 }
-
 .transfer-slot-status.out{
  background:#ffb36b;
  color:#142e5b;
 }
-
 .transfer-slot-status.in{
  background:#69dfaa;
  color:#142e5b;
 }
-
 .transfer-slot-status.missing{
  background:#ff7777;
  color:#142e5b;
 }
-
 .transfer-incoming-name{
  display:block;
  font-size:10px;
@@ -363,12 +351,10 @@ dialog h2{color:#234b9a}
  justify-content:center;
  overflow:visible;
 }
-
 .transfer-changes-only:before,
 .transfer-changes-only:after{
  display:none;
 }
-
 .transfer-changes-row{
  display:flex;
  justify-content:center;
@@ -378,7 +364,6 @@ dialog h2{color:#234b9a}
  position:relative;
  z-index:1;
 }
-
 .transfer-pitch-slot{
  width:120px;
  max-width:30%;
@@ -386,7 +371,6 @@ dialog h2{color:#234b9a}
  text-align:center;
  color:white;
 }
-
 .transfer-position-label{
  display:inline-block;
  background:#ffffff20;
@@ -398,14 +382,12 @@ dialog h2{color:#234b9a}
  font-weight:900;
  margin-bottom:8px;
 }
-
 .transfer-slot-person{
  display:flex;
  flex-direction:column;
  align-items:center;
  margin:4px 0 10px;
 }
-
 .transfer-slot-photo{
  width:48px;
  height:48px;
@@ -419,13 +401,11 @@ dialog h2{color:#234b9a}
  font-size:13px;
  font-weight:900;
 }
-
 .transfer-slot-photo img{
  width:100%;
  height:100%;
  object-fit:cover;
 }
-
 .transfer-slot-name{
  color:white;
  font-size:11px;
@@ -434,7 +414,6 @@ dialog h2{color:#234b9a}
  overflow-wrap:anywhere;
  margin-top:5px;
 }
-
 .transfer-slot-status{
  display:inline-block;
  padding:3px 6px;
@@ -443,34 +422,28 @@ dialog h2{color:#234b9a}
  font-weight:800;
  margin-top:5px;
 }
-
 .transfer-slot-status.out{
  background:#ffb36b;
  color:#142e5b;
 }
-
 .transfer-slot-status.in{
  background:#69dfaa;
  color:#142e5b;
 }
-
 .transfer-slot-status.filled{
  background:#dce5f2;
  color:#142e5b;
 }
-
 .transfer-slot-status.missing{
  background:#ff7777;
  color:#142e5b;
 }
-
 .transfer-missing{
  display:flex;
  flex-direction:column;
  align-items:center;
  margin:5px 0 10px;
 }
-
 .transfer-missing-circle{
  width:48px;
  height:48px;
@@ -666,9 +639,7 @@ dialog h2{color:#234b9a}
    <h3>Transferbehov</h3>
    <button class="btn primary" onclick="openNeed()">+ Lägg till behov</button>
   </div>
- 
   <p>Identifiera lagets svagheter och beskriv vilken typ av spelare du vill rekrytera.</p>
- 
   <div id="needsList"></div>
   <div id="needsEmpty" class="empty">Du har inte identifierat några behov ännu.</div>
  </div>
@@ -676,13 +647,10 @@ dialog h2{color:#234b9a}
  <div class="card">
   <div class="row">
   <h3>Transferstrategi</h3>
- 
   <button class="btn primary" onclick="saveStrategy()">Spara strategi</button>
 </div>
- 
   <label>Min övergripande tanke med transferfönstret</label>
   <textarea id="transferStrategy" rows="4" placeholder="Ex. Prioritera en etablerad mittback och en central mittfältare..."></textarea>
- 
  </div>
 
 <!-- VISUELL TRANSFERPLAN -->
@@ -697,15 +665,12 @@ dialog h2{color:#234b9a}
    </div>
    <span class="active-badge">TRANSFERPLAN</span>
   </div>
- 
   <div id="transferPitch" class="presentation-empty">
    Laddar transferplan...
   </div>
- 
   <div class="presentation-footer">
    <span id="transferPitchInfo">Truppens tänkta utseende</span>
   </div>
- 
   <div class="transfer-legend">
    <span><i class="legend-dot outgoing"></i> På väg ut</span>
    <span><i class="legend-dot incoming"></i> På väg in</span>
@@ -713,8 +678,6 @@ dialog h2{color:#234b9a}
    <span><i class="legend-dot unchanged"></i> Oförändrad</span>
   </div>
  </div>
-
-
 </section>
 
 <!-- PROGNOS -->
@@ -1404,44 +1367,58 @@ function renderTransferPlans(){
  `).join("");
 }
 
-/* VISUELL TRANSFERPLAN */
-
-/* VISUELL TRANSFERPLAN – ENDAST FÖRÄNDRINGAR */
+/* VISUELL TRANSFERPLAN – KORRIGERAD MATCHNING */
 function renderTransferVisual(){
  const pitch=document.getElementById("transferPitch");
  const info=document.getElementById("transferPitchInfo");
  if(!pitch)return;
 
- // Översätt de exakta positionsnamnen till formationens positionskoder.
+ // Normalisera både kortkoder och fullständiga positionsnamn.
  function positionCode(position){
   const p=String(position||"").normalize("NFD")
-   .replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+   .replace(/[\u0300-\u036f]/g,"")
+   .toLowerCase()
+   .trim();
 
   const map={
+   "mv":"MV",
    "malvakt":"MV",
+   "mb":"MB",
    "mittback":"MB",
+   "hb":"HB",
    "hogerback":"HB",
+   "vb":"VB",
    "vansterback":"VB",
+   "cm":"CM",
    "central mittfaltare":"CM",
+   "dm":"DM",
    "defensiv mittfaltare":"DM",
+   "om":"OM",
    "offensiv mittfaltare":"OM",
+   "hy":"HY",
    "hogerytter":"HY",
+   "vy":"VY",
    "vansterytter":"VY",
+   "an":"AN",
    "anfallare":"AN"
   };
 
   return map[p]||null;
  }
 
- // Läs aktuell startelva. Ändra aldrig db.lineups eller db.activeLineup här.
- const active=db.lineups.find(l=>l.id===db.activeLineup);
+ // Hämta den valda startelvan.
+ const active=(db.lineups||[]).find(l=>l.id===db.activeLineup);
  const formation=active&&formations[active.formation]
   ?formations[active.formation]
   :formations["433"];
  const selectedSlots=active?.slots||[];
 
+ // Bygg upp positionerna från den aktuella startelvan.
  const rows=formation.map((line,lineIndex)=>line.map((pos,index)=>{
-  const slotIndex=formation.slice(0,lineIndex).reduce((a,b)=>a+b.length,0)+index;
+  const slotIndex=formation
+   .slice(0,lineIndex)
+   .reduce((a,b)=>a+b.length,0)+index;
+
   const playerId=selectedSlots[slotIndex]||"";
 
   return {
@@ -1454,55 +1431,114 @@ function renderTransferVisual(){
 
  const allSlots=rows.flat();
  const extraRow=[];
+ const incomingSlots=[];
 
  function getSlots(code){
-  return allSlots.filter(s=>s.code===code);
+  return allSlots.filter(slot=>slot.code===code);
  }
 
  function addExtraSlot(code){
-  const slot={code,player:null,incoming:null,need:null};
+  const slot={
+   code,
+   player:null,
+   incoming:null,
+   need:null
+  };
+
   allSlots.push(slot);
   extraRow.push(slot);
   return slot;
  }
 
- // Markera spelare som är på väg ut.
- const outgoingIds=new Set((db.transferOut||[]).map(x=>x.playerId));
+ // Spelare som är planerade att lämna klubben.
+ const outgoingIds=new Set(
+  (db.transferOut||[]).map(item=>item.playerId)
+ );
 
- // Placera varje nyförvärv på EN enda motsvarande position.
+ // Placera varje inkommande spelare på en matchande position.
  (db.transferIn||[]).forEach(item=>{
   const code=positionCode(item.position);
   if(!code)return;
 
   const candidates=getSlots(code);
-  let slot=candidates.find(s=>!s.incoming&&(!s.player||outgoingIds.has(s.player.id)));
-  if(!slot)slot=candidates.find(s=>!s.incoming);
-  if(!slot)slot=addExtraSlot(code);
+
+  // Först: en tom position eller en position där spelaren ska lämna.
+  let slot=candidates.find(s=>
+   !s.incoming&&(!s.player||outgoingIds.has(s.player.id))
+  );
+
+  // Därefter: en annan ledig plats på samma position.
+  if(!slot){
+   slot=candidates.find(s=>!s.incoming);
+  }
+
+  // Om formationen saknar plats skapas en extra position.
+  if(!slot){
+   slot=addExtraSlot(code);
+  }
 
   slot.incoming=item;
+  incomingSlots.push(slot);
  });
 
- // Placera varje behov på EN enda motsvarande position.
-// Endast registrerade nyförvärv kan uppfylla behovet.
-(db.needs||[]).forEach(need=>{
+ // Matcha behoven ENDAST mot inkommande spelare.
+ // Befintliga spelare i startelvan kan aldrig uppfylla ett behov.
+ (db.needs||[]).forEach(need=>{
   const code=positionCode(need.position);
   if(!code)return;
 
-  const candidates=getSlots(code);
+  const matchingIncoming=incomingSlots.find(slot=>
+   slot.code===code&&!slot.need
+  );
 
-  // Försök först matcha mot en inkommande spelare.
-  let slot=candidates.find(s=>!s.need&&s.incoming);
+  if(matchingIncoming){
+   matchingIncoming.need=need;
+  }else{
+   // Inget motsvarande nyförvärv finns – visa ett separat gap.
+   const slot=addExtraSlot(code);
+   slot.need=need;
+  }
+ });
 
-  // Annars visa behovet som ej uppfyllt.
-  if(!slot)slot=candidates.find(s=>!s.need);
+// Placera extra spelare och behov på rätt rad i formationen.
+const fallbackRow={
+  MV:0,
+  VB:1, MB:1, HB:1,
+  DM:2, CM:2, OM:2,
+  VY:3, HY:3, AN:3
+};
 
-  if(!slot)slot=addExtraSlot(code);
-  slot.need=need;
+extraRow.forEach(slot=>{
+  let rowIndex=formation.findIndex(line=>line.includes(slot.code));
+
+  if(rowIndex===-1){
+    rowIndex=fallbackRow[slot.code]??3;
+  }
+
+  rowIndex=Math.min(rowIndex,rows.length-1);
+  rows[rowIndex].push(slot);
 });
 
- if(extraRow.length)rows.push(extraRow);
+// Sortera positionerna inom varje rad enligt formationen.
+rows.forEach((row,rowIndex)=>{
+  row.sort((a,b)=>{
+    const line=formation[rowIndex]||[];
+    const aIndex=line.indexOf(a.code);
+    const bIndex=line.indexOf(b.code);
 
- // Bygg endast de positioner som har en faktisk förändring eller ett behov.
+    const fallbackOrder={
+      MV:0, VB:1, MB:2, HB:3,
+      DM:4, CM:5, OM:6,
+      VY:7, AN:8, HY:9
+    };
+
+    const aOrder=aIndex===-1?fallbackOrder[a.code]??99:aIndex;
+    const bOrder=bIndex===-1?fallbackOrder[b.code]??99:bIndex;
+
+    return aOrder-bOrder;
+  });
+});
+
  let visibleCount=0;
  let outgoingCount=0;
  let incomingCount=0;
@@ -1510,83 +1546,85 @@ function renderTransferVisual(){
  let filledCount=0;
 
  function personHTML(name,photo,status,statusClass){
-  const photoHTML=photo
+  const picture=photo
    ?`<img src="${esc(photo)}" alt="${esc(name)}">`
    :esc(initials(name));
 
-  return `<div class="transfer-slot-person ${statusClass||""}">
-   <div class="transfer-slot-photo">${photoHTML}</div>
-   <div class="transfer-slot-name">${esc(name)}</div>
-   <span class="transfer-slot-status ${statusClass||""}">${status}</span>
-  </div>`;
+  return `
+   <div class="transfer-slot-person">
+    <div class="transfer-slot-photo">${picture}</div>
+    <div class="transfer-slot-name">${esc(name)}</div>
+    <span class="transfer-slot-status ${statusClass}">${status}</span>
+   </div>
+  `;
  }
 
  pitch.className="presentation-pitch transfer-changes-only";
 
  pitch.innerHTML=rows.map(row=>{
   const visible=row.filter(slot=>
-   outgoingIds.has(slot.player?.id)||
+   (slot.player&&outgoingIds.has(slot.player.id))||
    slot.incoming||
    slot.need
   );
 
   if(!visible.length)return "";
 
-  return `<div class="transfer-changes-row">
-   ${visible.map(slot=>{
-    const isOut=slot.player&&outgoingIds.has(slot.player.id);
-    const isIncoming=!!slot.incoming;
-    const isFilled=slot.need&&isIncoming;
-const isMissing=slot.need&&!isIncoming;
+  return `
+   <div class="transfer-changes-row">
+    ${visible.map(slot=>{
+     const isOut=!!(slot.player&&outgoingIds.has(slot.player.id));
+     const isIncoming=!!slot.incoming;
+     const isFilled=!!(slot.need&&slot.incoming);
+     const isMissing=!!(slot.need&&!slot.incoming);
 
-    visibleCount++;
-    if(isOut)outgoingCount++;
-    if(isIncoming)incomingCount++;
-    if(isFilled)filledCount++;
-    if(isMissing)missingCount++;
+     visibleCount++;
 
-    let content="";
+     if(isOut)outgoingCount++;
+     if(isIncoming)incomingCount++;
+     if(isFilled)filledCount++;
+     if(isMissing)missingCount++;
 
-    if(isOut){
-     content+=personHTML(
-      slot.player.name,
-      slot.player.photo,
-      "På väg ut",
-      "out"
-     );
-    }
+     let content="";
 
-    if(isIncoming){
- content+=personHTML(
-  slot.incoming.name,
-  "",
-  isFilled?"Behov uppfyllt":"På väg in",
-  "in"
- );
-}
+     if(isOut){
+      content+=personHTML(
+       slot.player.name,
+       slot.player.photo,
+       "På väg ut",
+       "out"
+      );
+     }
 
-    if(isFilled){
-     content+=personHTML(
-      slot.player.name,
-      slot.player.photo,
-      "Behov uppfyllt",
-      "filled"
-     );
-    }
+     if(isIncoming){
+      content+=personHTML(
+       slot.incoming.name,
+       "",
+       isFilled?"Behov uppfyllt":"På väg in",
+       "in"
+      );
+     }
 
-    if(isMissing){
-     content+=`<div class="transfer-missing">
-      <div class="transfer-missing-circle">?</div>
-      <span class="transfer-slot-status missing">Behov ej uppfyllt</span>
-     </div>`;
-    }
+     if(isMissing){
+      content+=`
+       <div class="transfer-missing">
+        <div class="transfer-missing-circle">?</div>
+        <span class="transfer-slot-status missing">
+         Behov ej uppfyllt
+        </span>
+       </div>
+      `;
+     }
 
-    return `<div class="transfer-pitch-slot">
-     <div class="transfer-position-label">${esc(slot.code)}</div>
-     ${content}
-    </div>`;
-   }).join("")}
-  </div>`;
+     return `
+      <div class="transfer-pitch-slot">
+       <div class="transfer-position-label">${esc(slot.code)}</div>
+       ${content}
+      </div>
+     `;
+    }).join("")}
+   </div>
+  `;
  }).join("");
 
  if(!visibleCount){
@@ -1600,9 +1638,6 @@ const isMissing=slot.need&&!isIncoming;
    :"Ingen förändring registrerad";
  }
 }
-
-
-
 
 /* SÄSONG */
 function saveSeason(){
