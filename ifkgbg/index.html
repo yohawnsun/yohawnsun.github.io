@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="./favicon-512.png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <meta name="theme-color" content="#234b9a">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#234B9A">
@@ -711,7 +715,7 @@ footer{
  <div class="field"><label>Vilken typ av spelare behöver vi?</label><textarea id="nDescription" rows="4"></textarea></div>
  <button class="btn primary" onclick="saveNeed()">Spara behov</button>
 </dialog>
-<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <script>
 const KEY="surmi_blavitt_v1";
 
@@ -816,12 +820,21 @@ function photoHTML(p,large=false){
  ? `<img class="${cls}" src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="this.outerHTML='<span class=\\'${cls}\\'>${esc(initials(p.name))}</span>'">`
  : `<span class="${cls}">${esc(initials(p.name))}</span>`;
 }
+
+function refreshIcons(){
+  if(window.lucide){
+    lucide.createIcons();
+  }
+}
+
 function showView(name){
  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
  document.getElementById(name).classList.add("active");
  document.querySelector(`[data-view="${name}"]`).classList.add("active");
- renderAll();window.scrollTo({top:0,behavior:"smooth"});
+ renderAll();
+ refreshIcons();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>showView(t.dataset.view)));
 
@@ -1176,6 +1189,7 @@ function resetData(){
 
 /* START */
 loadData();
+refreshIcons();
 </script>
 </body>
 </html>
