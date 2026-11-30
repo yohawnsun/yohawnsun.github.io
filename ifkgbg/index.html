@@ -1339,7 +1339,7 @@ dialog h2{color:#234b9a}
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
 <script>
-const KEY="surmi_blavitt_v1";
+const KEY="surmi_blavit_v1";
 
 /* TRUPPUNDERLAG */
 
@@ -2150,7 +2150,7 @@ function downloadFile(filename,content,type){
 
 function exportJSON(){
  downloadFile(
-  "blavitt-"+db.season.year+".json",
+  "blavit-"+db.season.year+".json",
   JSON.stringify({
    ...db,
    exported:new Date().toISOString(),
@@ -2175,7 +2175,7 @@ function exportCSV(){
  ];
 
  downloadFile(
-  "blavitt-trupp-"+db.season.year+".csv",
+  "blavit-trupp-"+db.season.year+".csv",
   "\uFEFF"+rows.join("\r\n"),
   "text/csv;charset=utf-8"
  );
