@@ -1483,29 +1483,22 @@ function renderTransferVisual(){
  });
 
  // Placera varje behov på EN enda motsvarande position.
- // Finns en ny spelare på positionen räknas behovet som uppfyllt.
- (db.needs||[]).forEach(need=>{
+// Endast registrerade nyförvärv kan uppfylla behovet.
+(db.needs||[]).forEach(need=>{
   const code=positionCode(need.position);
   if(!code)return;
 
   const candidates=getSlots(code);
+
+  // Försök först matcha mot en inkommande spelare.
   let slot=candidates.find(s=>!s.need&&s.incoming);
 
-  if(!slot){
-   slot=candidates.find(s=>!s.need&&s.player&&!outgoingIds.has(s.player.id));
-  }
-
-  if(!slot){
-   slot=candidates.find(s=>!s.need&&s.player);
-  }
-
-  if(!slot){
-   slot=candidates.find(s=>!s.need);
-  }
+  // Annars visa behovet som ej uppfyllt.
+  if(!slot)slot=candidates.find(s=>!s.need);
 
   if(!slot)slot=addExtraSlot(code);
   slot.need=need;
- });
+});
 
  if(extraRow.length)rows.push(extraRow);
 
@@ -1543,8 +1536,8 @@ function renderTransferVisual(){
    ${visible.map(slot=>{
     const isOut=slot.player&&outgoingIds.has(slot.player.id);
     const isIncoming=!!slot.incoming;
-    const isFilled=slot.need&&slot.player&&!isOut&&!isIncoming;
-    const isMissing=slot.need&&!isIncoming&&(!slot.player||isOut);
+    const isFilled=slot.need&&isIncoming;
+const isMissing=slot.need&&!isIncoming;
 
     visibleCount++;
     if(isOut)outgoingCount++;
@@ -1564,13 +1557,13 @@ function renderTransferVisual(){
     }
 
     if(isIncoming){
-     content+=personHTML(
-      slot.incoming.name,
-      "",
-      "På väg in",
-      "in"
-     );
-    }
+ content+=personHTML(
+  slot.incoming.name,
+  "",
+  isFilled?"Behov uppfyllt":"På väg in",
+  "in"
+ );
+}
 
     if(isFilled){
      content+=personHTML(
