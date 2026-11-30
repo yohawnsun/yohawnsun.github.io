@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#234B9A">
+<title>BLÅVIT – Sportchefens rum | SURMI</title>
+<style>
+:root{--bg:#101827;--panel:#192438;--panel2:#202e45;--text:#f2f5fa;--muted:#91a0b7;--blue:#65a9e8;--accent:#ff4d6a;--green:#54c99a;--yellow:#f0bd62;--border:#30405a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{padding:22px max(20px,calc((100% - 1120px)/2));border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:12px;letter-spacing:3px;color:var(--muted)}
+.logo{font-size:26px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--accent)}
+.header-right{text-align:right;color:var(--muted);font-size:12px}
+main{max-width:1120px;margin:auto;padding:25px 20px 70px}
+.hero{padding:27px;border:1px solid var(--border);border-radius:17px;background:linear-gradient(120deg,#1d304b,#172337);margin-bottom:22px;position:relative;overflow:hidden}
+.hero:after{content:"IFK";position:absolute;right:20px;top:5px;font-size:100px;font-weight:900;color:#ffffff08;pointer-events:none}
+.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px}
+h1{font-size:30px;margin:9px 0}
+h2{font-size:19px;margin:0 0 16px}
+h3{font-size:14px;margin:0 0 10px}
+p{color:var(--muted);line-height:1.6}
+.hero p{max-width:540px;margin-bottom:0}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:5px 0 18px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.tab{background:transparent;color:var(--muted);border:1px solid transparent;padding:10px 15px;border-radius:9px;white-space:nowrap}
+.tab.active{background:var(--panel2);color:white;border-color:var(--border)}
+.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:17px;margin-bottom:14px}
+.stat-label{font-size:11px;color:var(--muted)}
+.stat-value{font-size:29px;font-weight:800;margin:8px 0 2px}
+.stat-note{font-size:11px;color:var(--muted)}
+.accent{color:var(--accent)}.blue{color:var(--blue)}.green{color:var(--green)}.yellow{color:var(--yellow)}.muted{color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.btn{padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--panel2);color:var(--text);font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.btn.small{padding:6px 9px;font-size:12px}
+.btn:hover{filter:brightness(1.13)}
+input,select,textarea{background:#101a2a;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.field{margin-bottom:13px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 9px;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:11px;font-weight:600}
+td{font-size:13px}
+.table-wrap{overflow-x:auto}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;background:var(--panel2);color:var(--blue)}
+.pill.high{color:var(--accent)}.pill.medium{color:var(--yellow)}.pill.low{color:var(--green)}
+.pitch{background:linear-gradient(90deg,#174a3b,#205743);border:5px solid #ffffff30;border-radius:12px;padding:20px 10px;position:relative;min-height:440px;display:flex;flex-direction:column;justify-content:space-around;overflow:hidden}
+.pitch:before{content:"";position:absolute;inset:50% 0 auto;border-top:1px solid #ffffff40}
+.pitch:after{content:"";position:absolute;width:100px;height:100px;border:1px solid #ffffff40;border-radius:50%;top:calc(50% - 50px);left:calc(50% - 50px)}
+.pitch-row{display:flex;justify-content:space-evenly;gap:4px;position:relative;z-index:1}
+.slot{width:19%;max-width:115px;text-align:center;min-width:0}
+.slot select{font-size:10px;padding:7px 2px;background:#102f28;border-color:#ffffff50;text-align:center}
+.slot-name{font-size:10px;color:white;margin-top:4px;min-height:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.position{display:inline-block;background:#e8f4ff;color:#18324b;border-radius:50%;width:30px;height:30px;line-height:30px;font-weight:900;font-size:11px}
+.player-photo{width:42px;height:42px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#31547c,#172337);border:2px solid #ffffff45;display:inline-flex;align-items:center;justify-content:center;color:white;font-weight:800;flex-shrink:0}
+.player-photo.large{width:52px;height:52px}
+.pitch-photo{width:42px;height:42px;margin:5px auto 0}
+.player-cell{display:flex;align-items:center;gap:10px;min-width:150px}
+.need{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.need:last-child{border:0}
+.meter{height:6px;background:#30405a;border-radius:10px;margin-top:8px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--blue)}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:11px;border-top:1px solid var(--border)}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:14px;width:min(480px,calc(100% - 30px));padding:22px}
+dialog::backdrop{background:#000b}
+.close{float:right}
+.photo-preview{display:flex;align-items:center;gap:12px;margin-top:8px}
+@media(max-width:700px){
+.grid{grid-template-columns:repeat(2,1fr)}.grid.two{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}header{padding:17px 15px}
+main{padding:17px 13px 50px}.hero{padding:20px}h1{font-size:25px}
+.pitch{min-height:370px;padding:12px 3px}.slot select{font-size:9px}
+.position{width:26px;height:26px;line-height:26px}
+.pitch-photo{width:34px;height:34px}.slot-name{font-size:9px}
+th,td{padding:10px 7px}
+}
+
+
+/* =================================
+   BLÅVIT – IFK-INSPIRERAT TEMA
+   ================================= */
+
+   :root{
+ --bg:#f3f6fb;
+ --panel:#ffffff;
+ --panel2:#eaf0f9;
+ --text:#172b4d;
+ --muted:#687b98;
+ --blue:#234b9a;
+ --accent:#fcbd00;
+ --green:#23845d;
+ --yellow:#d99b00;
+ --border:#dce4f0;
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+}
+
+/* HEADER */
+
+header{
+ background:#142e5b;
+ color:white;
+ border-bottom:5px solid transparent;
+ border-image:repeating-linear-gradient(
+  90deg,
+  #ffffff 0 30px,
+  #234b9a 30px 60px
+ ) 5;
+ box-shadow:0 3px 12px #142e5b18;
+}
+
+.brand{
+ color:#c6d5ef;
+}
+
+.logo{
+ color:white;
+ letter-spacing:2.5px;
+}
+
+.logo span{
+ color:#fcbd00;
+}
+
+.header-right{
+ color:#d5e0f2;
+}
+
+/* HERO */
+
+.hero{
+ background:
+  linear-gradient(115deg,#142e5b 0%,#234b9a 75%,#315da5 100%);
+ border:0;
+ border-radius:14px;
+ box-shadow:0 8px 22px #142e5b20;
+}
+
+.hero:after{
+ color:#ffffff0d;
+}
+
+.hero .eyebrow{
+ color:#fcbd00;
+}
+
+.hero h1{
+ color:white;
+ letter-spacing:-.7px;
+}
+
+.hero p{
+ color:#d9e4f5;
+}
+
+/* RUBRIKER */
+
+h1,h2,h3{
+ color:#172f5b;
+}
+
+.eyebrow{
+ color:#234b9a;
+}
+
+p{
+ color:var(--muted);
+}
+
+/* NAVIGATION */
+
+.tabs{
+ border-bottom:1px solid var(--border);
+ gap:8px;
+}
+
+.tab{
+ color:#657894;
+ border-radius:7px;
+ font-weight:700;
+ transition:.15s;
+}
+
+.tab:hover{
+ background:#e7edf7;
+ color:#234b9a;
+}
+
+.tab.active{
+ background:#234b9a;
+ color:white;
+ border-color:#234b9a;
+ box-shadow:0 3px 8px #234b9a25;
+}
+
+/* KORT */
+
+.card{
+ background:white;
+ border:1px solid #e1e8f2;
+ border-radius:11px;
+ box-shadow:0 2px 8px #1a37600a;
+}
+
+.card h3{
+ color:#234b9a;
+}
+
+.stat-label{
+ color:#74849c;
+ font-weight:700;
+ letter-spacing:.5px;
+}
+
+.stat-value{
+ color:#172f5b;
+}
+
+.stat-note{
+ color:#8492a8;
+}
+
+.accent{
+ color:#234b9a;
+}
+
+.blue{
+ color:#234b9a;
+}
+
+.green{
+ color:#23845d;
+}
+
+.yellow{
+ color:#bd8500;
+}
+
+.muted{
+ color:#7889a2;
+}
+
+/* KNAPPAR */
+
+.btn{
+ background:#edf2f9;
+ color:#234b9a;
+ border:1px solid #d6e0ef;
+ border-radius:7px;
+ font-weight:700;
+ transition:all .15s ease;
+}
+
+.btn:hover{
+ background:#e0e9f6;
+ filter:none;
+}
+
+.btn.primary{
+ background:#234b9a;
+ color:white;
+ border-color:#234b9a;
+ box-shadow:0 2px 5px #234b9a20;
+}
+
+.btn.primary:hover{
+ background:#183b7c;
+ border-color:#183b7c;
+}
+
+.btn.primary:active{
+ transform:translateY(1px);
+}
+
+/* GUL ACCENT PÅ VIKTIGA ELEMENT */
+
+.btn.primary{
+ border-bottom:3px solid #fcbd00;
+ padding-bottom:8px;
+}
+
+/* FORMULÄR */
+
+input,select,textarea{
+ background:#f8fafd;
+ color:#172b4d;
+ border:1px solid #d7e1ef;
+}
+
+input::placeholder,
+textarea::placeholder{
+ color:#9aa8bb;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+ border-color:#234b9a;
+ box-shadow:0 0 0 3px #234b9a15;
+}
+
+/* TABELLER */
+
+th{
+ color:#73839b;
+}
+
+td{
+ color:#273c5c;
+}
+
+th,td{
+ border-bottom:1px solid #e7edf5;
+}
+
+/* Kategorirubriker i spelarlistan */
+#squadTable tr td[colspan="6"]{
+ background:#eaf0f9!important;
+ color:#234b9a!important;
+ border-bottom:2px solid #d6e1f1;
+}
+
+#squadTable tr td[colspan="6"] span{
+ color:#7889a2!important;
+}
+
+/* PILLAR */
+
+.pill{
+ background:#eaf0f9;
+ color:#234b9a;
+ font-weight:700;
+}
+
+.pill.high{
+ background:#fff0e9;
+ color:#bd5838;
+}
+
+.pill.medium{
+ background:#fff5d9;
+ color:#a87500;
+}
+
+.pill.low{
+ background:#e7f5ed;
+ color:#23845d;
+}
+
+/* TAKTIKTAVLAN */
+
+.pitch{
+ background:linear-gradient(90deg,#176044,#24734f);
+ border:5px solid #dce8df;
+ box-shadow:inset 0 0 0 1px #ffffff20;
+}
+
+.pitch:before,
+.pitch:after{
+ border-color:#ffffff45;
+}
+
+.position{
+ background:#ffffff;
+ color:#234b9a;
+ border:2px solid #fcbd00;
+ box-shadow:0 2px 5px #0002;
+}
+
+.slot select{
+ background:#ffffff;
+ color:#172b4d;
+ border:1px solid #ffffff;
+}
+
+.slot-name{
+ color:white;
+ font-weight:700;
+ text-shadow:0 1px 3px #0008;
+}
+
+.player-photo{
+ background:linear-gradient(135deg,#234b9a,#142e5b);
+ border:2px solid #ffffff;
+ box-shadow:0 2px 5px #0003;
+}
+
+/* TRANSFERBEHOV */
+
+.need{
+ border-bottom:1px solid #e5ebf3;
+}
+
+/* MÄTARE */
+
+.meter{
+ background:#e5ebf3;
+}
+
+.meter span{
+ background:#234b9a;
+}
+
+/* TOMMA YTOR */
+
+.empty{
+ color:#8492a8;
+}
+
+/* DIALOGER */
+
+dialog{
+ background:#ffffff;
+ color:#172b4d;
+ border:1px solid #dce4f0;
+ box-shadow:0 15px 50px #142e5b30;
+}
+
+dialog h2{
+ color:#234b9a;
+}
+
+dialog::backdrop{
+ background:#142e5b80;
+}
+
+/* FOTER */
+
+footer{
+ background:#142e5b;
+ color:#c6d5ef;
+ border-top:5px solid transparent;
+ border-image:repeating-linear-gradient(
+  90deg,
+  #ffffff 0 30px,
+  #234b9a 30px 60px
+ ) 5;
+}
+
+/* MOBIL */
+
+@media(max-width:700px){
+
+ header{
+  padding:17px 15px 21px;
+ }
+
+ .logo{
+  font-size:24px;
+ }
+
+ .hero{
+  border-radius:11px;
+ }
+
+ .hero h1{
+  font-size:25px;
+ }
+
+ .tabs{
+  gap:5px;
+ }
+
+ .tab{
+  padding:9px 12px;
+  font-size:12px;
+ }
+
+ .card{
+  border-radius:10px;
+  padding:14px;
+ }
+
+}
+
+/* NAVIGATION MED IKONER */
+
+.tabs{
+ display:flex;
+ justify-content:space-between;
+ align-items:stretch;
+ gap:5px;
+ padding:5px;
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ margin-bottom:22px;
+}
+
+.tab{
+ flex:1;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ padding:12px 8px;
+ border-radius:8px;
+ font-size:12px;
+}
+
+.tab svg{
+ width:17px;
+ height:17px;
+ flex-shrink:0;
+}
+
+.tab.active{
+ background:#234b9a;
+ color:white;
+ border-color:#234b9a;
+ box-shadow:inset 0 -3px 0 #fcbd00;
+}
+
+.mobile-label{
+ display:none;
+}
+
+@media(max-width:700px){
+
+ body{
+  padding-bottom:78px;
+ }
+
+ .tabs{
+  position:fixed;
+  z-index:1000;
+  bottom:0;
+  left:0;
+  right:0;
+  margin:0;
+  padding:7px 3px calc(7px + env(safe-area-inset-bottom));
+  border-radius:13px 13px 0 0;
+  border:1px solid #dce4f0;
+  border-bottom:0;
+  box-shadow:0 -4px 18px #142e5b15;
+  gap:2px;
+  background:#fff;
+ }
+
+ .tab{
+  flex:1;
+  min-width:0;
+  flex-direction:column;
+  gap:3px;
+  padding:7px 1px;
+  font-size:9px;
+  border-radius:7px;
+  white-space:nowrap;
+ }
+
+ .tab svg{
+  width:20px;
+  height:20px;
+ }
+
+ .desktop-label{
+  display:none;
+ }
+
+ .mobile-label{
+  display:inline;
+ }
+
+ main{
+  padding-bottom:35px;
+ }
+}
+
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">SURMI / LAB</div><div class="logo">BLÅ<span>VITT</span></div></div>
+ <div class="header-right">SPORTCHEFENS RUM<br><span id="headerSeason">SÄSONG 2027</span></div>
+</header>
+<main>
+<section class="hero">
+    <div class="eyebrow">IFK GÖTEBORG · SPORTCHEFENS RUM</div>
+ <h1>Bygg framtidens Blåvit.</h1>
+ <p>Analysera truppen, bygg ditt lag, identifiera transferbehov och sätt din egen målsättning för säsongen.</p>
+</section>
+<nav class="tabs">
+    <button class="tab active" data-view="overview">
+     <i data-lucide="layout-dashboard"></i><span>Översikt</span>
+    </button>
+    <button class="tab" data-view="squad">
+     <i data-lucide="users"></i><span>Truppen</span>
+    </button>
+    <button class="tab" data-view="lineup">
+     <i data-lucide="clipboard-list"></i><span>Lagbygget</span>
+    </button>
+    <button class="tab" data-view="transfers">
+     <i data-lucide="arrow-left-right"></i><span>Transfer</span>
+    </button>
+    <button class="tab" data-view="season">
+     <i data-lucide="trophy"></i><span>Prognos</span>
+    </button>
+    <button class="tab" data-view="data">
+     <i data-lucide="database"></i><span class="desktop-label">Data & export</span><span class="mobile-label">Data</span>
+    </button>
+   </nav>
+
+<section class="view active" id="overview">
+ <div class="row"><div><div class="eyebrow">SPORTCHEFENS ÖVERSIKT</div><h2>Så ser mitt Blåvit ut</h2></div><span class="pill">EGEN ANALYS</span></div>
+ <div class="grid">
+  <div class="card"><div class="stat-label">SPELARE I TRUPPEN</div><div class="stat-value" id="statPlayers">0</div><div class="stat-note">Registrerade spelare</div></div>
+  <div class="card"><div class="stat-label">STARTELVAN</div><div class="stat-value" id="statLineup">0/11</div><div class="stat-note">Valda spelare</div></div>
+  <div class="card"><div class="stat-label">TRANSFERBEHOV</div><div class="stat-value" id="statNeeds">0</div><div class="stat-note">Positioner att förstärka</div></div>
+  <div class="card"><div class="stat-label">MITT POÄNGMÅL</div><div class="stat-value" id="statPoints">50</div><div class="stat-note">Poäng under säsongen</div></div>
+ </div>
+ <div class="grid two">
+  <div class="card"><h3>Min målsättning</h3><div class="stat-value blue" id="overviewPosition">Topp 6</div><p id="overviewGoal"></p><button class="btn small" onclick="showView('season')">Ändra målsättning →</button></div>
+  <div class="card"><h3>Mina viktigaste prioriteringar</h3><div id="overviewNeeds"><p>Inga transferbehov registrerade ännu.</p></div><button class="btn small" onclick="showView('transfers')">Hantera transferbehov →</button></div>
+ </div>
+ <div class="card"><h3>Min senaste laguppställning</h3><div id="overviewLineup" class="empty">Du har ännu inte byggt någon startelva.</div><button class="btn small" onclick="showView('lineup')">Gå till lagbygget →</button></div>
+</section>
+
+<section class="view" id="squad">
+ <div class="row"><div><div class="eyebrow">SPELARREGISTER</div><h2>Truppen</h2></div><button class="btn primary" onclick="openPlayer()">+ Lägg till spelare</button></div>
+ <div class="card"><div class="form-grid">
+  <div><label>Sök spelare</label><input id="playerSearch" placeholder="Sök namn..." oninput="renderSquad()"></div>
+  <div><label>Filtrera position</label><select id="positionFilter" onchange="renderSquad()"><option value="">Alla positioner</option><option>Målvakt</option><option>Försvarare</option><option>Mittfältare</option><option>Anfallare</option></select></div>
+ </div></div>
+ <div class="card"><div class="table-wrap"><table><thead><tr><th>Spelare</th><th>Position</th><th>Ålder</th><th>Betyg</th><th>Roll</th><th></th></tr></thead><tbody id="squadTable"></tbody></table></div><div id="squadEmpty" class="empty">Inga spelare hittades.</div></div>
+</section>
+
+<section class="view" id="lineup">
+ <div class="eyebrow">TAKTIK & FORMATION</div><h2>Bygg din startelva</h2>
+ <div class="card"><div class="form-grid">
+  <div><label>Formation</label><select id="formation" onchange="changeFormation()"><option value="433">4-3-3</option><option value="4231">4-2-3-1</option><option value="442">4-4-2</option><option value="352">3-5-2</option><option value="343">3-4-3</option></select></div>
+  <div><label>Namn på laguppställningen</label><input id="lineupName" placeholder="Ex. Min bästa elva"></div>
+ </div></div>
+ <div class="card"><div class="row"><h3>Taktiktavlan</h3><span class="pill">Välj spelare per position</span></div><div class="pitch" id="pitch"></div><div class="row" style="margin-top:15px"><span class="muted" id="lineupCount">0 av 11 positioner fyllda</span><button class="btn primary" onclick="saveLineup()">Spara laguppställning</button></div></div>
+ <div class="card"><h3>Mina laguppställningar</h3><div id="savedLineups"><p>Inga sparade laguppställningar.</p></div></div>
+</section>
+
+<section class="view" id="transfers">
+ <div class="row"><div><div class="eyebrow">SPORTCHEFENS ARBETSYTA</div><h2>Vad behöver laget?</h2></div><button class="btn primary" onclick="openNeed()">+ Lägg till behov</button></div>
+ <div class="card"><p>Identifiera lagets svagheter och beskriv vilken typ av spelare du vill rekrytera.</p><div id="needsList"></div><div id="needsEmpty" class="empty">Du har inte identifierat några behov ännu.</div></div>
+ <div class="card"><h3>Transferstrategi</h3><label>Min övergripande tanke med transferfönstret</label><textarea id="transferStrategy" rows="4" placeholder="Ex. Prioritera en etablerad mittback och en central mittfältare..."></textarea><button class="btn primary" style="margin-top:10px" onclick="saveStrategy()">Spara strategi</button></div>
+</section>
+
+<section class="view" id="season">
+ <div class="eyebrow">ALLSVENSKAN</div><h2>Min säsongsprognos</h2>
+ <div class="card"><div class="form-grid">
+  <div><label>Säsong</label><input id="seasonYear" type="number" value="2027" onchange="saveSeason()"></div>
+  <div><label>Mitt mål med placeringen</label><select id="targetPosition" onchange="saveSeason()"><option value="1">Guld</option><option value="3">Topp 3</option><option value="6" selected>Topp 6</option><option value="8">Topp 8</option><option value="10">Topp 10</option><option value="12">Undvika nedre halvan</option></select></div>
+  <div><label>Mitt poängmål</label><input id="targetPoints" type="number" min="0" max="100" value="50" onchange="saveSeason()"></div>
+  <div><label>Förväntad slutplacering</label><input id="expectedPosition" type="number" min="1" max="16" value="6" onchange="saveSeason()"></div>
+ </div></div>
+ <div class="card"><h3>Vad krävs för att nå målet?</h3><div class="grid two">
+  <div><label>Förväntade vinster</label><input type="number" id="expectedWins" value="14" min="0" max="30" onchange="calculatePoints()"></div>
+  <div><label>Förväntade oavgjorda</label><input type="number" id="expectedDraws" value="8" min="0" max="30" onchange="calculatePoints()"></div>
+ </div><div class="grid"><div><div class="stat-label">BERÄKNADE POÄNG</div><div class="stat-value blue" id="calculatedPoints">50</div></div><div><div class="stat-label">MATCHER</div><div class="stat-value" id="calculatedMatches">22/30</div></div><div><div class="stat-label">KVARVARANDE</div><div class="stat-value" id="remainingMatches">8</div></div></div><p>Poäng räknas med 3 poäng för seger och 1 för oavgjort.</p></div>
+ <div class="card"><h3>Min analys av säsongen</h3><label>Vad tror jag kommer att avgöra IFK:s säsong?</label><textarea id="seasonAnalysis" rows="5"></textarea><button class="btn primary" style="margin-top:10px" onclick="saveSeason()">Spara prognos</button></div>
+</section>
+
+<section class="view" id="data">
+ <div class="eyebrow">DIN INFORMATION</div><h2>Data & export</h2>
+ <div class="card"><h3>Din databas</h3><p>All information lagras lokalt i din webbläsare. Du äger din data och kan exportera den när du vill.</p><div class="grid">
+  <div><div class="stat-label">SPELARE</div><div class="stat-value" id="dataPlayers">0</div></div>
+  <div><div class="stat-label">LAGUPPSTÄLLNINGAR</div><div class="stat-value" id="dataLineups">0</div></div>
+  <div><div class="stat-label">TRANSFERBEHOV</div><div class="stat-value" id="dataNeeds">0</div></div>
+  <div><div class="stat-label">SÄSONG</div><div class="stat-value" id="dataYear">2027</div></div>
+ </div></div>
+ <div class="grid two">
+  <div class="card"><h3>JSON – komplett backup</h3><p>Exportera hela databasen.</p><button class="btn primary" onclick="exportJSON()">Exportera JSON</button></div>
+  <div class="card"><h3>CSV – spelarregister</h3><p>Öppna truppen i Excel.</p><button class="btn" onclick="exportCSV()">Exportera CSV</button></div>
+ </div>
+ <div class="card"><h3>Återställ databas</h3><p>Importera en tidigare JSON-export.</p><input type="file" id="importFile" accept=".json,application/json"><button class="btn primary" style="margin-top:12px" onclick="importJSON()">Importera JSON</button></div>
+ <div class="card"><h3>Återställ appen</h3><p>Radera all lokal data och börja om från början.</p><button class="btn" onclick="resetData()">Radera all data</button></div>
+</section>
+</main>
+<footer>SURMI.SE · BLÅVIT<br>Think big. Ship small. Learn fast.</footer>
+
+<dialog id="playerDialog">
+ <button class="btn small close" onclick="playerDialog.close()">Stäng</button><h2 id="playerDialogTitle">Ny spelare</h2><input type="hidden" id="editPlayerId">
+ <div class="field"><label>Namn</label><input id="pName" placeholder="Spelarens namn"></div>
+ <div class="form-grid">
+  <div class="field"><label>Position</label><select id="pPosition"><option>Målvakt</option><option>Försvarare</option><option>Mittfältare</option><option>Anfallare</option></select></div>
+  <div class="field"><label>Ålder</label><input id="pAge" type="number" min="15" max="50"></div>
+  <div class="field"><label>Primär roll / position</label><input id="pRole" placeholder="Ex. Mittback"></div>
+  <div class="field"><label>Tröjnummer</label><input id="pNumber" type="number"></div>
+  <div class="field"><label>Kontrakt till</label><input id="pContract" placeholder="Ex. 2028"></div>
+  <div class="field"><label>Ditt betyg (1–10)</label><input id="pRating" type="number" min="1" max="10" value="5"></div>
+  <div class="field"><label>Truppstatus</label><select id="pStatus"><option>Startspelare</option><option>Rotation</option><option>Talang</option><option>Reserv</option><option>Utlånad</option><option>Överflödig</option></select></div>
+ </div>
+ <div class="field"><label>Porträtt – bildadress (URL)</label><input id="pPhoto" placeholder="https://...jpg"><div class="photo-preview"><div id="photoPreview" class="player-photo">?</div><span class="muted">Klistra in en bildadress för spelarens porträtt.</span></div></div>
+ <div class="field"><label>Egna kommentarer</label><textarea id="pNotes" rows="3"></textarea></div>
+ <button class="btn primary" onclick="savePlayer()">Spara spelare</button>
+</dialog>
+
+<dialog id="needDialog">
+ <button class="btn small close" onclick="needDialog.close()">Stäng</button><h2>Nytt transferbehov</h2><input type="hidden" id="editNeedId">
+ <div class="field"><label>Position</label><select id="nPosition"><option>Målvakt</option><option>Mittback</option><option>Högerback</option><option>Vänsterback</option><option>Central mittfältare</option><option>Defensiv mittfältare</option><option>Offensiv mittfältare</option><option>Högerytter</option><option>Vänsterytter</option><option>Anfallare</option></select></div>
+ <div class="field"><label>Prioritet</label><select id="nPriority"><option value="high">Högt behov</option><option value="medium">Medel</option><option value="low">Lågt behov</option></select></div>
+ <div class="field"><label>Vilken typ av spelare behöver vi?</label><textarea id="nDescription" rows="4"></textarea></div>
+ <button class="btn primary" onclick="saveNeed()">Spara behov</button>
+</dialog>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+const KEY="surmi_blavitt_v1";
+
+/* Truppunderlag från IFK Göteborgs A-lagssida, 30 november 2026.
+   Positioner är kategoriserade för appens lagbygge.
+   Betyg 5 är neutralt och ska ändras av dig. */
+const initialSquad=[
+["Jonathan Rasheed","Målvakt",1,"Målvakt"],
+["Viktor Andersson","Målvakt",12,"Målvakt"],
+["Elis Bishesari","Målvakt",25,"Målvakt"],
+["August Erlingmark","Försvarare",3,"Mittback"],
+["Kevin Ackermann","Mittfältare",4,"Central mittfältare"],
+["Emil Fasth","Försvarare",26,"Försvarare"],
+["Jonas Bager","Försvarare",5,"Mittback"],
+["Hjörtur Hermannsson","Försvarare",6,"Mittback"],
+["Alexander Simmelhack","Anfallare",7,"Anfallare"],
+["Sam Larsson","Anfallare",8,"Ytter / offensiv"],
+["Max Fenger","Anfallare",9,"Anfallare"],
+["Ramon Pascal Lundqvist","Mittfältare",10,"Offensiv mittfältare"],
+["Nino Žugelj","Anfallare",11,"Ytter"],
+["Tobias Heintz","Anfallare",14,"Ytter / offensiv"],
+["David Kruse","Mittfältare",15,"Central mittfältare"],
+["Alexander Jallow","Försvarare",17,"Högerback"],
+["Felix Eriksson","Försvarare",18,"Försvarare"],
+["Arbnor Mucolli","Anfallare",19,"Ytter"],
+["Gabriel Ersoy","Försvarare",20,"Försvarare"],
+["Leo Radakovic","Mittfältare",21,"Mittfältare"],
+["Noah Tolf","Försvarare",22,"Försvarare"],
+["Kolbeinn Thordarson","Mittfältare",23,"Central mittfältare"],
+["Oliver Månsson","Mittfältare",24,"Mittfältare"],
+["Alfons Borén","Anfallare",27,"Anfallare"],
+["Issaka Seidu","Försvarare",28,"Försvarare"],
+["Adam Bergmark Wiberg","Anfallare",29,"Anfallare"],
+["Tiago Coimbra","Anfallare",30,"Anfallare"],
+["Imam Jagne","Mittfältare","","Utlånad"],
+["Filip Ottosson","Mittfältare","","Utlånad"]
+];
+
+const defaultData=()=>({
+ version:2,club:"IFK Göteborg",
+ season:{year:2027,targetPosition:6,targetPoints:50,expectedPosition:6,wins:14,draws:8,analysis:""},
+ players:initialSquad.map((p,i)=>({
+  id:"ifk_"+i,name:p[0],position:p[1],number:p[2],role:p[3],
+  age:"",contract:"",rating:5,status:p[3]==="Utlånad"?"Utlånad":"Rotation",
+  notes:"",photo:"",source:"IFK Göteborg A-lag 2026"
+ })),
+ lineups:[],activeLineup:null,needs:[],strategy:""
+});
+
+let db=defaultData(),slots=[],currentFormation="433";
+let editingLineupId=null;
+
+
+function loadData(){
+ try{
+  const saved=localStorage.getItem(KEY);
+
+  if(saved){
+   const parsed=JSON.parse(saved);
+   db={...defaultData(),...parsed};
+   db.season={...defaultData().season,...(parsed.season||{})};
+
+   db.players=(parsed.players||[]).map(p=>({
+    ...p,
+    photo:p.photo||"",
+    number:p.number||""
+   }));
+
+   // Lägg till spelare från initialSquad som saknas.
+   const existingNames=new Set(
+    db.players.map(p=>String(p.name||"").trim().toLowerCase())
+   );
+
+   defaultData().players.forEach(player=>{
+    const name=String(player.name||"").trim().toLowerCase();
+
+    if(!existingNames.has(name)){
+     db.players.push({...player});
+     existingNames.add(name);
+    }
+   });
+
+   if(window.lucide) lucide.createIcons();
+
+   // Spara den kompletterade spelarlistan.
+   localStorage.setItem(KEY,JSON.stringify(db));
+  }
+ }catch(e){
+  console.error("Kunde inte läsa databasen",e);
+ }
+
+ renderAll();
+}
+
+function saveData(){localStorage.setItem(KEY,JSON.stringify(db));renderOverview();renderData()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function initials(name){return String(name||"?").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()}
+function photoHTML(p,large=false){
+ const cls=large?"player-photo large":"player-photo";
+ return p.photo
+ ? `<img class="${cls}" src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="this.outerHTML='<span class=\\'${cls}\\'>${esc(initials(p.name))}</span>'">`
+ : `<span class="${cls}">${esc(initials(p.name))}</span>`;
+}
+function showView(name){
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+ document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+ document.getElementById(name).classList.add("active");
+ document.querySelector(`[data-view="${name}"]`).classList.add("active");
+ renderAll();window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>showView(t.dataset.view)));
+
+/* SPELARE */
+function openPlayer(id=null){
+ const p=db.players.find(x=>x.id===id);
+ document.getElementById("playerDialogTitle").textContent=p?"Redigera spelare":"Ny spelare";
+ document.getElementById("editPlayerId").value=id||"";
+ document.getElementById("pName").value=p?.name||"";
+ document.getElementById("pPosition").value=p?.position||"Mittfältare";
+ document.getElementById("pAge").value=p?.age||"";
+ document.getElementById("pRole").value=p?.role||"";
+ document.getElementById("pNumber").value=p?.number||"";
+ document.getElementById("pContract").value=p?.contract||"";
+ document.getElementById("pRating").value=p?.rating??5;
+ document.getElementById("pStatus").value=p?.status||"Rotation";
+ document.getElementById("pNotes").value=p?.notes||"";
+ document.getElementById("pPhoto").value=p?.photo||"";
+ updatePhotoPreview();
+ playerDialog.showModal();
+}
+function updatePhotoPreview(){
+ const url=document.getElementById("pPhoto").value.trim();
+ const name=document.getElementById("pName").value||"?";
+ const box=document.getElementById("photoPreview");
+ box.innerHTML=url?`<img src="${esc(url)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.parentElement.textContent='${esc(initials(name))}'">`:esc(initials(name));
+}
+document.getElementById("pPhoto").addEventListener("input",updatePhotoPreview);
+document.getElementById("pName").addEventListener("input",updatePhotoPreview);
+
+function savePlayer(){
+ const name=document.getElementById("pName").value.trim();
+ if(!name)return alert("Ange spelarens namn.");
+ const id=document.getElementById("editPlayerId").value;
+ const player={
+  id:id||uid(),name,position:document.getElementById("pPosition").value,
+  age:Number(document.getElementById("pAge").value)||"",
+  role:document.getElementById("pRole").value.trim(),
+  number:document.getElementById("pNumber").value,
+  contract:document.getElementById("pContract").value.trim(),
+  rating:Number(document.getElementById("pRating").value)||5,
+  status:document.getElementById("pStatus").value,
+  notes:document.getElementById("pNotes").value.trim(),
+  photo:document.getElementById("pPhoto").value.trim()
+ };
+ if(id)db.players=db.players.map(p=>p.id===id?player:p);else db.players.push(player);
+ saveData();playerDialog.close();renderAll();
+}
+function deletePlayer(id){
+ if(!confirm("Ta bort spelaren?"))return;
+ db.players=db.players.filter(p=>p.id!==id);
+ db.lineups.forEach(l=>l.slots=l.slots.map(x=>x===id?"":x));
+ saveData();renderAll();
+}
+
+function renderSquad(){
+ const search=(document.getElementById("playerSearch")?.value||"").toLowerCase();
+ const filter=document.getElementById("positionFilter")?.value||"";
+
+ const groups=["Målvakt","Försvarare","Mittfältare","Anfallare"];
+
+ const filtered=db.players.filter(p=>
+  p.name.toLowerCase().includes(search)&&
+  (!filter||p.position===filter)
+ );
+
+ const sorted=groups.map(group=>({
+  name:group,
+  players:filtered
+   .filter(p=>p.position===group)
+   .sort((a,b)=>{
+    const na=Number(a.number)||999;
+    const nb=Number(b.number)||999;
+    return na-nb;
+   })
+ })).filter(group=>group.players.length);
+
+ document.getElementById("squadEmpty").style.display=filtered.length?"none":"block";
+
+ document.getElementById("squadTable").innerHTML=sorted.map(group=>`
+  <tr>
+   <td colspan="6" style="background:#202e45;color:#65a9e8;font-weight:800;letter-spacing:1px;padding:14px 9px">
+    ${group.name.toUpperCase()} 
+    <span style="color:#91a0b7;font-weight:400">(${group.players.length})</span>
+   </td>
+  </tr>
+  ${group.players.map(p=>`
+   <tr>
+    <td>
+     <div class="player-cell">
+      ${photoHTML(p)}
+      <div>
+       <strong>${esc(p.number?p.number+". ":"")}${esc(p.name)}</strong>
+       <br><span class="muted">${esc(p.contract||"Kontrakt ej angivet")}</span>
+      </div>
+     </div>
+    </td>
+    <td>${esc(p.role||p.position)}</td>
+    <td>${esc(p.age||"–")}</td>
+    <td><strong>${esc(p.rating)}/10</strong></td>
+    <td><span class="pill">${esc(p.status)}</span></td>
+    <td>
+     <button class="btn small" onclick="openPlayer('${p.id}')">Ändra</button>
+     <button class="btn small" onclick="deletePlayer('${p.id}')">×</button>
+    </td>
+   </tr>
+  `).join("")}
+ `).join("");
+}
+
+
+/* FORMATIONER */
+const formations={
+ "433":[["MV"],["VB","MB","MB","HB"],["CM","DM","CM"],["VY","AN","HY"]],
+ "4231":[["MV"],["VB","MB","MB","HB"],["DM","DM"],["VY","OM","HY"],["AN"]],
+ "442":[["MV"],["VB","MB","MB","HB"],["VY","CM","CM","HY"],["AN","AN"]],
+ "352":[["MV"],["MB","MB","MB"],["VB","CM","DM","CM","HB"],["AN","AN"]],
+ "343":[["MV"],["MB","MB","MB"],["VB","CM","CM","HB"],["VY","AN","HY"]]
+};
+function changeFormation(){
+ const next=document.getElementById("formation").value;
+ if(!confirm("Byta formation? Din nuvarande laguppställning återställs.")){
+  document.getElementById("formation").value=currentFormation;return;
+ }
+ currentFormation=next;slots=[];renderPitch();
+}
+function getSlotCount(){return formations[currentFormation].flat().length}
+function groupPlayers(){
+ const groups=["Målvakt","Försvarare","Mittfältare","Anfallare"];
+ return groups.map(g=>({name:g,players:db.players.filter(p=>p.position===g&&p.status!=="Utlånad")}));
+}
+function renderPitch(){
+ const formation=formations[currentFormation],pitch=document.getElementById("pitch");
+ pitch.innerHTML=formation.map((line,lineIndex)=>`
+ <div class="pitch-row">${line.map((pos,index)=>{
+  const slotIndex=formation.slice(0,lineIndex).reduce((a,b)=>a+b.length,0)+index;
+  const selected=slots[slotIndex]||"",player=db.players.find(p=>p.id===selected);
+  return `<div class="slot">
+   <div class="position">${esc(pos)}</div>
+   ${player?photoHTML(player):'<div class="player-photo pitch-photo">?</div>'}
+   <div class="slot-name">${esc(player?.name||"Välj spelare")}</div>
+   <select onchange="selectPlayer(${slotIndex},this.value)">
+    <option value="">Välj spelare</option>
+    ${groupPlayers().map(g=>g.players.length?`<optgroup label="${g.name}">${g.players.map(p=>`<option value="${p.id}" ${selected===p.id?"selected":""}>${esc(p.number?p.number+" – ":"")}${esc(p.name)}</option>`).join("")}</optgroup>`:"").join("")}
+   </select>
+  </div>`;
+ }).join("")}</div>`).join("");
+ const count=slots.filter(Boolean).length;
+ document.getElementById("lineupCount").textContent=count+" av "+getSlotCount()+" positioner fyllda";
+}
+function selectPlayer(index,id){
+ if(id&&slots.some((x,i)=>x===id&&i!==index)){alert("Spelaren är redan placerad på en annan position.");renderPitch();return}
+ slots[index]=id;renderPitch();renderOverview();
+}
+function saveLineup(){
+ const name=document.getElementById("lineupName").value.trim()||"Min laguppställning";
+
+ if(!slots.some(Boolean)){
+  return alert("Välj minst en spelare.");
+ }
+
+ // Kontrollera att namnet inte redan används av en annan elva.
+ const duplicate=db.lineups.find(l=>
+  l.name.trim().toLowerCase()===name.toLowerCase() &&
+  l.id!==editingLineupId
+ );
+
+ if(duplicate){
+  return alert("Det finns redan en laguppställning med namnet \""+duplicate.name+"\". Välj ett annat namn.");
+ }
+
+ if(editingLineupId){
+  // Uppdatera befintlig laguppställning.
+  const index=db.lineups.findIndex(l=>l.id===editingLineupId);
+
+  if(index!==-1){
+   db.lineups[index]={
+    ...db.lineups[index],
+    name,
+    formation:currentFormation,
+    slots:[...slots],
+    updated:new Date().toISOString()
+   };
+
+   db.activeLineup=editingLineupId;
+  }else{
+   editingLineupId=null;
+   return saveLineup();
+  }
+
+ }else{
+  // Skapa en helt ny laguppställning.
+  const lineup={
+   id:uid(),
+   name,
+   formation:currentFormation,
+   slots:[...slots],
+   updated:new Date().toISOString()
+  };
+
+  db.lineups.push(lineup);
+  editingLineupId=lineup.id;
+  db.activeLineup=lineup.id;
+ }
+
+ saveData();
+ renderSavedLineups();
+ alert("Laguppställningen har sparats!");
+}
+function renderSavedLineups(){
+ const c=document.getElementById("savedLineups");
+ if(!db.lineups.length){c.innerHTML="<p>Inga sparade laguppställningar.</p>";return}
+ c.innerHTML=db.lineups.map(l=>`<div class="need"><div><strong>${esc(l.name)}</strong><br><span class="muted">${l.formation} · ${l.slots.filter(Boolean).length} spelare</span></div><div class="actions"><button class="btn small" onclick="loadLineup('${l.id}')">Öppna</button><button class="btn small" onclick="deleteLineup('${l.id}')">×</button></div></div>`).join("");
+}
+function loadLineup(id){
+ const l=db.lineups.find(x=>x.id===id);
+ if(!l)return;
+
+ editingLineupId=l.id;
+ currentFormation=l.formation;
+ slots=[...l.slots];
+
+ document.getElementById("formation").value=currentFormation;
+ document.getElementById("lineupName").value=l.name;
+
+ showView("lineup");
+}
+function deleteLineup(id){
+ if(!confirm("Ta bort laguppställningen?"))return;
+ db.lineups=db.lineups.filter(l=>l.id!==id);
+ if(db.activeLineup===id)db.activeLineup=null;
+ saveData();renderSavedLineups();
+}
+
+/* TRANSFERBEHOV */
+function openNeed(id=null){
+ const n=db.needs.find(x=>x.id===id);
+ document.getElementById("editNeedId").value=id||"";
+ document.getElementById("nPosition").value=n?.position||"Mittback";
+ document.getElementById("nPriority").value=n?.priority||"high";
+ document.getElementById("nDescription").value=n?.description||"";
+ needDialog.showModal();
+}
+function saveNeed(){
+ const id=document.getElementById("editNeedId").value;
+ const need={id:id||uid(),position:document.getElementById("nPosition").value,priority:document.getElementById("nPriority").value,description:document.getElementById("nDescription").value.trim()};
+ if(id)db.needs=db.needs.map(n=>n.id===id?need:n);else db.needs.push(need);
+ saveData();needDialog.close();renderNeeds();
+}
+function deleteNeed(id){
+ if(!confirm("Ta bort behovet?"))return;
+ db.needs=db.needs.filter(n=>n.id!==id);saveData();renderNeeds();
+}
+function renderNeeds(){
+ const c=document.getElementById("needsList");
+ document.getElementById("needsEmpty").style.display=db.needs.length?"none":"block";
+ const labels={high:"Högt behov",medium:"Medel",low:"Lågt behov"};
+ c.innerHTML=db.needs.map(n=>`<div class="need"><div style="flex:1"><strong>${esc(n.position)}</strong> <span class="pill ${n.priority}">${labels[n.priority]}</span><p style="margin:5px 0 0">${esc(n.description)}</p></div><div class="actions"><button class="btn small" onclick="openNeed('${n.id}')">Ändra</button><button class="btn small" onclick="deleteNeed('${n.id}')">×</button></div></div>`).join("");
+ const high=db.needs.filter(n=>n.priority==="high");
+ document.getElementById("overviewNeeds").innerHTML=high.length?high.slice(0,3).map(n=>`<p>• ${esc(n.position)}</p>`).join(""):"<p>Inga högt prioriterade behov.</p>";
+}
+function saveStrategy(){db.strategy=document.getElementById("transferStrategy").value;saveData();alert("Strategin är sparad.")}
+
+/* SÄSONG */
+function saveSeason(){
+ db.season.year=Number(document.getElementById("seasonYear").value)||2027;
+ db.season.targetPosition=Number(document.getElementById("targetPosition").value);
+ db.season.targetPoints=Number(document.getElementById("targetPoints").value)||0;
+ db.season.expectedPosition=Number(document.getElementById("expectedPosition").value)||16;
+ db.season.analysis=document.getElementById("seasonAnalysis").value;
+ db.season.wins=Number(document.getElementById("expectedWins").value)||0;
+ db.season.draws=Number(document.getElementById("expectedDraws").value)||0;
+ saveData();calculatePoints();
+}
+function calculatePoints(){
+ const wins=Number(document.getElementById("expectedWins").value)||0;
+ const draws=Number(document.getElementById("expectedDraws").value)||0;
+ const played=wins+draws;
+ document.getElementById("calculatedPoints").textContent=wins*3+draws;
+ document.getElementById("calculatedMatches").textContent=played+"/30";
+ document.getElementById("remainingMatches").textContent=Math.max(0,30-played);
+}
+
+/* ÖVERSIKT */
+function renderOverview(){
+ document.getElementById("statPlayers").textContent=db.players.length;
+ document.getElementById("statLineup").textContent=slots.filter(Boolean).length+"/"+getSlotCount();
+ document.getElementById("statNeeds").textContent=db.needs.length;
+ document.getElementById("statPoints").textContent=db.season.targetPoints;
+ const pos=db.season.targetPosition;
+ document.getElementById("overviewPosition").textContent=pos===1?"Guld":"Topp "+pos;
+ document.getElementById("overviewGoal").textContent="Målsättning: slutplacering "+pos+". Poängmål: "+db.season.targetPoints+" poäng.";
+ const active=db.lineups.find(l=>l.id===db.activeLineup);
+ document.getElementById("overviewLineup").innerHTML=active?`<strong>${esc(active.name)}</strong><p>${active.formation} · ${active.slots.filter(Boolean).length} spelare valda</p>`:"Du har ännu inte byggt någon startelva.";
+}
+function renderSeason(){
+ document.getElementById("seasonYear").value=db.season.year;
+ document.getElementById("targetPosition").value=db.season.targetPosition;
+ document.getElementById("targetPoints").value=db.season.targetPoints;
+ document.getElementById("expectedPosition").value=db.season.expectedPosition;
+ document.getElementById("expectedWins").value=db.season.wins;
+ document.getElementById("expectedDraws").value=db.season.draws;
+ document.getElementById("seasonAnalysis").value=db.season.analysis||"";
+ calculatePoints();
+}
+function renderData(){
+ document.getElementById("dataPlayers").textContent=db.players.length;
+ document.getElementById("dataLineups").textContent=db.lineups.length;
+ document.getElementById("dataNeeds").textContent=db.needs.length;
+ document.getElementById("dataYear").textContent=db.season.year;
+ document.getElementById("headerSeason").textContent="SÄSONG "+db.season.year;
+}
+function renderAll(){
+ renderSquad();renderPitch();renderSavedLineups();renderNeeds();renderOverview();renderSeason();renderData();
+ document.getElementById("transferStrategy").value=db.strategy||"";
+}
+
+/* EXPORT / IMPORT */
+function downloadFile(filename,content,type){
+ const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+}
+function exportJSON(){
+ downloadFile("blavitt-"+db.season.year+".json",JSON.stringify({...db,exported:new Date().toISOString(),application:"SURMI BLÅVIT",schemaVersion:2},null,2),"application/json");
+}
+function exportCSV(){
+ const cols=["name","number","position","age","role","contract","rating","status","photo","notes"];
+ const rows=[cols.join(";"),...db.players.map(p=>cols.map(c=>'"'+String(p[c]??"").replace(/"/g,'""')+'"').join(";"))];
+ downloadFile("blavitt-trupp-"+db.season.year+".csv","\uFEFF"+rows.join("\r\n"),"text/csv;charset=utf-8");
+}
+function importJSON(){
+ const file=document.getElementById("importFile").files[0];
+ if(!file)return alert("Välj en JSON-fil först.");
+ if(!confirm("Importen ersätter din nuvarande databas. Fortsätta?"))return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const imported=JSON.parse(reader.result);
+   if(!Array.isArray(imported.players)||!Array.isArray(imported.needs)||!Array.isArray(imported.lineups)||!imported.season)throw new Error("Ogiltig databasstruktur");
+   db={...defaultData(),...imported};
+   db.season={...defaultData().season,...imported.season};
+   slots=[];saveData();renderAll();alert("Databasen har importerats!");
+  }catch(e){alert("Kunde inte importera filen: "+e.message)}
+ };
+ reader.readAsText(file);
+}
+function resetData(){
+ if(!confirm("Vill du verkligen radera all din data? Exportera en backup först om du vill behålla den."))return;
+ localStorage.removeItem(KEY);db=defaultData();slots=[];currentFormation="433";
+ document.getElementById("formation").value="433";renderAll();
+}
+
+/* START */
+loadData();
+</script>
+</body>
+</html>
