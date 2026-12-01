@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -6,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#173b32">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-app-title" content="Christmas">
+<meta name="apple-mobile-web-app-title" content="Christmas">
 <title>Christmas – SURMI</title>
 
 <style>
@@ -392,181 +391,174 @@ h1 {
   padding:4px 17px 13px;
 }
 
-/* Julklappens layout */
+/* Julklappsrad: information och aktuell status */
 
 .gift-row {
   display:grid;
-  grid-template-columns:55px minmax(0,1fr);
-  align-items:start;
-  column-gap:11px;
-  row-gap:11px;
-  padding:15px 0;
+  grid-template-columns:42px minmax(0,1fr);
+  align-items:center;
+  column-gap:10px;
+  row-gap:8px;
+  padding:12px 0;
   border-bottom:1px solid #eff2ef;
 }
 
 .gift-row:last-child { border-bottom:0; }
 
-.gift-image {
-  width:55px;
-  height:55px;
-  border-radius:12px;
+.gift-image,
+.gift-placeholder {
+  grid-column:1;
+  grid-row:1;
+  width:42px;
+  height:42px;
+  border-radius:10px;
   object-fit:cover;
   background:#f0f3f0;
   flex-shrink:0;
-  cursor:zoom-in;
 }
 
+.gift-image { cursor:zoom-in; }
+
 .gift-placeholder {
-  width:55px;
-  height:55px;
-  border-radius:12px;
-  background:#f0f3f0;
   display:grid;
   place-items:center;
   color:#9aa99e;
-  font-size:21px;
-  flex-shrink:0;
+  font-size:19px;
 }
 
 .gift-info {
+  grid-column:2;
+  grid-row:1;
   min-width:0;
-  width:100%;
 }
 
 .gift-heading {
   display:flex;
-  align-items:flex-start;
+  align-items:center;
   justify-content:space-between;
   gap:8px;
   min-width:0;
 }
 
-.gift-name {
-  flex:1;
+.gift-title-group {
+  display:flex;
+  align-items:center;
+  gap:5px;
   min-width:0;
-  font-size:13px;
-  font-weight:750;
-  overflow-wrap:anywhere;
-  line-height:1.4;
+  flex:1;
 }
 
-.gift-price {
-  font-size:13px;
-  font-weight:800;
-  white-space:nowrap;
-  text-align:right;
-  flex-shrink:0;
+.gift-name {
+  min-width:0;
+  font-size:12px;
+  font-weight:750;
+  line-height:1.35;
+  overflow-wrap:anywhere;
 }
 
 .gift-link {
-  display:inline-block;
-  margin-top:4px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  width:19px;
+  height:19px;
+  border-radius:6px;
+  background:#edf4ef;
   color:var(--green);
-  font-size:11px;
+  font-size:12px;
+  font-weight:800;
   text-decoration:none;
 }
 
-.gift-link:hover { text-decoration:underline; }
+.gift-link:hover { background:#dcebe0; }
 
-/* Tydlig statuspanel */
-
-.gift-status-panel {
-  grid-column:1 / -1;
-  padding:11px 13px;
-  border-radius:12px;
-  border:1px solid var(--line);
-  background:#f8faf8;
-}
-
-.gift-status-label {
-  font-size:9px;
+.gift-price {
+  font-size:12px;
   font-weight:800;
-  letter-spacing:.12em;
-  color:var(--muted);
-  margin-bottom:6px;
+  white-space:nowrap;
+  text-align:left;
+  flex-shrink:0;
 }
 
 .gift-status {
   display:inline-flex;
   align-items:center;
-  gap:6px;
-  border-radius:9px;
-  padding:6px 10px;
-  font-size:12px;
-  font-weight:800;
-  line-height:1.3;
+  gap:4px;
+  border-radius:6px;
+  padding:3px 6px;
+  font-size:14px;
+  font-weight:750;
+  line-height:1.2;
+  white-space:nowrap;
+  flex-shrink:0;
 }
 
 .status-ordered {
-  background:#fff5df;
-  color:#96702b;
-  border:1px solid #f2e5c7;
+  background:#f0f2f0;
+  color:#68766d;
 }
 
 .status-pickup {
   background:#fff0e4;
   color:#ad6a32;
-  border:1px solid #f2dfcf;
 }
 
 .status-home {
   background:#e8f4eb;
   color:#34764b;
-  border:1px solid #d6e9db;
 }
 
-/* Knappar under statuspanelen */
+/* Gemensam rad med de tre åtgärderna */
 
 .gift-controls {
   grid-column:1 / -1;
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  width:100%;
+  gap:7px;
+  min-width:0;
+  padding-left:52px;
 }
 
-.status-next-btn {
+.gift-action-btn {
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  border:1px solid #cfe1d3;
-  background:#e8f3eb;
-  color:#245c38;
-  border-radius:9px;
-  font-size:11px;
-  font-weight:800;
-  padding:9px 12px;
-  min-height:36px;
-  white-space:normal;
-  text-align:center;
-  line-height:1.3;
-  max-width:100%;
-}
-
-.status-next-btn:hover {
-  background:#dceee1;
-}
-
-.status-next-btn:active {
-  transform:scale(.98);
-}
-
-.gift-edit-controls {
-  display:flex;
-  align-items:center;
-  gap:6px;
-  margin-left:auto;
-}
-
-.mini-btn {
+  gap:5px;
   border:1px solid var(--line);
-  background:white;
-  color:var(--muted);
+  background:#fff;
+  color:var(--text);
   border-radius:8px;
   font-size:10px;
-  padding:7px 9px;
+  font-weight:700;
+  padding:6px 8px;
+  min-height:29px;
   white-space:nowrap;
+  transition:background .15s,border-color .15s;
+}
+
+.gift-action-btn:hover {
+  background:#f5f8f5;
+  border-color:#cbd9ce;
+}
+
+.gift-action-btn:active { transform:scale(.98); }
+
+.gift-action-btn.status-action {
+  border-color:#cfe1d3;
+  
+  color:var(--green);
+}
+
+.gift-action-btn.status-action:hover { background:#e4f1e6; }
+
+.gift-action-btn.delete-action {
+  color:var(--red);
+}
+
+.action-icon {
+  font-size:12px;
+  line-height:1;
 }
 
 .add-gift-row { padding-top:10px; }
@@ -683,6 +675,38 @@ h1 {
   .status-grid { gap:6px; }
   .status-stat { padding:11px 7px; }
   .status-stat-label { font-size:10px; }
+
+  .gift-row {
+    grid-template-columns:38px minmax(0,1fr);
+    column-gap:8px;
+    row-gap:7px;
+  }
+
+  .gift-image,
+  .gift-placeholder {
+    width:38px;
+    height:38px;
+  }
+
+  .gift-name { font-size:11px; }
+  .gift-price { font-size:11px; }
+  .gift-status { font-size:12px; }
+
+  .gift-controls {
+    padding-left:46px;
+    gap:5px;
+  }
+
+  .gift-action-btn {
+    font-size:9px;
+    padding:6px 7px;
+    gap:4px;
+  }
+}
+
+@media (max-width:350px) {
+  .gift-controls { padding-left:0; }
+  .gift-action-btn { font-size:9px; }
 }
 
 footer {
@@ -919,7 +943,7 @@ footer {
         <div class="status-stat-value" id="countOrdered">0</div>
       </div>
       <div class="status-stat">
-        <div class="status-stat-label">📦 Redo att hämtas</div>
+        <div class="status-stat-label">📦 Att hämta</div>
         <div class="status-stat-value" id="countPickup">0</div>
       </div>
       <div class="status-stat">
@@ -1011,7 +1035,7 @@ footer {
         <label for="giftStatus">Leveransstatus</label>
         <select id="giftStatus">
           <option value="ordered">🛒 Beställd</option>
-          <option value="pickup">📦 Redo att hämtas</option>
+          <option value="pickup">📦 Att hämta</option>
           <option value="home">🏠 Hemma</option>
         </select>
       </div>
@@ -1049,18 +1073,18 @@ const DB_VERSION = 1;
 
 const GIFT_STATUSES = {
   ordered: {
-    label:'Beställd',
+    label:'🛒 Beställd',
     className:'status-ordered',
     icon:'🛒',
     next:'pickup',
-    actionLabel:'📦 Redo att hämtas'
+    actionLabel:'Att hämta'
   },
   pickup: {
-    label:'Redo att hämtas',
+    label:'🏠 Att hämta',
     className:'status-pickup',
     icon:'📦',
     next:'home',
-    actionLabel:'🏠 Markera hemma'
+    actionLabel:'Markera hemma'
   },
   home: {
     label:'Hemma',
@@ -1228,7 +1252,6 @@ function openGiftModal(personId,gift = null) {
   $('giftPrice').value = gift?.price ?? '';
   $('giftUrl').value = gift?.url || '';
 
-  // New gifts default to ordered. Existing gifts retain their status.
   $('giftStatus').value = GIFT_STATUSES[gift?.status] ? gift.status : 'ordered';
 
   if (gift?.image) {
@@ -1243,12 +1266,6 @@ function getGiftStatus(status) {
   return GIFT_STATUSES[status] || GIFT_STATUSES.ordered;
 }
 
-/*
-  Snabb uppdatering av status.
-
-  Hämtar den befintliga julklappen och ändrar endast status.
-  Bild, pris, namn och övriga uppgifter bevaras.
-*/
 async function advanceGiftStatus(giftId) {
   try {
     const gift = await getOne('gifts',giftId);
@@ -1286,7 +1303,6 @@ async function render() {
   $('totalCost').innerHTML = `${money(totalCost).replace(' kr','')} <small>kr</small>`;
   $('personCount').textContent = `${people.length} ${people.length === 1 ? 'person' : 'personer'}`;
 
-  // Delivery overview
   const statusCounts = {
     ordered:0,
     pickup:0,
@@ -1369,17 +1385,18 @@ async function render() {
 
       const link = safeUrl(gift.url);
       const linkHTML = link
-        ? `<a class="gift-link" href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">Visa produkt ↗</a>`
+        ? `<a class="gift-link" href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer" aria-label="Visa produkt" title="Visa produkt">↗</a>`
         : '';
 
       const status = getGiftStatus(gift.status);
       const nextStatus = status.next;
 
       const nextActionHTML = nextStatus
-        ? `<button class="status-next-btn"
+        ? `<button class="gift-action-btn status-action"
              data-action="advance-status"
              data-id="${gift.id}">
-             ${status.actionLabel}
+             <span class="action-icon">↻</span>
+             <span>${status.actionLabel}</span>
            </button>`
         : '';
 
@@ -1388,27 +1405,35 @@ async function render() {
 
         <div class="gift-info">
           <div class="gift-heading">
-            <div class="gift-name">${escapeHTML(gift.name)}</div>
-            <div class="gift-price">${money(Number(gift.price) || 0)}</div>
+            <div class="gift-title-group">
+              <div class="gift-name">${escapeHTML(gift.name)}</div>
+              ${linkHTML}
+            </div>
+
+            <span class="gift-status ${status.className}">
+              ${status.label}
+            </span>
           </div>
 
-          ${linkHTML}
-        </div>
-
-        <div class="gift-status-panel">
-          <div class="gift-status-label">NUVARANDE STATUS</div>
-          <div class="gift-status ${status.className}">
-            ${status.icon} ${status.label}
-          </div>
+          <div class="gift-price">${money(Number(gift.price) || 0)}</div>
         </div>
 
         <div class="gift-controls">
           ${nextActionHTML}
 
-          <div class="gift-edit-controls">
-            <button class="mini-btn" data-action="edit-gift" data-id="${gift.id}">Ändra</button>
-            <button class="mini-btn" data-action="delete-gift" data-id="${gift.id}">Ta bort</button>
-          </div>
+          <button class="gift-action-btn"
+            data-action="edit-gift"
+            data-id="${gift.id}">
+            <span class="action-icon">✎</span>
+            <span>Editera</span>
+          </button>
+
+          <button class="gift-action-btn delete-action"
+            data-action="delete-gift"
+            data-id="${gift.id}">
+            <span class="action-icon">×</span>
+            <span>Ta bort</span>
+          </button>
         </div>
       `;
 
@@ -1499,7 +1524,6 @@ $('personForm').addEventListener('submit',async e => {
   }
 });
 
-
 // Save gift
 $('giftForm').addEventListener('submit',async e => {
   e.preventDefault();
@@ -1532,7 +1556,6 @@ $('giftForm').addEventListener('submit',async e => {
       created: oldGift?.created || Date.now()
     };
 
-    // Ersätt bilden endast om en ny bild har valts.
     if (selectedGiftImage) {
       gift.image = selectedGiftImage;
     } else if (!oldGift?.image) {
@@ -1554,7 +1577,6 @@ $('giftForm').addEventListener('submit',async e => {
     toast('Kunde inte spara julklappen');
   }
 });
-
 
 // Data export and restore
 function blobToDataUrl(blob) {
@@ -1742,7 +1764,6 @@ async function exportCsv() {
     }
   }
 
-  // Include any orphaned gift rows rather than silently dropping data.
   for (const gift of gifts.filter(gift => !peopleById.has(gift.personId))) {
     rows.push([
       '(Okänd person)',
@@ -1889,7 +1910,7 @@ $('helpBtn').addEventListener('click',() => {
   alert(
     'Christmas – SURMI\n\n' +
     'Lägg till personer och samla deras julklappar på ett ställe.\n\n' +
-    'Du kan följa varje julklapps leveransstatus: Beställd, Redo att hämtas eller Hemma. ' +
+    'Du kan följa varje julklapps leveransstatus: Beställd, Att hämta eller Hemma. ' +
     'Använd snabbknappen på julklappen för att gå vidare till nästa status.\n\n' +
     'Information och bilder sparas lokalt i webbläsaren. ' +
     'De synkas inte automatiskt mellan olika enheter.'
