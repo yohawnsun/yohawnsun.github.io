@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -6,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#173b32">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Christmas">
+<meta name="apple-mobile-app-title" content="Christmas">
 <title>Christmas – SURMI</title>
 
 <style>
@@ -212,27 +211,27 @@ h1 {
 
 .status-grid {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:7px;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
 }
 
 .status-stat {
   background:white;
   border:1px solid var(--line);
   border-radius:13px;
-  padding:11px 8px;
+  padding:12px 10px;
   min-width:0;
 }
 
 .status-stat-label {
-  font-size:10px;
+  font-size:11px;
   color:var(--muted);
   margin-bottom:6px;
   white-space:nowrap;
 }
 
 .status-stat-value {
-  font-size:19px;
+  font-size:20px;
   font-weight:800;
   letter-spacing:-.04em;
 }
@@ -469,11 +468,6 @@ h1 {
   color:#96702b;
 }
 
-.status-shipped {
-  background:#eaf2ff;
-  color:#416b9d;
-}
-
 .status-pickup {
   background:#fff0e4;
   color:#ad6a32;
@@ -489,6 +483,7 @@ h1 {
   gap:5px;
   margin-top:6px;
   justify-content:flex-end;
+  flex-wrap:wrap;
 }
 
 .mini-btn {
@@ -497,7 +492,23 @@ h1 {
   color:var(--muted);
   border-radius:8px;
   font-size:10px;
-  padding:5px 7px;
+  padding:6px 8px;
+  white-space:nowrap;
+}
+
+.status-next-btn {
+  border:1px solid #dce9df;
+  background:#f2f8f3;
+  color:var(--green);
+  font-weight:750;
+}
+
+.status-next-btn:hover {
+  background:#e7f2e9;
+}
+
+.status-next-btn:active {
+  transform:scale(.97);
 }
 
 .add-gift-row { padding-top:10px; }
@@ -611,9 +622,9 @@ h1 {
 @media (max-width:420px) {
   .data-tools-actions { flex-direction:column; }
   .data-tools-actions button { width:100%; }
-  .status-grid { gap:5px; }
-  .status-stat { padding:10px 6px; }
-  .status-stat-label { font-size:9px; }
+  .status-grid { gap:6px; }
+  .status-stat { padding:11px 7px; }
+  .status-stat-label { font-size:10px; }
 }
 
 footer {
@@ -846,19 +857,15 @@ footer {
     <div class="status-overview-title">Leveransöversikt</div>
     <div class="status-grid">
       <div class="status-stat">
-        <div class="status-stat-label">🟡 Beställd</div>
+        <div class="status-stat-label">🛒 Beställd</div>
         <div class="status-stat-value" id="countOrdered">0</div>
       </div>
       <div class="status-stat">
-        <div class="status-stat-label">🔵 Skickad</div>
-        <div class="status-stat-value" id="countShipped">0</div>
-      </div>
-      <div class="status-stat">
-        <div class="status-stat-label">🟠 Hämta</div>
+        <div class="status-stat-label">📦 Redo att hämtas</div>
         <div class="status-stat-value" id="countPickup">0</div>
       </div>
       <div class="status-stat">
-        <div class="status-stat-label">🟢 Hemma</div>
+        <div class="status-stat-label">🏠 Hemma</div>
         <div class="status-stat-value" id="countHome">0</div>
       </div>
     </div>
@@ -945,10 +952,9 @@ footer {
       <div class="field">
         <label for="giftStatus">Leveransstatus</label>
         <select id="giftStatus">
-          <option value="ordered">🟡 Beställd</option>
-          <option value="shipped">🔵 Skickad</option>
-          <option value="pickup">🟠 Redo att hämtas</option>
-          <option value="home">🟢 Hemma</option>
+          <option value="ordered">🛒 Beställd</option>
+          <option value="pickup">📦 Redo att hämtas</option>
+          <option value="home">🏠 Hemma</option>
         </select>
       </div>
 
@@ -984,10 +990,27 @@ const DB_NAME = 'surmi-christmas-db';
 const DB_VERSION = 1;
 
 const GIFT_STATUSES = {
-  ordered: { label:'Beställd', className:'status-ordered', icon:'🟡' },
-  shipped: { label:'Skickad', className:'status-shipped', icon:'🔵' },
-  pickup: { label:'Redo att hämtas', className:'status-pickup', icon:'🟠' },
-  home: { label:'Hemma', className:'status-home', icon:'🟢' }
+  ordered: {
+    label:'Beställd',
+    className:'status-ordered',
+    icon:'🛒',
+    next:'pickup',
+    actionLabel:'📦 Redo att hämtas'
+  },
+  pickup: {
+    label:'Redo att hämtas',
+    className:'status-pickup',
+    icon:'📦',
+    next:'home',
+    actionLabel:'🏠 Markera hemma'
+  },
+  home: {
+    label:'Hemma',
+    className:'status-home',
+    icon:'🏠',
+    next:null,
+    actionLabel:null
+  }
 };
 
 let db;
@@ -1056,6 +1079,7 @@ function putItem(storeName,item) {
     tx.objectStore(storeName).put(item);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('Sparningen avbröts'));
   });
 }
 
@@ -1065,6 +1089,7 @@ function deleteItem(storeName,id) {
     tx.objectStore(storeName).delete(id);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('Borttagningen avbröts'));
   });
 }
 
@@ -1146,7 +1171,7 @@ function openGiftModal(personId,gift = null) {
   $('giftUrl').value = gift?.url || '';
 
   // New gifts default to ordered. Existing gifts retain their status.
-  $('giftStatus').value = gift?.status || 'ordered';
+  $('giftStatus').value = GIFT_STATUSES[gift?.status] ? gift.status : 'ordered';
 
   if (gift?.image) {
     $('giftPreview').src = imageUrl(gift.image);
@@ -1158,6 +1183,37 @@ function openGiftModal(personId,gift = null) {
 
 function getGiftStatus(status) {
   return GIFT_STATUSES[status] || GIFT_STATUSES.ordered;
+}
+
+/*
+  Snabb uppdatering av status.
+
+  Hämtar den befintliga julklappen och ändrar endast status.
+  Bild, pris, namn och övriga uppgifter bevaras.
+*/
+async function advanceGiftStatus(giftId) {
+  try {
+    const gift = await getOne('gifts',giftId);
+    if (!gift) return;
+
+    const currentStatus = GIFT_STATUSES[gift.status]
+      ? gift.status
+      : 'ordered';
+
+    const nextStatus = GIFT_STATUSES[currentStatus].next;
+
+    if (!nextStatus) return;
+
+    gift.status = nextStatus;
+
+    await putItem('gifts',gift);
+    await render();
+
+    toast(`Status ändrad till ${GIFT_STATUSES[nextStatus].label}`);
+  } catch(err) {
+    console.error('Kunde inte uppdatera status:',err);
+    toast('Kunde inte uppdatera status');
+  }
 }
 
 async function render() {
@@ -1175,7 +1231,6 @@ async function render() {
   // Delivery overview
   const statusCounts = {
     ordered:0,
-    shipped:0,
     pickup:0,
     home:0
   };
@@ -1186,7 +1241,6 @@ async function render() {
   });
 
   $('countOrdered').textContent = statusCounts.ordered;
-  $('countShipped').textContent = statusCounts.shipped;
   $('countPickup').textContent = statusCounts.pickup;
   $('countHome').textContent = statusCounts.home;
 
@@ -1261,6 +1315,15 @@ async function render() {
         : '';
 
       const status = getGiftStatus(gift.status);
+      const nextStatus = status.next;
+
+      const nextActionHTML = nextStatus
+        ? `<button class="mini-btn status-next-btn"
+             data-action="advance-status"
+             data-id="${gift.id}">
+             ${status.actionLabel}
+           </button>`
+        : '';
 
       row.innerHTML = `
         ${giftPhoto}
@@ -1274,6 +1337,7 @@ async function render() {
         <div>
           <div class="gift-price">${money(Number(gift.price) || 0)}</div>
           <div class="gift-controls">
+            ${nextActionHTML}
             <button class="mini-btn" data-action="edit-gift" data-id="${gift.id}">Ändra</button>
             <button class="mini-btn" data-action="delete-gift" data-id="${gift.id}">Ta bort</button>
           </div>
@@ -1387,8 +1451,6 @@ $('giftForm').addEventListener('submit',async e => {
       ? await getOne('gifts',editingGiftId)
       : null;
 
-    // Utgå från hela det befintliga paketet.
-    // Då bevaras bilden och andra sparade egenskaper.
     const gift = {
       ...(oldGift || {}),
       id: editingGiftId || makeId(),
@@ -1402,7 +1464,7 @@ $('giftForm').addEventListener('submit',async e => {
       created: oldGift?.created || Date.now()
     };
 
-    // Ersätt bilden ENDAST om en ny bild valts.
+    // Ersätt bilden endast om en ny bild har valts.
     if (selectedGiftImage) {
       gift.image = selectedGiftImage;
     } else if (!oldGift?.image) {
@@ -1716,6 +1778,11 @@ $('people').addEventListener('click',async e => {
     return;
   }
 
+  if (action === 'advance-status') {
+    await advanceGiftStatus(id);
+    return;
+  }
+
   if (action === 'delete-gift') {
     if (!confirm('Ta bort julklappen?')) return;
 
@@ -1754,7 +1821,8 @@ $('helpBtn').addEventListener('click',() => {
   alert(
     'Christmas – SURMI\n\n' +
     'Lägg till personer och samla deras julklappar på ett ställe.\n\n' +
-    'Du kan även följa varje julklapps leveransstatus: Beställd, Skickad, Redo att hämtas eller Hemma.\n\n' +
+    'Du kan följa varje julklapps leveransstatus: Beställd, Redo att hämtas eller Hemma. ' +
+    'Använd snabbknappen på julklappen för att gå vidare till nästa status.\n\n' +
     'Information och bilder sparas lokalt i webbläsaren. ' +
     'De synkas inte automatiskt mellan olika enheter.'
   );
