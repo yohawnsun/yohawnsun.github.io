@@ -395,7 +395,7 @@ h1 {
 
 .gift-row {
   display:grid;
-  grid-template-columns:42px minmax(0,1fr);
+  grid-template-columns:60px minmax(0,1fr);
   align-items:center;
   column-gap:10px;
   row-gap:8px;
@@ -408,9 +408,12 @@ h1 {
 .gift-image,
 .gift-placeholder {
   grid-column:1;
-  grid-row:1;
-  width:42px;
-  height:42px;
+  grid-row:1 / 3;
+  align-self:stretch;
+  width:60px;
+  min-width:60px;
+  height:60px;
+  min-height:42px;
   border-radius:10px;
   object-fit:cover;
   background:#f0f3f0;
@@ -512,14 +515,14 @@ h1 {
 /* Gemensam rad med de tre åtgärderna */
 
 .gift-controls {
-  grid-column:1 / -1;
+  grid-column:2;
+  grid-row:2;
   display:flex;
   align-items:center;
   gap:7px;
   min-width:0;
-  padding-left:52px;
+  padding-left:0;
 }
-
 .gift-action-btn {
   display:inline-flex;
   align-items:center;
@@ -670,30 +673,66 @@ h1 {
 }
 
 @media (max-width:420px) {
-  .data-tools-actions { flex-direction:column; }
-  .data-tools-actions button { width:100%; }
-  .status-grid { gap:6px; }
-  .status-stat { padding:11px 7px; }
-  .status-stat-label { font-size:10px; }
+  .data-tools-actions {
+    flex-direction:column;
+  }
+
+  .data-tools-actions button {
+    width:100%;
+  }
+
+  .status-grid {
+    gap:6px;
+  }
+
+  .status-stat {
+    padding:11px 7px;
+  }
+
+  .status-stat-label {
+    font-size:10px;
+  }
 
   .gift-row {
-    grid-template-columns:38px minmax(0,1fr);
+    grid-template-columns:60px minmax(0,1fr);
     column-gap:8px;
     row-gap:7px;
   }
 
   .gift-image,
   .gift-placeholder {
-    width:38px;
-    height:38px;
+    grid-column:1;
+    grid-row:1 / 3;
+    width:60px;
+    min-width:60px;
+    max-width:60px;
+    height:60px;
+    min-height:60px;
+    align-self:stretch;
   }
 
-  .gift-name { font-size:11px; }
-  .gift-price { font-size:11px; }
-  .gift-status { font-size:12px; }
+  .gift-info {
+    grid-column:2;
+    grid-row:1;
+    min-width:0;
+  }
+
+  .gift-name {
+    font-size:11px;
+  }
+
+  .gift-price {
+    font-size:11px;
+  }
+
+  .gift-status {
+    font-size:12px;
+  }
 
   .gift-controls {
-    padding-left:46px;
+    grid-column:2;
+    grid-row:2;
+    padding-left:0;
     gap:5px;
   }
 
@@ -701,6 +740,29 @@ h1 {
     font-size:9px;
     padding:6px 7px;
     gap:4px;
+  }
+}
+
+@media (max-width:350px) {
+  .gift-row {
+    grid-template-columns:52px minmax(0,1fr);
+  }
+
+  .gift-image,
+  .gift-placeholder {
+    width:52px;
+    min-width:52px;
+    max-width:52px;
+  }
+
+  .gift-controls {
+    padding-left:0;
+    gap:4px;
+  }
+
+  .gift-action-btn {
+    font-size:9px;
+    padding:6px 5px;
   }
 }
 
@@ -1087,7 +1149,7 @@ const GIFT_STATUSES = {
     actionLabel:'Markera hemma'
   },
   home: {
-    label:'Hemma',
+    label:'🏠 Hemma',
     className:'status-home',
     icon:'🏠',
     next:null,
