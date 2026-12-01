@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -391,7 +392,7 @@ h1 {
   padding:4px 17px 13px;
 }
 
-/* Julklappsrad: information och aktuell status */
+/* Julklappsrad */
 
 .gift-row {
   display:grid;
@@ -453,7 +454,7 @@ h1 {
 
 .gift-name {
   min-width:0;
-  font-size:12px;
+  font-size:14px;
   font-weight:750;
   line-height:1.35;
   overflow-wrap:anywhere;
@@ -512,17 +513,19 @@ h1 {
   color:#34764b;
 }
 
-/* Gemensam rad med de tre åtgärderna */
+/* Åtgärder högerjusterade */
 
 .gift-controls {
   grid-column:2;
   grid-row:2;
   display:flex;
   align-items:center;
+  justify-content:flex-end;
   gap:7px;
   min-width:0;
   padding-left:0;
 }
+
 .gift-action-btn {
   display:inline-flex;
   align-items:center;
@@ -549,15 +552,10 @@ h1 {
 
 .gift-action-btn.status-action {
   border-color:#cfe1d3;
-  
   color:var(--green);
 }
 
 .gift-action-btn.status-action:hover { background:#e4f1e6; }
-
-.gift-action-btn.delete-action {
-  color:var(--red);
-}
 
 .action-icon {
   font-size:12px;
@@ -681,17 +679,11 @@ h1 {
     width:100%;
   }
 
-  .status-grid {
-    gap:6px;
-  }
+  .status-grid { gap:6px; }
 
-  .status-stat {
-    padding:11px 7px;
-  }
+  .status-stat { padding:11px 7px; }
 
-  .status-stat-label {
-    font-size:10px;
-  }
+  .status-stat-label { font-size:10px; }
 
   .gift-row {
     grid-template-columns:60px minmax(0,1fr);
@@ -717,21 +709,16 @@ h1 {
     min-width:0;
   }
 
-  .gift-name {
-    font-size:11px;
-  }
+  .gift-name { font-size:13px; }
 
-  .gift-price {
-    font-size:11px;
-  }
+  .gift-price { font-size:11px; }
 
-  .gift-status {
-    font-size:12px;
-  }
+  .gift-status { font-size:12px; }
 
   .gift-controls {
     grid-column:2;
     grid-row:2;
+    justify-content:flex-end;
     padding-left:0;
     gap:5px;
   }
@@ -744,9 +731,7 @@ h1 {
 }
 
 @media (max-width:350px) {
-  .gift-row {
-    grid-template-columns:52px minmax(0,1fr);
-  }
+  .gift-row { grid-template-columns:52px minmax(0,1fr); }
 
   .gift-image,
   .gift-placeholder {
@@ -755,20 +740,12 @@ h1 {
     max-width:52px;
   }
 
-  .gift-controls {
-    padding-left:0;
-    gap:4px;
-  }
+  .gift-controls { gap:4px; }
 
   .gift-action-btn {
     font-size:9px;
     padding:6px 5px;
   }
-}
-
-@media (max-width:350px) {
-  .gift-controls { padding-left:0; }
-  .gift-action-btn { font-size:9px; }
 }
 
 footer {
@@ -892,6 +869,27 @@ footer {
 }
 
 .modal-actions button { flex:1; }
+
+/* Ta bort-knapp längst ned i redigeringsläget */
+
+.modal-delete-row {
+  border-top:1px solid var(--line);
+  margin-top:22px;
+  padding-top:17px;
+}
+
+.modal-delete-btn {
+  width:100%;
+  border:1px solid #f0dddd;
+  border-radius:12px;
+  background:#fff8f8;
+  color:var(--red);
+  padding:12px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.modal-delete-btn:hover { background:#fff0f0; }
 
 .toast {
   position:fixed;
@@ -1117,6 +1115,12 @@ footer {
         <button type="button" class="secondary-btn" data-close="giftBackdrop">Avbryt</button>
         <button type="submit" class="primary-btn">Spara julklapp</button>
       </div>
+
+      <div class="modal-delete-row" id="giftDeleteRow" hidden>
+        <button type="button" class="modal-delete-btn" id="deleteGiftFromModal">
+          × Ta bort julklapp
+        </button>
+      </div>
     </form>
   </div>
 </div>
@@ -1316,6 +1320,9 @@ function openGiftModal(personId,gift = null) {
 
   $('giftStatus').value = GIFT_STATUSES[gift?.status] ? gift.status : 'ordered';
 
+  // Ta bort-knappen visas endast när en befintlig julklapp redigeras.
+  $('giftDeleteRow').hidden = !gift;
+
   if (gift?.image) {
     $('giftPreview').src = imageUrl(gift.image);
     $('giftPreview').style.display = 'block';
@@ -1350,6 +1357,24 @@ async function advanceGiftStatus(giftId) {
   } catch(err) {
     console.error('Kunde inte uppdatera status:',err);
     toast('Kunde inte uppdatera status');
+  }
+}
+
+async function deleteGift(giftId) {
+  if (!giftId) return false;
+
+  if (!confirm('Ta bort julklappen?')) return false;
+
+  try {
+    await deleteItem('gifts',giftId);
+    closeModal('giftBackdrop');
+    await render();
+    toast('Julklappen är borttagen');
+    return true;
+  } catch(err) {
+    console.error(err);
+    toast('Kunde inte ta bort julklappen');
+    return false;
   }
 }
 
@@ -1488,13 +1513,6 @@ async function render() {
             data-id="${gift.id}">
             <span class="action-icon">✎</span>
             <span>Editera</span>
-          </button>
-
-          <button class="gift-action-btn delete-action"
-            data-action="delete-gift"
-            data-id="${gift.id}">
-            <span class="action-icon">×</span>
-            <span>Ta bort</span>
           </button>
         </div>
       `;
@@ -1638,6 +1656,12 @@ $('giftForm').addEventListener('submit',async e => {
     console.error(err);
     toast('Kunde inte spara julklappen');
   }
+});
+
+// Ta bort julklapp från redigeringsläget
+$('deleteGiftFromModal').addEventListener('click',async () => {
+  if (!editingGiftId) return;
+  await deleteGift(editingGiftId);
 });
 
 // Data export and restore
@@ -1932,14 +1956,6 @@ $('people').addEventListener('click',async e => {
   if (action === 'advance-status') {
     await advanceGiftStatus(id);
     return;
-  }
-
-  if (action === 'delete-gift') {
-    if (!confirm('Ta bort julklappen?')) return;
-
-    await deleteItem('gifts',id);
-    await render();
-    toast('Julklappen är borttagen');
   }
 });
 
