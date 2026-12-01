@@ -1367,6 +1367,7 @@ $('personForm').addEventListener('submit',async e => {
   }
 });
 
+
 // Save gift
 $('giftForm').addEventListener('submit',async e => {
   e.preventDefault();
@@ -1386,7 +1387,10 @@ $('giftForm').addEventListener('submit',async e => {
       ? await getOne('gifts',editingGiftId)
       : null;
 
+    // Utgå från hela det befintliga paketet.
+    // Då bevaras bilden och andra sparade egenskaper.
     const gift = {
+      ...(oldGift || {}),
       id: editingGiftId || makeId(),
       personId: activePersonId,
       name,
@@ -1395,19 +1399,32 @@ $('giftForm').addEventListener('submit',async e => {
         ? $('giftStatus').value
         : 'ordered',
       url: $('giftUrl').value.trim(),
-      image: selectedGiftImage || oldGift?.image || null,
       created: oldGift?.created || Date.now()
     };
 
+    // Ersätt bilden ENDAST om en ny bild valts.
+    if (selectedGiftImage) {
+      gift.image = selectedGiftImage;
+    } else if (!oldGift?.image) {
+      gift.image = null;
+    }
+
     await putItem('gifts',gift);
+
     closeModal('giftBackdrop');
     await render();
-    toast(editingGiftId ? 'Julklappen är uppdaterad' : 'Julklappen är sparad');
+
+    toast(editingGiftId
+      ? 'Julklappen är uppdaterad'
+      : 'Julklappen är sparad'
+    );
+
   } catch(err) {
     console.error(err);
     toast('Kunde inte spara julklappen');
   }
 });
+
 
 // Data export and restore
 function blobToDataUrl(blob) {
