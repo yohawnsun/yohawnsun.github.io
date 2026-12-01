@@ -25,7 +25,6 @@
 }
 
 * { box-sizing:border-box; }
-
 html { background:var(--bg); }
 
 body {
@@ -36,7 +35,7 @@ body {
   min-height:100vh;
 }
 
-button,input,textarea { font:inherit; }
+button,input,textarea,select { font:inherit; }
 button { cursor:pointer; }
 
 .app {
@@ -99,7 +98,7 @@ header {
   color:var(--green);
   display:grid;
   place-items:center;
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
   font-size:20px;
   font-weight:700;
   font-style:normal;
@@ -141,9 +140,7 @@ h1 {
   margin-bottom:20px;
 }
 
-.hero:after {
-  content:none;
-}
+.hero:after { content:none; }
 
 .hero-label {
   color:#b8d2c3;
@@ -198,6 +195,46 @@ h1 {
 .stat-value small {
   font-size:13px;
   font-weight:650;
+}
+
+/* Status overview */
+
+.status-overview {
+  margin:-5px 0 27px;
+}
+
+.status-overview-title {
+  font-size:12px;
+  font-weight:750;
+  color:var(--text);
+  margin-bottom:11px;
+}
+
+.status-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+}
+
+.status-stat {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:11px 8px;
+  min-width:0;
+}
+
+.status-stat-label {
+  font-size:10px;
+  color:var(--muted);
+  margin-bottom:6px;
+  white-space:nowrap;
+}
+
+.status-stat-value {
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-.04em;
 }
 
 .section-heading {
@@ -415,6 +452,38 @@ h1 {
   text-align:right;
 }
 
+.gift-status {
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  border-radius:7px;
+  padding:4px 7px;
+  font-size:10px;
+  font-weight:750;
+  margin-top:6px;
+  white-space:nowrap;
+}
+
+.status-ordered {
+  background:#fff5df;
+  color:#96702b;
+}
+
+.status-shipped {
+  background:#eaf2ff;
+  color:#416b9d;
+}
+
+.status-pickup {
+  background:#fff0e4;
+  color:#ad6a32;
+}
+
+.status-home {
+  background:#e8f4eb;
+  color:#34764b;
+}
+
 .gift-controls {
   display:flex;
   gap:5px;
@@ -431,9 +500,7 @@ h1 {
   padding:5px 7px;
 }
 
-.add-gift-row {
-  padding-top:10px;
-}
+.add-gift-row { padding-top:10px; }
 
 .add-gift-btn {
   width:100%;
@@ -478,7 +545,6 @@ h1 {
   max-width:260px;
 }
 
-
 .data-tools {
   margin-top:30px;
   padding:19px;
@@ -487,15 +553,68 @@ h1 {
   border-radius:19px;
   box-shadow:var(--shadow);
 }
-.data-tools-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.data-tools-kicker { color:var(--green); font-size:9px; font-weight:800; letter-spacing:.14em; margin-bottom:5px; }
-.data-tools h2 { margin:0; font-size:17px; letter-spacing:-.03em; }
-.data-tools-icon { display:grid; place-items:center; width:36px; height:36px; border-radius:12px; background:#f0f5f1; color:var(--green); font-size:20px; }
-.data-tools p { color:var(--muted); font-size:12px; line-height:1.5; margin:11px 0 15px; }
-.data-tools-actions { display:flex; flex-wrap:wrap; gap:8px; }
+
+.data-tools-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.data-tools-kicker {
+  color:var(--green);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.14em;
+  margin-bottom:5px;
+}
+
+.data-tools h2 {
+  margin:0;
+  font-size:17px;
+  letter-spacing:-.03em;
+}
+
+.data-tools-icon {
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  border-radius:12px;
+  background:#f0f5f1;
+  color:var(--green);
+  font-size:20px;
+}
+
+.data-tools p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  margin:11px 0 15px;
+}
+
+.data-tools-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
 .data-tools-actions button { min-height:40px; }
-.data-tools-note { color:var(--muted); font-size:10px; line-height:1.45; margin-top:13px; }
-@media (max-width:420px) { .data-tools-actions { flex-direction:column; } .data-tools-actions button { width:100%; } }
+
+.data-tools-note {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.45;
+  margin-top:13px;
+}
+
+@media (max-width:420px) {
+  .data-tools-actions { flex-direction:column; }
+  .data-tools-actions button { width:100%; }
+  .status-grid { gap:5px; }
+  .status-stat { padding:10px 6px; }
+  .status-stat-label { font-size:9px; }
+}
 
 footer {
   text-align:center;
@@ -570,7 +689,7 @@ footer {
   margin-bottom:7px;
 }
 
-.field input,.field textarea {
+.field input,.field textarea,.field select {
   width:100%;
   border:1px solid var(--line);
   border-radius:12px;
@@ -581,7 +700,7 @@ footer {
   outline:none;
 }
 
-.field input:focus,.field textarea:focus {
+.field input:focus,.field textarea:focus,.field select:focus {
   border-color:#80a995;
   box-shadow:0 0 0 3px rgba(36,99,76,.08);
 }
@@ -686,75 +805,93 @@ footer {
 <body>
 <div class="app">
 
-  <header>
-    <div class="brand">
-      <span class="brand-lockup">
-        <span class="brand-word">SURMI</span>
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-tld">SE</span>
-      </span>
-      <span class="brand-section">/ CHRISTMAS</span>
+<header>
+  <div class="brand">
+    <span class="brand-lockup">
+      <span class="brand-word">SURMI</span>
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-tld">SE</span>
+    </span>
+    <span class="brand-section">/ CHRISTMAS</span>
+  </div>
+  <button class="header-icon" id="helpBtn" aria-label="Information">i</button>
+</header>
+
+<main>
+  <p class="eyebrow">The most wonderful time</p>
+  <h1>Christmas<span style="color:var(--red)">.</span></h1>
+  <p class="intro">
+    Håll koll på julklapparna. Vem får vad – och vad kostar det?
+    Allt samlat på ett ställe.
+  </p>
+
+  <section class="hero">
+    <div class="hero-label">Christmas overview</div>
+    <div class="hero-title">Julklappar med omtanke.</div>
+    <div class="hero-sub">En liten överblick gör julklappshandeln lite enklare.</div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-label">Totalt antal julklappar</div>
+      <div class="stat-value" id="totalGifts">0</div>
     </div>
-    <button class="header-icon" id="helpBtn" aria-label="Information">
-        i
-      </button>
-  </header>
-
-  <main>
-    <p class="eyebrow">The most wonderful time</p>
-    <h1>Christmas<span style="color:var(--red)">.</span></h1>
-    <p class="intro">
-      Håll koll på julklapparna. Vem får vad – och vad kostar det?
-      Allt samlat på ett ställe.
-    </p>
-
-    <section class="hero">
-      <div class="hero-label">Christmas overview</div>
-      <div class="hero-title">Julklappar med omtanke.</div>
-      <div class="hero-sub">En liten överblick gör julklappshandeln lite enklare.</div>
-    </section>
-
-    <section class="stats">
-      <div class="stat">
-        <div class="stat-label">Totalt antal julklappar</div>
-        <div class="stat-value" id="totalGifts">0</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Total kostnad</div>
-        <div class="stat-value" id="totalCost">0 <small>kr</small></div>
-      </div>
-    </section>
-
-    <div class="section-heading">
-      <h2>Personer</h2>
-      <span class="person-count" id="personCount">0 personer</span>
+    <div class="stat">
+      <div class="stat-label">Total kostnad</div>
+      <div class="stat-value" id="totalCost">0 <small>kr</small></div>
     </div>
+  </section>
 
-    <button class="primary-btn add-person-main" id="addPersonMainBtn" type="button">+ Lägg till person</button>
-    <div id="people" class="people"></div>
-
-    <section class="data-tools" aria-labelledby="dataToolsTitle">
-      <div class="data-tools-head">
-        <div>
-          <div class="data-tools-kicker">YOUR DATA</div>
-          <h2 id="dataToolsTitle">Spara och exportera</h2>
-        </div>
-        <span class="data-tools-icon" aria-hidden="true">↗</span>
+  <section class="status-overview">
+    <div class="status-overview-title">Leveransöversikt</div>
+    <div class="status-grid">
+      <div class="status-stat">
+        <div class="status-stat-label">🟡 Beställd</div>
+        <div class="status-stat-value" id="countOrdered">0</div>
       </div>
-      <p>Gör en säkerhetskopia av personer, julklappar och bilder. Du kan också exportera listan till Excel.</p>
-      <div class="data-tools-actions">
-        <button class="primary-btn" id="exportBackupBtn" type="button">Ladda ner backup</button>
-        <button class="secondary-btn" id="importBackupBtn" type="button">Återställ backup</button>
-        <button class="secondary-btn" id="exportCsvBtn" type="button">Exportera CSV</button>
+      <div class="status-stat">
+        <div class="status-stat-label">🔵 Skickad</div>
+        <div class="status-stat-value" id="countShipped">0</div>
       </div>
-      <input id="importBackupFile" type="file" accept=".json,application/json" hidden>
-      <div class="data-tools-note">Backupen innehåller även bilder och kan användas för att flytta informationen till en annan enhet.</div>
-    </section>
-  </main>
+      <div class="status-stat">
+        <div class="status-stat-label">🟠 Hämta</div>
+        <div class="status-stat-value" id="countPickup">0</div>
+      </div>
+      <div class="status-stat">
+        <div class="status-stat-label">🟢 Hemma</div>
+        <div class="status-stat-value" id="countHome">0</div>
+      </div>
+    </div>
+  </section>
 
-  <footer>
-    MADE WITH CARE · SURMI.SE
-  </footer>
+  <div class="section-heading">
+    <h2>Personer</h2>
+    <span class="person-count" id="personCount">0 personer</span>
+  </div>
+
+  <button class="primary-btn add-person-main" id="addPersonMainBtn" type="button">+ Lägg till person</button>
+  <div id="people" class="people"></div>
+
+  <section class="data-tools" aria-labelledby="dataToolsTitle">
+    <div class="data-tools-head">
+      <div>
+        <div class="data-tools-kicker">YOUR DATA</div>
+        <h2 id="dataToolsTitle">Spara och exportera</h2>
+      </div>
+      <span class="data-tools-icon" aria-hidden="true">↗</span>
+    </div>
+    <p>Gör en säkerhetskopia av personer, julklappar och bilder. Du kan också exportera listan till Excel.</p>
+    <div class="data-tools-actions">
+      <button class="primary-btn" id="exportBackupBtn" type="button">Ladda ner backup</button>
+      <button class="secondary-btn" id="importBackupBtn" type="button">Återställ backup</button>
+      <button class="secondary-btn" id="exportCsvBtn" type="button">Exportera CSV</button>
+    </div>
+    <input id="importBackupFile" type="file" accept=".json,application/json" hidden>
+    <div class="data-tools-note">Backupen innehåller även bilder och kan användas för att flytta informationen till en annan enhet.</div>
+  </section>
+</main>
+
+<footer>MADE WITH CARE · SURMI.SE</footer>
 </div>
 
 <!-- Person modal -->
@@ -806,6 +943,16 @@ footer {
       </div>
 
       <div class="field">
+        <label for="giftStatus">Leveransstatus</label>
+        <select id="giftStatus">
+          <option value="ordered">🟡 Beställd</option>
+          <option value="shipped">🔵 Skickad</option>
+          <option value="pickup">🟠 Redo att hämtas</option>
+          <option value="home">🟢 Hemma</option>
+        </select>
+      </div>
+
+      <div class="field">
         <label for="giftUrl">Länk till produkten</label>
         <input id="giftUrl" type="url" placeholder="https://...">
       </div>
@@ -835,6 +982,13 @@ footer {
 <script>
 const DB_NAME = 'surmi-christmas-db';
 const DB_VERSION = 1;
+
+const GIFT_STATUSES = {
+  ordered: { label:'Beställd', className:'status-ordered', icon:'🟡' },
+  shipped: { label:'Skickad', className:'status-shipped', icon:'🔵' },
+  pickup: { label:'Redo att hämtas', className:'status-pickup', icon:'🟠' },
+  home: { label:'Hemma', className:'status-home', icon:'🟢' }
+};
 
 let db;
 let editingPersonId = null;
@@ -991,12 +1145,19 @@ function openGiftModal(personId,gift = null) {
   $('giftPrice').value = gift?.price ?? '';
   $('giftUrl').value = gift?.url || '';
 
+  // New gifts default to ordered. Existing gifts retain their status.
+  $('giftStatus').value = gift?.status || 'ordered';
+
   if (gift?.image) {
     $('giftPreview').src = imageUrl(gift.image);
     $('giftPreview').style.display = 'block';
   }
 
   openModal('giftBackdrop');
+}
+
+function getGiftStatus(status) {
+  return GIFT_STATUSES[status] || GIFT_STATUSES.ordered;
 }
 
 async function render() {
@@ -1010,6 +1171,24 @@ async function render() {
   $('totalGifts').textContent = gifts.length;
   $('totalCost').innerHTML = `${money(totalCost).replace(' kr','')} <small>kr</small>`;
   $('personCount').textContent = `${people.length} ${people.length === 1 ? 'person' : 'personer'}`;
+
+  // Delivery overview
+  const statusCounts = {
+    ordered:0,
+    shipped:0,
+    pickup:0,
+    home:0
+  };
+
+  gifts.forEach(gift => {
+    const status = GIFT_STATUSES[gift.status] ? gift.status : 'ordered';
+    statusCounts[status]++;
+  });
+
+  $('countOrdered').textContent = statusCounts.ordered;
+  $('countShipped').textContent = statusCounts.shipped;
+  $('countPickup').textContent = statusCounts.pickup;
+  $('countHome').textContent = statusCounts.home;
 
   const container = $('people');
   container.innerHTML = '';
@@ -1081,11 +1260,16 @@ async function render() {
         ? `<a class="gift-link" href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">Visa produkt ↗</a>`
         : '';
 
+      const status = getGiftStatus(gift.status);
+
       row.innerHTML = `
         ${giftPhoto}
         <div class="gift-info">
           <div class="gift-name">${escapeHTML(gift.name)}</div>
           ${linkHTML}
+          <div class="gift-status ${status.className}">
+            ${status.icon} ${status.label}
+          </div>
         </div>
         <div>
           <div class="gift-price">${money(Number(gift.price) || 0)}</div>
@@ -1207,6 +1391,9 @@ $('giftForm').addEventListener('submit',async e => {
       personId: activePersonId,
       name,
       price,
+      status: GIFT_STATUSES[$('giftStatus').value]
+        ? $('giftStatus').value
+        : 'ordered',
       url: $('giftUrl').value.trim(),
       image: selectedGiftImage || oldGift?.image || null,
       created: oldGift?.created || Date.now()
@@ -1221,7 +1408,6 @@ $('giftForm').addEventListener('submit',async e => {
     toast('Kunde inte spara julklappen');
   }
 });
-
 
 // Data export and restore
 function blobToDataUrl(blob) {
@@ -1243,10 +1429,10 @@ function dataUrlToBlob(dataUrl) {
   const binary = atob(parts[1]);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  return new Blob([bytes], { type: match[1] });
+  return new Blob([bytes], { type:match[1] });
 }
 
-function downloadFile(blob, filename) {
+function downloadFile(blob,filename) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
@@ -1255,7 +1441,7 @@ function downloadFile(blob, filename) {
   document.body.appendChild(link);
   link.click();
   link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  setTimeout(() => URL.revokeObjectURL(url),30000);
 }
 
 function dateStamp() {
@@ -1264,28 +1450,46 @@ function dateStamp() {
 }
 
 async function exportBackup() {
-  const [people, gifts] = await Promise.all([getAll('people'), getAll('gifts')]);
+  const [people,gifts] = await Promise.all([getAll('people'),getAll('gifts')]);
+
   const backup = {
-    format: 'surmi-christmas-backup',
-    version: 1,
-    exportedAt: new Date().toISOString(),
-    people: await Promise.all(people.map(async person => ({ ...person, image: await blobToDataUrl(person.image) }))),
-    gifts: await Promise.all(gifts.map(async gift => ({ ...gift, image: await blobToDataUrl(gift.image) })))
+    format:'surmi-christmas-backup',
+    version:1,
+    exportedAt:new Date().toISOString(),
+    people:await Promise.all(people.map(async person => ({
+      ...person,
+      image:await blobToDataUrl(person.image)
+    }))),
+    gifts:await Promise.all(gifts.map(async gift => ({
+      ...gift,
+      status:GIFT_STATUSES[gift.status] ? gift.status : 'ordered',
+      image:await blobToDataUrl(gift.image)
+    })))
   };
+
   const blob = new Blob([JSON.stringify(backup)], { type:'application/json;charset=utf-8' });
-  downloadFile(blob, `surmi-christmas-backup-${dateStamp()}.json`);
+  downloadFile(blob,`surmi-christmas-backup-${dateStamp()}.json`);
   toast(`Backup skapad (${people.length} personer, ${gifts.length} julklappar)`);
 }
 
-function restoreBackupData(people, gifts) {
+function restoreBackupData(people,gifts) {
   return new Promise((resolve,reject) => {
-    const tx = db.transaction(['people','gifts'], 'readwrite');
+    const tx = db.transaction(['people','gifts'],'readwrite');
     const peopleStore = tx.objectStore('people');
     const giftsStore = tx.objectStore('gifts');
+
     peopleStore.clear();
     giftsStore.clear();
+
     for (const person of people) peopleStore.put(person);
-    for (const gift of gifts) giftsStore.put(gift);
+
+    for (const gift of gifts) {
+      giftsStore.put({
+        ...gift,
+        status:GIFT_STATUSES[gift.status] ? gift.status : 'ordered'
+      });
+    }
+
     tx.oncomplete = resolve;
     tx.onerror = () => reject(tx.error || new Error('Kunde inte återställa backupen'));
     tx.onabort = () => reject(tx.error || new Error('Återställningen avbröts'));
@@ -1295,24 +1499,50 @@ function restoreBackupData(people, gifts) {
 async function importBackup(file) {
   const text = await file.text();
   const backup = JSON.parse(text);
-  if (backup?.format !== 'surmi-christmas-backup' || backup?.version !== 1 || !Array.isArray(backup.people) || !Array.isArray(backup.gifts)) {
+
+  if (backup?.format !== 'surmi-christmas-backup' ||
+      backup?.version !== 1 ||
+      !Array.isArray(backup.people) ||
+      !Array.isArray(backup.gifts)) {
     throw new Error('Filen känns inte igen som en SURMI Christmas-backup');
   }
+
   const people = backup.people.map(person => {
-    if (!person || typeof person.id !== 'string' || typeof person.name !== 'string') throw new Error('Backupen innehåller en ogiltig person');
-    return { ...person, image: dataUrlToBlob(person.image) };
+    if (!person || typeof person.id !== 'string' || typeof person.name !== 'string') {
+      throw new Error('Backupen innehåller en ogiltig person');
+    }
+
+    return {
+      ...person,
+      image:dataUrlToBlob(person.image)
+    };
   });
+
   const personIds = new Set(people.map(person => person.id));
+
   const gifts = backup.gifts.map(gift => {
-    if (!gift || typeof gift.id !== 'string' || typeof gift.personId !== 'string' || !personIds.has(gift.personId) || typeof gift.name !== 'string') throw new Error('Backupen innehåller en ogiltig julklapp eller personkoppling');
-    return { ...gift, image: dataUrlToBlob(gift.image) };
+    if (!gift ||
+        typeof gift.id !== 'string' ||
+        typeof gift.personId !== 'string' ||
+        !personIds.has(gift.personId) ||
+        typeof gift.name !== 'string') {
+      throw new Error('Backupen innehåller en ogiltig julklapp eller personkoppling');
+    }
+
+    return {
+      ...gift,
+      status:GIFT_STATUSES[gift.status] ? gift.status : 'ordered',
+      image:dataUrlToBlob(gift.image)
+    };
   });
+
   if (!confirm(`Återställa backupen?
 
 ${people.length} personer och ${gifts.length} julklappar kommer att läsas in.
 
 Nuvarande innehåll ersätts helt.`)) return;
-  await restoreBackupData(people, gifts);
+
+  await restoreBackupData(people,gifts);
   await render();
   toast('Backupen har återställts');
 }
@@ -1323,40 +1553,106 @@ function csvCell(value) {
 }
 
 async function exportCsv() {
-  const [people, gifts] = await Promise.all([getAll('people'), getAll('gifts')]);
-  const peopleById = new Map(people.map(person => [person.id, person]));
+  const [people,gifts] = await Promise.all([getAll('people'),getAll('gifts')]);
+
+  const peopleById = new Map(people.map(person => [person.id,person]));
   const totals = new Map();
-  for (const gift of gifts) totals.set(gift.personId, (totals.get(gift.personId) || 0) + (Number(gift.price) || 0));
-  const rows = [['Person','Julklapp','Kostnad (kr)','Produktlänk','Personens total (kr)']];
+
+  for (const gift of gifts) {
+    totals.set(
+      gift.personId,
+      (totals.get(gift.personId) || 0) + (Number(gift.price) || 0)
+    );
+  }
+
+  const rows = [[
+    'Person',
+    'Julklapp',
+    'Kostnad (kr)',
+    'Status',
+    'Produktlänk',
+    'Personens total (kr)'
+  ]];
+
   for (const person of people) {
     const personGifts = gifts.filter(gift => gift.personId === person.id);
-    if (!personGifts.length) rows.push([person.name,'','','',totals.get(person.id) || 0]);
-    for (const gift of personGifts) rows.push([person.name,gift.name,Number(gift.price) || 0,gift.url || '',totals.get(person.id) || 0]);
+
+    if (!personGifts.length) {
+      rows.push([person.name,'','','','',totals.get(person.id) || 0]);
+    }
+
+    for (const gift of personGifts) {
+      const status = getGiftStatus(gift.status);
+
+      rows.push([
+        person.name,
+        gift.name,
+        Number(gift.price) || 0,
+        status.label,
+        gift.url || '',
+        totals.get(person.id) || 0
+      ]);
+    }
   }
+
   // Include any orphaned gift rows rather than silently dropping data.
-  for (const gift of gifts.filter(gift => !peopleById.has(gift.personId))) rows.push(['(Okänd person)',gift.name,Number(gift.price) || 0,gift.url || '',Number(gift.price) || 0]);
+  for (const gift of gifts.filter(gift => !peopleById.has(gift.personId))) {
+    rows.push([
+      '(Okänd person)',
+      gift.name,
+      Number(gift.price) || 0,
+      getGiftStatus(gift.status).label,
+      gift.url || '',
+      Number(gift.price) || 0
+    ]);
+  }
+
   const csv = '\uFEFF' + rows.map(row => row.map(csvCell).join(';')).join('\r\n');
-  downloadFile(new Blob([csv], { type:'text/csv;charset=utf-8' }), `surmi-christmas-${dateStamp()}.csv`);
+
+  downloadFile(
+    new Blob([csv],{ type:'text/csv;charset=utf-8' }),
+    `surmi-christmas-${dateStamp()}.csv`
+  );
+
   toast('CSV-filen har skapats');
 }
 
-$('exportBackupBtn').addEventListener('click', async () => {
-  try { await exportBackup(); } catch (err) { console.error(err); toast('Kunde inte skapa backup'); }
-});
-$('importBackupBtn').addEventListener('click', () => $('importBackupFile').click());
-$('importBackupFile').addEventListener('change', async e => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  try { await importBackup(file); }
-  catch (err) { console.error(err); alert(err.message || 'Kunde inte läsa backupfilen'); }
-  finally { e.target.value = ''; }
-});
-$('exportCsvBtn').addEventListener('click', async () => {
-  try { await exportCsv(); } catch (err) { console.error(err); toast('Kunde inte exportera CSV'); }
+$('exportBackupBtn').addEventListener('click',async () => {
+  try {
+    await exportBackup();
+  } catch(err) {
+    console.error(err);
+    toast('Kunde inte skapa backup');
+  }
 });
 
-// Main add-person action (always visible, regardless of the people list state)
-$('addPersonMainBtn').addEventListener('click', () => openPersonModal());
+$('importBackupBtn').addEventListener('click',() => $('importBackupFile').click());
+
+$('importBackupFile').addEventListener('change',async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+
+  try {
+    await importBackup(file);
+  } catch(err) {
+    console.error(err);
+    alert(err.message || 'Kunde inte läsa backupfilen');
+  } finally {
+    e.target.value = '';
+  }
+});
+
+$('exportCsvBtn').addEventListener('click',async () => {
+  try {
+    await exportCsv();
+  } catch(err) {
+    console.error(err);
+    toast('Kunde inte exportera CSV');
+  }
+});
+
+// Main add-person action
+$('addPersonMainBtn').addEventListener('click',() => openPersonModal());
 
 // Click actions
 $('people').addEventListener('click',async e => {
@@ -1381,6 +1677,7 @@ $('people').addEventListener('click',async e => {
     if (!confirm('Ta bort personen och alla tillhörande julklappar?')) return;
 
     const gifts = await getAll('gifts');
+
     for (const gift of gifts.filter(g => g.personId === id)) {
       await deleteItem('gifts',gift.id);
     }
@@ -1440,6 +1737,7 @@ $('helpBtn').addEventListener('click',() => {
   alert(
     'Christmas – SURMI\n\n' +
     'Lägg till personer och samla deras julklappar på ett ställe.\n\n' +
+    'Du kan även följa varje julklapps leveransstatus: Beställd, Skickad, Redo att hämtas eller Hemma.\n\n' +
     'Information och bilder sparas lokalt i webbläsaren. ' +
     'De synkas inte automatiskt mellan olika enheter.'
   );
