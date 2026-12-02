@@ -1,2010 +1,1206 @@
-
 <!DOCTYPE html>
 <html lang="sv">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#173b32">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Christmas">
-<title>Christmas – SURMI</title>
-
-<style>
-:root {
-  --ink:#172b25;
-  --text:#354b43;
-  --muted:#819087;
-  --bg:#f3f6f3;
-  --surface:#fff;
-  --line:#e3eae5;
-  --green:#24634c;
-  --green-dark:#173b32;
-  --red:#b94c50;
-  --gold:#bd9650;
-  --shadow:0 8px 28px rgba(27,55,43,.06);
-}
-
-* { box-sizing:border-box; }
-html { background:var(--bg); }
-
-body {
-  margin:0;
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  color:var(--ink);
-  background:var(--bg);
-  min-height:100vh;
-}
-
-button,input,textarea,select { font:inherit; }
-button { cursor:pointer; }
-
-.app {
-  max-width:680px;
-  margin:0 auto;
-  min-height:100dvh;
-  padding:calc(18px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
-}
-
-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:32px;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:14px;
-  font-weight:800;
-}
-
-.brand-lockup {
-  display:inline-flex;
-  align-items:baseline;
-  white-space:nowrap;
-  letter-spacing:-.055em;
-  line-height:1;
-}
-
-.brand-word,.brand-tld { color:var(--ink); }
-.brand-word { font-weight:850; }
-
-.brand-dot {
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:var(--red);
-  display:inline-block;
-  margin:0 4px 2px 3px;
-}
-
-.brand-tld { font-weight:650; }
-
-.brand-section {
-  color:var(--muted);
-  font-size:10px;
-  font-weight:650;
-  letter-spacing:.08em;
-}
-
-.header-icon {
-  width:42px;
-  height:42px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:var(--surface);
-  color:var(--green);
-  display:grid;
-  place-items:center;
-  font-family:Arial,sans-serif;
-  font-size:20px;
-  font-weight:700;
-  font-style:normal;
-  line-height:1;
-  -webkit-appearance:none;
-  appearance:none;
-}
-
-.eyebrow {
-  font-size:11px;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  color:var(--green);
-  font-weight:750;
-  margin:0 0 10px;
-}
-
-h1 {
-  font-size:clamp(36px,9vw,48px);
-  letter-spacing:-.06em;
-  line-height:1;
-  margin:0;
-}
-
-.intro {
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.55;
-  margin:12px 0 24px;
-}
-
-.hero {
-  position:relative;
-  overflow:hidden;
-  background:var(--green-dark);
-  color:white;
-  border-radius:23px;
-  padding:24px 22px;
-  margin-bottom:20px;
-}
-
-.hero:after { content:none; }
-
-.hero-label {
-  color:#b8d2c3;
-  font-size:10px;
-  font-weight:750;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  margin-bottom:9px;
-}
-
-.hero-title {
-  font-size:23px;
-  font-weight:750;
-  letter-spacing:-.04em;
-  margin-bottom:6px;
-}
-
-.hero-sub {
-  color:#c5d6cc;
-  font-size:13px;
-  line-height:1.5;
-  max-width:80%;
-}
-
-.stats {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-bottom:27px;
-}
-
-.stat {
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:16px;
-}
-
-.stat-label {
-  color:var(--muted);
-  font-size:11px;
-  font-weight:650;
-  margin-bottom:8px;
-}
-
-.stat-value {
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:-.04em;
-}
-
-.stat-value small {
-  font-size:13px;
-  font-weight:650;
-}
-
-/* Status overview */
-
-.status-overview {
-  margin:-5px 0 27px;
-}
-
-.status-overview-title {
-  font-size:12px;
-  font-weight:750;
-  color:var(--text);
-  margin-bottom:11px;
-}
-
-.status-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-}
-
-.status-stat {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:12px 10px;
-  min-width:0;
-}
-
-.status-stat-label {
-  font-size:11px;
-  color:var(--muted);
-  margin-bottom:6px;
-  white-space:nowrap;
-}
-
-.status-stat-value {
-  font-size:20px;
-  font-weight:800;
-  letter-spacing:-.04em;
-}
-
-.section-heading {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin:28px 0 14px;
-}
-
-.section-heading h2 {
-  font-size:17px;
-  letter-spacing:-.03em;
-  margin:0;
-}
-
-.person-count {
-  color:var(--muted);
-  font-size:12px;
-}
-
-.primary-btn {
-  border:0;
-  border-radius:13px;
-  background:var(--green);
-  color:white;
-  padding:12px 16px;
-  font-size:13px;
-  font-weight:700;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  transition:background .15s,transform .15s;
-}
-
-.primary-btn:hover { background:var(--green-dark); }
-.primary-btn:active { transform:scale(.98); }
-
-.secondary-btn {
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:white;
-  color:var(--text);
-  padding:10px 13px;
-  font-size:12px;
-  font-weight:650;
-}
-
-.danger-btn {
-  border:1px solid #f0dddd;
-  border-radius:11px;
-  background:#fff8f8;
-  color:var(--red);
-  padding:9px 12px;
-  font-size:12px;
-  font-weight:650;
-}
-
-.people {
-  display:flex;
-  flex-direction:column;
-  gap:15px;
-}
-
-.add-person-main {
-  width:100%;
-  margin:0 0 15px;
-}
-
-.person-card {
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:19px;
-  overflow:hidden;
-  box-shadow:var(--shadow);
-}
-
-.person-top {
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:17px;
-}
-
-.person-photo {
-  width:54px;
-  height:54px;
-  border-radius:17px;
-  object-fit:cover;
-  background:#eaf0eb;
-  flex-shrink:0;
-}
-
-.person-placeholder {
-  width:54px;
-  height:54px;
-  border-radius:17px;
-  display:grid;
-  place-items:center;
-  background:#eaf0eb;
-  color:var(--green);
-  font-size:23px;
-  flex-shrink:0;
-}
-
-.person-info {
-  flex:1;
-  min-width:0;
-}
-
-.person-name {
-  font-size:16px;
-  font-weight:800;
-  letter-spacing:-.025em;
-  overflow-wrap:anywhere;
-}
-
-.person-meta {
-  font-size:11px;
-  color:var(--muted);
-  margin-top:4px;
-}
-
-.person-total {
-  text-align:right;
-  flex-shrink:0;
-}
-
-.person-total-label {
-  font-size:10px;
-  color:var(--muted);
-  margin-bottom:4px;
-}
-
-.person-total-value {
-  font-size:17px;
-  font-weight:800;
-  letter-spacing:-.035em;
-}
-
-.person-actions {
-  display:flex;
-  gap:7px;
-  padding:0 17px 15px;
-}
-
-.person-actions button {
-  font-size:11px;
-  padding:8px 10px;
-}
-
-.gift-list {
-  border-top:1px solid var(--line);
-  padding:4px 17px 13px;
-}
-
-/* Julklappsrad */
-
-.gift-row {
-  display:grid;
-  grid-template-columns:60px minmax(0,1fr);
-  align-items:center;
-  column-gap:10px;
-  row-gap:8px;
-  padding:12px 0;
-  border-bottom:1px solid #eff2ef;
-}
-
-.gift-row:last-child { border-bottom:0; }
-
-.gift-image,
-.gift-placeholder {
-  grid-column:1;
-  grid-row:1 / 3;
-  align-self:stretch;
-  width:60px;
-  min-width:60px;
-  height:60px;
-  min-height:42px;
-  border-radius:10px;
-  object-fit:cover;
-  background:#f0f3f0;
-  flex-shrink:0;
-}
-
-.gift-image { cursor:zoom-in; }
-
-.gift-placeholder {
-  display:grid;
-  place-items:center;
-  color:#9aa99e;
-  font-size:19px;
-}
-
-.gift-info {
-  grid-column:2;
-  grid-row:1;
-  min-width:0;
-}
-
-.gift-heading {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  min-width:0;
-}
-
-.gift-title-group {
-  display:flex;
-  align-items:center;
-  gap:5px;
-  min-width:0;
-  flex:1;
-}
-
-.gift-name {
-  min-width:0;
-  font-size:14px;
-  font-weight:750;
-  line-height:1.35;
-  overflow-wrap:anywhere;
-}
-
-.gift-link {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  flex-shrink:0;
-  width:19px;
-  height:19px;
-  border-radius:6px;
-  background:#edf4ef;
-  color:var(--green);
-  font-size:12px;
-  font-weight:800;
-  text-decoration:none;
-}
-
-.gift-link:hover { background:#dcebe0; }
-
-.gift-price {
-  font-size:12px;
-  font-weight:800;
-  white-space:nowrap;
-  text-align:left;
-  flex-shrink:0;
-}
-
-.gift-status {
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  border-radius:6px;
-  padding:3px 6px;
-  font-size:14px;
-  font-weight:750;
-  line-height:1.2;
-  white-space:nowrap;
-  flex-shrink:0;
-}
-
-.status-ordered {
-  background:#f0f2f0;
-  color:#68766d;
-}
-
-.status-pickup {
-  background:#fff0e4;
-  color:#ad6a32;
-}
-
-.status-home {
-  background:#e8f4eb;
-  color:#34764b;
-}
-
-/* Åtgärder högerjusterade */
-
-.gift-controls {
-  grid-column:2;
-  grid-row:2;
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  gap:7px;
-  min-width:0;
-  padding-left:0;
-}
-
-.gift-action-btn {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  border:1px solid var(--line);
-  background:#fff;
-  color:var(--text);
-  border-radius:8px;
-  font-size:10px;
-  font-weight:700;
-  padding:6px 8px;
-  min-height:29px;
-  white-space:nowrap;
-  transition:background .15s,border-color .15s;
-}
-
-.gift-action-btn:hover {
-  background:#f5f8f5;
-  border-color:#cbd9ce;
-}
-
-.gift-action-btn:active { transform:scale(.98); }
-
-.gift-action-btn.status-action {
-  border-color:#cfe1d3;
-  color:var(--green);
-}
-
-.gift-action-btn.status-action:hover { background:#e4f1e6; }
-
-.action-icon {
-  font-size:12px;
-  line-height:1;
-}
-
-.add-gift-row { padding-top:10px; }
-
-.add-gift-btn {
-  width:100%;
-  border:1px dashed #cbd8ce;
-  background:#f8faf8;
-  color:var(--green);
-  border-radius:11px;
-  padding:11px;
-  font-size:12px;
-  font-weight:700;
-}
-
-.empty-gifts {
-  color:var(--muted);
-  font-size:12px;
-  padding:13px 0;
-}
-
-.empty-state {
-  text-align:center;
-  background:white;
-  border:1px dashed #d6e0d8;
-  border-radius:18px;
-  padding:35px 20px;
-}
-
-.empty-icon {
-  font-size:34px;
-  margin-bottom:12px;
-}
-
-.empty-title {
-  font-weight:800;
-  font-size:15px;
-}
-
-.empty-text {
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.5;
-  margin:8px auto 17px;
-  max-width:260px;
-}
-
-.data-tools {
-  margin-top:30px;
-  padding:19px;
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:19px;
-  box-shadow:var(--shadow);
-}
-
-.data-tools-head {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-
-.data-tools-kicker {
-  color:var(--green);
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:.14em;
-  margin-bottom:5px;
-}
-
-.data-tools h2 {
-  margin:0;
-  font-size:17px;
-  letter-spacing:-.03em;
-}
-
-.data-tools-icon {
-  display:grid;
-  place-items:center;
-  width:36px;
-  height:36px;
-  border-radius:12px;
-  background:#f0f5f1;
-  color:var(--green);
-  font-size:20px;
-}
-
-.data-tools p {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
-  margin:11px 0 15px;
-}
-
-.data-tools-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-
-.data-tools-actions button { min-height:40px; }
-
-.data-tools-note {
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.45;
-  margin-top:13px;
-}
-
-@media (max-width:420px) {
-  .data-tools-actions {
-    flex-direction:column;
-  }
-
-  .data-tools-actions button {
-    width:100%;
-  }
-
-  .status-grid { gap:6px; }
-
-  .status-stat { padding:11px 7px; }
-
-  .status-stat-label { font-size:10px; }
-
-  .gift-row {
-    grid-template-columns:60px minmax(0,1fr);
-    column-gap:8px;
-    row-gap:7px;
-  }
-
-  .gift-image,
-  .gift-placeholder {
-    grid-column:1;
-    grid-row:1 / 3;
-    width:60px;
-    min-width:60px;
-    max-width:60px;
-    height:60px;
-    min-height:60px;
-    align-self:stretch;
-  }
-
-  .gift-info {
-    grid-column:2;
-    grid-row:1;
-    min-width:0;
-  }
-
-  .gift-name { font-size:13px; }
-
-  .gift-price { font-size:11px; }
-
-  .gift-status { font-size:12px; }
-
-  .gift-controls {
-    grid-column:2;
-    grid-row:2;
-    justify-content:flex-end;
-    padding-left:0;
-    gap:5px;
-  }
-
-  .gift-action-btn {
-    font-size:9px;
-    padding:6px 7px;
-    gap:4px;
-  }
-}
-
-@media (max-width:350px) {
-  .gift-row { grid-template-columns:52px minmax(0,1fr); }
-
-  .gift-image,
-  .gift-placeholder {
-    width:52px;
-    min-width:52px;
-    max-width:52px;
-  }
-
-  .gift-controls { gap:4px; }
-
-  .gift-action-btn {
-    font-size:9px;
-    padding:6px 5px;
-  }
-}
-
-footer {
-  text-align:center;
-  color:#a1aca5;
-  font-size:10px;
-  margin-top:35px;
-  letter-spacing:.04em;
-}
-
-/* Modal */
-
-.backdrop {
-  position:fixed;
-  inset:0;
-  z-index:20;
-  background:rgba(15,30,24,.48);
-  display:none;
-  align-items:flex-end;
-  justify-content:center;
-  padding:16px;
-}
-
-.backdrop.open { display:flex; }
-
-.modal {
-  width:100%;
-  max-width:480px;
-  max-height:90dvh;
-  overflow:auto;
-  background:white;
-  border-radius:22px;
-  padding:22px;
-  box-shadow:0 20px 60px rgba(0,0,0,.2);
-  animation:slideUp .2s ease-out;
-}
-
-@keyframes slideUp {
-  from { transform:translateY(20px); opacity:0; }
-  to { transform:translateY(0); opacity:1; }
-}
-
-.modal-head {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:20px;
-}
-
-.modal-head h2 {
-  font-size:20px;
-  letter-spacing:-.04em;
-  margin:0;
-}
-
-.close-btn {
-  border:0;
-  background:#f1f4f1;
-  color:var(--text);
-  border-radius:11px;
-  width:36px;
-  height:36px;
-  font-size:20px;
-}
-
-.field { margin-bottom:15px; }
-
-.field label {
-  display:block;
-  color:var(--text);
-  font-size:12px;
-  font-weight:700;
-  margin-bottom:7px;
-}
-
-.field input,.field textarea,.field select {
-  width:100%;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:#fbfcfb;
-  padding:12px 13px;
-  font-size:14px;
-  color:var(--ink);
-  outline:none;
-}
-
-.field input:focus,.field textarea:focus,.field select:focus {
-  border-color:#80a995;
-  box-shadow:0 0 0 3px rgba(36,99,76,.08);
-}
-
-.field input[type="file"] {
-  font-size:12px;
-  padding:10px;
-}
-
-.field textarea {
-  resize:vertical;
-  min-height:70px;
-}
-
-.field-hint {
-  color:var(--muted);
-  font-size:10px;
-  margin-top:6px;
-}
-
-.preview {
-  display:none;
-  width:100%;
-  max-height:180px;
-  object-fit:cover;
-  border-radius:12px;
-  margin-top:9px;
-}
-
-.modal-actions {
-  display:flex;
-  gap:9px;
-  margin-top:20px;
-}
-
-.modal-actions button { flex:1; }
-
-/* Ta bort-knapp längst ned i redigeringsläget */
-
-.modal-delete-row {
-  border-top:1px solid var(--line);
-  margin-top:22px;
-  padding-top:17px;
-}
-
-.modal-delete-btn {
-  width:100%;
-  border:1px solid #f0dddd;
-  border-radius:12px;
-  background:#fff8f8;
-  color:var(--red);
-  padding:12px;
-  font-size:12px;
-  font-weight:700;
-}
-
-.modal-delete-btn:hover { background:#fff0f0; }
-
-.toast {
-  position:fixed;
-  z-index:50;
-  left:50%;
-  bottom:calc(24px + env(safe-area-inset-bottom));
-  transform:translate(-50%,20px);
-  background:var(--green-dark);
-  color:white;
-  padding:12px 17px;
-  border-radius:12px;
-  font-size:12px;
-  font-weight:650;
-  opacity:0;
-  pointer-events:none;
-  transition:.2s;
-  box-shadow:0 8px 25px rgba(0,0,0,.15);
-  white-space:nowrap;
-}
-
-.toast.show {
-  opacity:1;
-  transform:translate(-50%,0);
-}
-
-.photo-viewer {
-  position:fixed;
-  inset:0;
-  z-index:40;
-  background:rgba(10,18,14,.92);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-
-.photo-viewer.open { display:flex; }
-
-.photo-viewer img {
-  max-width:100%;
-  max-height:85dvh;
-  object-fit:contain;
-  border-radius:12px;
-}
-
-.photo-close {
-  position:absolute;
-  top:20px;
-  right:20px;
-  border:0;
-  color:white;
-  background:rgba(255,255,255,.15);
-  border-radius:50%;
-  width:42px;
-  height:42px;
-  font-size:22px;
-}
-
-@media (min-width:600px) {
-  .backdrop { align-items:center; }
-  .modal { border-radius:22px; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#173b32">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Christmas">
+    <title>Christmas - SURMI</title>
+    <style>
+        :root {
+            --ink: #172b25;
+            --text: #354b43;
+            --muted: #819087;
+            --bg: #f3f6f3;
+            --surface: #fff;
+            --line: #e3eae5;
+            --green: #24634c;
+            --green-dark: #173b32;
+            --red: #b94c50;
+            --shadow: 0 8px 28px rgba(27, 55, 43, .06)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            background: var(--bg)
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            min-height: 100vh
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .app {
+            max-width: 680px;
+            margin: 0 auto;
+            min-height: 100dvh;
+            padding: calc(18px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom))
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 800
+        }
+
+        .brand-lockup {
+            display: inline-flex;
+            align-items: baseline;
+            white-space: nowrap;
+            letter-spacing: -.055em;
+            line-height: 1
+        }
+
+        .brand-word,
+        .brand-tld {
+            color: var(--ink)
+        }
+
+        .brand-word {
+            font-weight: 850
+        }
+
+        .brand-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--red);
+            display: inline-block;
+            margin: 0 4px 2px 3px
+        }
+
+        .brand-tld {
+            font-weight: 650
+        }
+
+        .brand-section {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 650;
+            letter-spacing: .08em
+        }
+
+        .header-icon {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--surface);
+            color: var(--green);
+            display: grid;
+            place-items: center;
+            font: 700 20px Arial;
+            line-height: 1
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--green);
+            font-weight: 750;
+            margin: 0 0 10px
+        }
+
+        h1 {
+            font-size: clamp(36px, 9vw, 48px);
+            letter-spacing: -.06em;
+            line-height: 1;
+            margin: 0
+        }
+
+        .intro {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.55;
+            margin: 12px 0 24px
+        }
+
+        .hero {
+            background: var(--green-dark);
+            color: #fff;
+            border-radius: 23px;
+            padding: 24px 22px;
+            margin-bottom: 20px
+        }
+
+        .hero-label {
+            color: #b8d2c3;
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            margin-bottom: 9px
+        }
+
+        .hero-title {
+            font-size: 23px;
+            font-weight: 750;
+            letter-spacing: -.04em;
+            margin-bottom: 6px
+        }
+
+        .hero-sub {
+            color: #c5d6cc;
+            font-size: 13px;
+            line-height: 1.5;
+            max-width: 80%
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 27px
+        }
+
+        .stat {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            padding: 16px
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 650;
+            margin-bottom: 8px
+        }
+
+        .stat-value {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -.04em
+        }
+
+        .stat-value small {
+            font-size: 13px;
+            font-weight: 650
+        }
+
+        .status-overview {
+            margin: -5px 0 27px
+        }
+
+        .status-overview-title {
+            font-size: 12px;
+            font-weight: 750;
+            color: var(--text);
+            margin-bottom: 11px
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px
+        }
+
+        .status-stat {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            padding: 12px 10px;
+            min-width: 0
+        }
+
+        .status-stat-label {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 6px;
+            white-space: nowrap
+        }
+
+        .status-stat-value {
+            font-size: 20px;
+            font-weight: 800
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 28px 0 14px
+        }
+
+        .section-heading h2 {
+            font-size: 17px;
+            letter-spacing: -.03em;
+            margin: 0
+        }
+
+        .person-count {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .primary-btn {
+            border: 0;
+            border-radius: 13px;
+            background: var(--green);
+            color: #fff;
+            padding: 12px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px
+        }
+
+        .primary-btn:hover {
+            background: var(--green-dark)
+        }
+
+        .secondary-btn {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            color: var(--text);
+            padding: 10px 13px;
+            font-size: 12px;
+            font-weight: 650
+        }
+
+        .people {
+            display: flex;
+            flex-direction: column;
+            gap: 15px
+        }
+
+        .add-person-main {
+            width: 100%;
+            margin: 0 0 15px
+        }
+
+        .person-card {
+            position: relative;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 19px;
+            box-shadow: var(--shadow)
+        }
+
+        .person-top {
+            display: grid;
+            grid-template-columns: 54px minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: 13px;
+            padding: 17px
+        }
+
+        .person-photo,
+        .person-placeholder {
+            width: 54px;
+            height: 54px;
+            border-radius: 17px;
+            background: #eaf0eb;
+            flex-shrink: 0
+        }
+
+        .person-photo {
+            object-fit: cover;
+            cursor: zoom-in
+        }
+
+        .person-placeholder {
+            display: grid;
+            place-items: center;
+            color: var(--green);
+            font-size: 23px
+        }
+
+        .person-info {
+            min-width: 0
+        }
+
+        .person-name {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: -.025em;
+            overflow-wrap: anywhere
+        }
+
+        .person-meta {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        .person-total {
+            text-align: right
+        }
+
+        .person-total-label {
+            font-size: 10px;
+            color: var(--muted);
+            margin-bottom: 4px
+        }
+
+        .person-total-value {
+            font-size: 17px;
+            font-weight: 800;
+            white-space: nowrap
+        }
+
+        .person-menu {
+            position: relative
+        }
+
+        .person-menu-toggle {
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            color: var(--text);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            line-height: 1
+        }
+
+        .person-menu-panel {
+            position: absolute;
+            z-index: 15;
+            top: 46px;
+            right: 0;
+            width: 172px;
+            padding: 6px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            box-shadow: 0 14px 38px rgba(21, 48, 37, .16);
+            display: none
+        }
+
+        .person-menu.open .person-menu-panel {
+            display: block
+        }
+
+        .person-menu-item {
+            width: 100%;
+            border: 0;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--text);
+            padding: 10px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 650
+        }
+
+        .person-menu-item:hover {
+            background: #f3f7f4
+        }
+
+        .person-menu-item.danger {
+            color: var(--red)
+        }
+
+        .gift-list {
+            border-top: 1px solid var(--line);
+            padding: 4px 17px 13px;
+            border-radius: 0 0 19px 19px;
+            overflow: hidden
+        }
+
+        .gift-row {
+            display: grid;
+            grid-template-columns: 60px minmax(0, 1fr) auto;
+            align-items: center;
+            column-gap: 10px;
+            padding: 13px 0;
+            border-bottom: 1px solid #eff2ef
+        }
+
+        .gift-row:last-child {
+            border-bottom: 0
+        }
+
+        .gift-image,
+        .gift-placeholder {
+            grid-column: 1;
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            background: #f0f3f0
+        }
+
+        .gift-image {
+            object-fit: cover;
+            cursor: zoom-in
+        }
+
+        .gift-placeholder {
+            display: grid;
+            place-items: center;
+            color: #9aa99e;
+            font-size: 19px
+        }
+
+        .gift-info {
+            grid-column: 2;
+            min-width: 0
+        }
+
+        .gift-title-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            min-width: 0
+        }
+
+        .gift-name {
+            min-width: 0;
+            font-size: 14px;
+            font-weight: 750;
+            line-height: 1.35;
+            overflow-wrap: anywhere
+        }
+
+        .gift-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 19px;
+            height: 19px;
+            border-radius: 6px;
+            background: #edf4ef;
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 800;
+            text-decoration: none
+        }
+
+        .gift-price {
+            margin-top: 2px;
+            font-size: 12px;
+            font-weight: 800
+        }
+
+        .gift-controls {
+            grid-column: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 8px
+        }
+
+        .gift-status-select-wrap {
+            position: relative;
+            display: inline-flex;
+            border-radius: 7px
+        }
+
+        .gift-status-select-wrap:after {
+            content: "⌄";
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-58%);
+            font-size: 12px;
+            font-weight: 800;
+            pointer-events: none
+        }
+
+        .gift-status-select {
+            max-width: 145px;
+            border: 0;
+            border-radius: 7px;
+            padding: 5px 25px 5px 8px;
+            font-size: 12px;
+            font-weight: 750;
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+            color: inherit;
+            background: transparent
+        }
+
+        .status-ordered {
+            background: #f0f2f0;
+            color: #68766d
+        }
+
+        .status-pickup {
+            background: #fff0e4;
+            color: #ad6a32
+        }
+
+        .status-home {
+            background: #e8f4eb;
+            color: #34764b
+        }
+
+        .gift-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--text);
+            border-radius: 9px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 7px 9px;
+            min-height: 30px;
+            white-space: nowrap
+        }
+
+        .add-gift-row {
+            padding-top: 10px
+        }
+
+        .add-gift-btn {
+            width: 100%;
+            border: 1px dashed #cbd8ce;
+            background: #f8faf8;
+            color: var(--green);
+            border-radius: 11px;
+            padding: 11px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .empty-gifts {
+            color: var(--muted);
+            font-size: 12px;
+            padding: 13px 0
+        }
+
+        .empty-state {
+            text-align: center;
+            background: #fff;
+            border: 1px dashed #d6e0d8;
+            border-radius: 18px;
+            padding: 35px 20px
+        }
+
+        .empty-icon {
+            font-size: 34px;
+            margin-bottom: 12px
+        }
+
+        .empty-title {
+            font-weight: 800;
+            font-size: 15px
+        }
+
+        .empty-text {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin: 8px auto 17px;
+            max-width: 260px
+        }
+
+        .data-tools {
+            margin-top: 30px;
+            padding: 19px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 19px;
+            box-shadow: var(--shadow)
+        }
+
+        .data-tools-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .data-tools-kicker {
+            color: var(--green);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .14em;
+            margin-bottom: 5px
+        }
+
+        .data-tools h2 {
+            margin: 0;
+            font-size: 17px
+        }
+
+        .data-tools-icon {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: #f0f5f1;
+            color: var(--green);
+            font-size: 20px
+        }
+
+        .data-tools p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 11px 0 15px
+        }
+
+        .data-tools-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .data-tools-note {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.45;
+            margin-top: 13px
+        }
+
+        footer {
+            text-align: center;
+            color: #a1aca5;
+            font-size: 10px;
+            margin-top: 35px;
+            letter-spacing: .04em
+        }
+
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            background: rgba(15, 30, 24, .48);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 16px
+        }
+
+        .backdrop.open {
+            display: flex
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 480px;
+            max-height: 90dvh;
+            overflow: auto;
+            background: #fff;
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .2)
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px
+        }
+
+        .modal-head h2 {
+            font-size: 20px;
+            margin: 0
+        }
+
+        .close-btn {
+            border: 0;
+            background: #f1f4f1;
+            color: var(--text);
+            border-radius: 11px;
+            width: 36px;
+            height: 36px;
+            font-size: 20px
+        }
+
+        .field {
+            margin-bottom: 15px
+        }
+
+        .field label {
+            display: block;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fbfcfb;
+            padding: 12px 13px;
+            font-size: 14px;
+            color: var(--ink);
+            outline: none
+        }
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: #80a995;
+            box-shadow: 0 0 0 3px rgba(36, 99, 76, .08)
+        }
+
+        .field input[type=file] {
+            font-size: 12px;
+            padding: 10px
+        }
+
+        .preview {
+            display: none;
+            width: 100%;
+            max-height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 9px
+        }
+
+        .field-hint {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 6px
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 9px;
+            margin-top: 20px
+        }
+
+        .modal-actions button {
+            flex: 1
+        }
+
+        .modal-delete-row {
+            border-top: 1px solid var(--line);
+            margin-top: 22px;
+            padding-top: 17px
+        }
+
+        .modal-delete-btn {
+            width: 100%;
+            border: 1px solid #f0dddd;
+            border-radius: 12px;
+            background: #fff8f8;
+            color: var(--red);
+            padding: 12px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .toast {
+            position: fixed;
+            z-index: 50;
+            left: 50%;
+            bottom: calc(24px + env(safe-area-inset-bottom));
+            transform: translate(-50%, 20px);
+            background: var(--green-dark);
+            color: #fff;
+            padding: 12px 17px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 650;
+            opacity: 0;
+            pointer-events: none;
+            transition: .2s;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .15);
+            white-space: nowrap
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0)
+        }
+
+        .photo-viewer {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            background: rgba(10, 18, 14, .92);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px
+        }
+
+        .photo-viewer.open {
+            display: flex
+        }
+
+        .photo-viewer img {
+            max-width: 100%;
+            max-height: 85dvh;
+            object-fit: contain;
+            border-radius: 12px
+        }
+
+        .photo-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            border: 0;
+            color: #fff;
+            background: rgba(255, 255, 255, .15);
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            font-size: 22px
+        }
+
+        @media(max-width:420px) {
+            .data-tools-actions {
+                flex-direction: column
+            }
+
+            .data-tools-actions button {
+                width: 100%
+            }
+
+            .person-top {
+                grid-template-columns: 54px minmax(0, 1fr) auto auto;
+                gap: 9px
+            }
+
+            .person-total-label {
+                display: none
+            }
+
+            .person-total-value {
+                font-size: 15px
+            }
+
+            .gift-row {
+                grid-template-columns: 60px minmax(0, 1fr) auto;
+                column-gap: 8px
+            }
+
+            .gift-name {
+                font-size: 13px
+            }
+
+            .gift-price {
+                font-size: 11px
+            }
+
+            .gift-status-select {
+                max-width: 124px;
+                font-size: 11px;
+                padding: 5px 22px 5px 7px
+            }
+
+            .gift-action-btn {
+                font-size: 9px;
+                padding: 6px 7px
+            }
+        }
+
+        @media(max-width:350px) {
+            .app {
+                padding-left: 12px;
+                padding-right: 12px
+            }
+
+            .person-top {
+                grid-template-columns: 48px minmax(0, 1fr) auto
+            }
+
+            .person-photo,
+            .person-placeholder {
+                width: 48px;
+                height: 48px
+            }
+
+            .person-total {
+                display: none
+            }
+
+            .gift-row {
+                grid-template-columns: 52px minmax(0, 1fr);
+                row-gap: 6px
+            }
+
+            .gift-image,
+            .gift-placeholder {
+                width: 52px;
+                height: 52px
+            }
+
+            .gift-info {
+                grid-column: 2;
+                grid-row: 1
+            }
+
+            .gift-controls {
+                grid-column: 2;
+                grid-row: 2;
+                flex-direction: row;
+                justify-content: space-between
+            }
+
+            .gift-status-select {
+                max-width: 118px;
+                font-size: 10px
+            }
+        }
+
+        @media(min-width:600px) {
+            .backdrop {
+                align-items: center
+            }
+        }
+    </style>
 </head>
 
 <body>
-<div class="app">
-
-<header>
-  <div class="brand">
-    <span class="brand-lockup">
-      <span class="brand-word">SURMI</span>
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span class="brand-tld">SE</span>
-    </span>
-    <span class="brand-section">/ CHRISTMAS</span>
-  </div>
-  <button class="header-icon" id="helpBtn" aria-label="Information">i</button>
-</header>
-
-<main>
-  <p class="eyebrow">The most wonderful time</p>
-  <h1>Christmas<span style="color:var(--red)">.</span></h1>
-  <p class="intro">
-    Håll koll på julklapparna. Vem får vad – och vad kostar det?
-    Allt samlat på ett ställe.
-  </p>
-
-  <section class="hero">
-    <div class="hero-label">Christmas overview</div>
-    <div class="hero-title">Julklappar med omtanke.</div>
-    <div class="hero-sub">En liten överblick gör julklappshandeln lite enklare.</div>
-  </section>
-
-  <section class="stats">
-    <div class="stat">
-      <div class="stat-label">Totalt antal julklappar</div>
-      <div class="stat-value" id="totalGifts">0</div>
+    <div class="app">
+        <header>
+            <div class="brand"><span class="brand-lockup"><span class="brand-word">SURMI</span><span class="brand-dot"
+                        aria-hidden="true"></span><span class="brand-tld">SE</span></span><span class="brand-section">/
+                    CHRISTMAS</span></div><button class="header-icon" id="helpBtn" type="button"
+                aria-label="Information">i</button>
+        </header>
+        <main>
+            <p class="eyebrow">The most wonderful time</p>
+            <h1>Christmas<span style="color:var(--red)">.</span></h1>
+            <p class="intro">Håll koll på julklapparna. Vem får vad - och vad kostar det? Allt samlat på ett ställe.</p>
+            <section class="hero">
+                <div class="hero-label">Christmas overview</div>
+                <div class="hero-title">Julklappar med omtanke.</div>
+                <div class="hero-sub">En liten överblick gör julklappshandeln lite enklare.</div>
+            </section>
+            <section class="stats">
+                <div class="stat">
+                    <div class="stat-label">Totalt antal julklappar</div>
+                    <div class="stat-value" id="totalGifts">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Total kostnad</div>
+                    <div class="stat-value" id="totalCost">0 <small>kr</small></div>
+                </div>
+            </section>
+            <section class="status-overview">
+                <div class="status-overview-title">Leveransöversikt</div>
+                <div class="status-grid">
+                    <div class="status-stat">
+                        <div class="status-stat-label">🛒 Beställd</div>
+                        <div class="status-stat-value" id="countOrdered">0</div>
+                    </div>
+                    <div class="status-stat">
+                        <div class="status-stat-label">📦 Att hämta</div>
+                        <div class="status-stat-value" id="countPickup">0</div>
+                    </div>
+                    <div class="status-stat">
+                        <div class="status-stat-label">🏠 Hemma</div>
+                        <div class="status-stat-value" id="countHome">0</div>
+                    </div>
+                </div>
+            </section>
+            <div class="section-heading">
+                <h2>Personer</h2><span class="person-count" id="personCount">0 personer</span>
+            </div><button class="primary-btn add-person-main" id="addPersonMainBtn" type="button">+ Lägg till
+                person</button>
+            <div id="people" class="people"></div>
+            <section class="data-tools">
+                <div class="data-tools-head">
+                    <div>
+                        <div class="data-tools-kicker">YOUR DATA</div>
+                        <h2>Spara och exportera</h2>
+                    </div><span class="data-tools-icon">↗</span>
+                </div>
+                <p>Gör en säkerhetskopia av personer, julklappar och bilder. Du kan också exportera listan till Excel.
+                </p>
+                <div class="data-tools-actions"><button class="primary-btn" id="exportBackupBtn" type="button">Ladda ner
+                        backup</button><button class="secondary-btn" id="importBackupBtn" type="button">Återställ
+                        backup</button><button class="secondary-btn" id="exportCsvBtn" type="button">Exportera
+                        CSV</button></div><input id="importBackupFile" type="file" accept=".json,application/json"
+                    hidden>
+                <div class="data-tools-note">Backupen innehåller även bilder och kan användas för att flytta
+                    informationen till en annan enhet.</div>
+            </section>
+        </main>
+        <footer>MADE WITH CARE · SURMI.SE</footer>
     </div>
-    <div class="stat">
-      <div class="stat-label">Total kostnad</div>
-      <div class="stat-value" id="totalCost">0 <small>kr</small></div>
-    </div>
-  </section>
-
-  <section class="status-overview">
-    <div class="status-overview-title">Leveransöversikt</div>
-    <div class="status-grid">
-      <div class="status-stat">
-        <div class="status-stat-label">🛒 Beställd</div>
-        <div class="status-stat-value" id="countOrdered">0</div>
-      </div>
-      <div class="status-stat">
-        <div class="status-stat-label">📦 Att hämta</div>
-        <div class="status-stat-value" id="countPickup">0</div>
-      </div>
-      <div class="status-stat">
-        <div class="status-stat-label">🏠 Hemma</div>
-        <div class="status-stat-value" id="countHome">0</div>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-heading">
-    <h2>Personer</h2>
-    <span class="person-count" id="personCount">0 personer</span>
-  </div>
-
-  <button class="primary-btn add-person-main" id="addPersonMainBtn" type="button">+ Lägg till person</button>
-  <div id="people" class="people"></div>
-
-  <section class="data-tools" aria-labelledby="dataToolsTitle">
-    <div class="data-tools-head">
-      <div>
-        <div class="data-tools-kicker">YOUR DATA</div>
-        <h2 id="dataToolsTitle">Spara och exportera</h2>
-      </div>
-      <span class="data-tools-icon" aria-hidden="true">↗</span>
-    </div>
-    <p>Gör en säkerhetskopia av personer, julklappar och bilder. Du kan också exportera listan till Excel.</p>
-    <div class="data-tools-actions">
-      <button class="primary-btn" id="exportBackupBtn" type="button">Ladda ner backup</button>
-      <button class="secondary-btn" id="importBackupBtn" type="button">Återställ backup</button>
-      <button class="secondary-btn" id="exportCsvBtn" type="button">Exportera CSV</button>
-    </div>
-    <input id="importBackupFile" type="file" accept=".json,application/json" hidden>
-    <div class="data-tools-note">Backupen innehåller även bilder och kan användas för att flytta informationen till en annan enhet.</div>
-  </section>
-</main>
-
-<footer>MADE WITH CARE · SURMI.SE</footer>
-</div>
-
-<!-- Person modal -->
-<div class="backdrop" id="personBackdrop">
-  <div class="modal">
-    <div class="modal-head">
-      <h2 id="personModalTitle">Lägg till person</h2>
-      <button class="close-btn" data-close="personBackdrop">×</button>
-    </div>
-
-    <form id="personForm">
-      <div class="field">
-        <label for="personName">Namn</label>
-        <input id="personName" type="text" placeholder="Vem ska få julklappar?" required maxlength="70">
-      </div>
-
-      <div class="field">
-        <label for="personImage">Bild på personen</label>
-        <input id="personImage" type="file" accept="image/*">
-        <img id="personPreview" class="preview" alt="Förhandsvisning">
-        <div class="field-hint">Välj en bild från mobilen eller datorn.</div>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="secondary-btn" data-close="personBackdrop">Avbryt</button>
-        <button type="submit" class="primary-btn">Spara person</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- Gift modal -->
-<div class="backdrop" id="giftBackdrop">
-  <div class="modal">
-    <div class="modal-head">
-      <h2 id="giftModalTitle">Lägg till julklapp</h2>
-      <button class="close-btn" data-close="giftBackdrop">×</button>
-    </div>
-
-    <form id="giftForm">
-      <div class="field">
-        <label for="giftName">Vad är det för julklapp?</label>
-        <input id="giftName" type="text" placeholder="Exempelvis hörlurar" required maxlength="100">
-      </div>
-
-      <div class="field">
-        <label for="giftPrice">Kostnad (kr)</label>
-        <input id="giftPrice" type="number" min="0" step="0.01" placeholder="0">
-      </div>
-
-      <div class="field">
-        <label for="giftStatus">Leveransstatus</label>
-        <select id="giftStatus">
-          <option value="ordered">🛒 Beställd</option>
-          <option value="pickup">📦 Att hämta</option>
-          <option value="home">🏠 Hemma</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="giftUrl">Länk till produkten</label>
-        <input id="giftUrl" type="url" placeholder="https://...">
-      </div>
-
-      <div class="field">
-        <label for="giftImage">Bild på julklappen</label>
-        <input id="giftImage" type="file" accept="image/*">
-        <img id="giftPreview" class="preview" alt="Förhandsvisning">
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="secondary-btn" data-close="giftBackdrop">Avbryt</button>
-        <button type="submit" class="primary-btn">Spara julklapp</button>
-      </div>
-
-      <div class="modal-delete-row" id="giftDeleteRow" hidden>
-        <button type="button" class="modal-delete-btn" id="deleteGiftFromModal">
-          × Ta bort julklapp
-        </button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- Photo viewer -->
-<div class="photo-viewer" id="photoViewer">
-  <button class="photo-close" id="closePhoto">×</button>
-  <img id="largePhoto" alt="Förstorad bild">
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-const DB_NAME = 'surmi-christmas-db';
-const DB_VERSION = 1;
-
-const GIFT_STATUSES = {
-  ordered: {
-    label:'🛒 Beställd',
-    className:'status-ordered',
-    icon:'🛒',
-    next:'pickup',
-    actionLabel:'Att hämta'
-  },
-  pickup: {
-    label:'🏠 Att hämta',
-    className:'status-pickup',
-    icon:'📦',
-    next:'home',
-    actionLabel:'Markera hemma'
-  },
-  home: {
-    label:'🏠 Hemma',
-    className:'status-home',
-    icon:'🏠',
-    next:null,
-    actionLabel:null
-  }
-};
-
-let db;
-let editingPersonId = null;
-let editingGiftId = null;
-let activePersonId = null;
-let selectedPersonImage = null;
-let selectedGiftImage = null;
-let toastTimer;
-
-const $ = id => document.getElementById(id);
-
-function makeId() {
-  return crypto.randomUUID
-    ? crypto.randomUUID()
-    : String(Date.now()) + Math.random().toString(16).slice(2);
-}
-
-function openDB() {
-  return new Promise((resolve,reject) => {
-    const request = indexedDB.open(DB_NAME,DB_VERSION);
-
-    request.onupgradeneeded = e => {
-      const database = e.target.result;
-
-      if (!database.objectStoreNames.contains('people')) {
-        database.createObjectStore('people',{keyPath:'id'});
-      }
-
-      if (!database.objectStoreNames.contains('gifts')) {
-        const store = database.createObjectStore('gifts',{keyPath:'id'});
-        store.createIndex('personId','personId',{unique:false});
-      }
-    };
-
-    request.onsuccess = () => {
-      db = request.result;
-      resolve(db);
-    };
-
-    request.onerror = () => reject(request.error);
-  });
-}
-
-function getAll(storeName) {
-  return new Promise((resolve,reject) => {
-    const tx = db.transaction(storeName,'readonly');
-    const request = tx.objectStore(storeName).getAll();
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-function getOne(storeName,id) {
-  return new Promise((resolve,reject) => {
-    const tx = db.transaction(storeName,'readonly');
-    const request = tx.objectStore(storeName).get(id);
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-function putItem(storeName,item) {
-  return new Promise((resolve,reject) => {
-    const tx = db.transaction(storeName,'readwrite');
-    tx.objectStore(storeName).put(item);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-    tx.onabort = () => reject(tx.error || new Error('Sparningen avbröts'));
-  });
-}
-
-function deleteItem(storeName,id) {
-  return new Promise((resolve,reject) => {
-    const tx = db.transaction(storeName,'readwrite');
-    tx.objectStore(storeName).delete(id);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-    tx.onabort = () => reject(tx.error || new Error('Borttagningen avbröts'));
-  });
-}
-
-function money(value) {
-  return new Intl.NumberFormat('sv-SE',{
-    maximumFractionDigits:2
-  }).format(value || 0) + ' kr';
-}
-
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g,char => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  })[char]);
-}
-
-function safeUrl(value) {
-  try {
-    const url = new URL(value);
-    return ['http:','https:'].includes(url.protocol) ? url.href : '';
-  } catch {
-    return '';
-  }
-}
-
-function imageUrl(blob) {
-  return blob ? URL.createObjectURL(blob) : '';
-}
-
-function toast(message) {
-  $('toast').textContent = message;
-  $('toast').classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $('toast').classList.remove('show'),2300);
-}
-
-function openModal(id) {
-  $(id).classList.add('open');
-}
-
-function closeModal(id) {
-  $(id).classList.remove('open');
-}
-
-function openPersonModal(person = null) {
-  editingPersonId = person?.id || null;
-  selectedPersonImage = null;
-
-  $('personForm').reset();
-  $('personPreview').style.display = 'none';
-  $('personImage').value = '';
-
-  $('personModalTitle').textContent = person ? 'Redigera person' : 'Lägg till person';
-  $('personName').value = person?.name || '';
-
-  if (person?.image) {
-    $('personPreview').src = imageUrl(person.image);
-    $('personPreview').style.display = 'block';
-  }
-
-  openModal('personBackdrop');
-}
-
-function openGiftModal(personId,gift = null) {
-  activePersonId = personId;
-  editingGiftId = gift?.id || null;
-  selectedGiftImage = null;
-
-  $('giftForm').reset();
-  $('giftPreview').style.display = 'none';
-  $('giftImage').value = '';
-
-  $('giftModalTitle').textContent = gift ? 'Redigera julklapp' : 'Lägg till julklapp';
-  $('giftName').value = gift?.name || '';
-  $('giftPrice').value = gift?.price ?? '';
-  $('giftUrl').value = gift?.url || '';
-
-  $('giftStatus').value = GIFT_STATUSES[gift?.status] ? gift.status : 'ordered';
-
-  // Ta bort-knappen visas endast när en befintlig julklapp redigeras.
-  $('giftDeleteRow').hidden = !gift;
-
-  if (gift?.image) {
-    $('giftPreview').src = imageUrl(gift.image);
-    $('giftPreview').style.display = 'block';
-  }
-
-  openModal('giftBackdrop');
-}
-
-function getGiftStatus(status) {
-  return GIFT_STATUSES[status] || GIFT_STATUSES.ordered;
-}
-
-async function advanceGiftStatus(giftId) {
-  try {
-    const gift = await getOne('gifts',giftId);
-    if (!gift) return;
-
-    const currentStatus = GIFT_STATUSES[gift.status]
-      ? gift.status
-      : 'ordered';
-
-    const nextStatus = GIFT_STATUSES[currentStatus].next;
-
-    if (!nextStatus) return;
-
-    gift.status = nextStatus;
-
-    await putItem('gifts',gift);
-    await render();
-
-    toast(`Status ändrad till ${GIFT_STATUSES[nextStatus].label}`);
-  } catch(err) {
-    console.error('Kunde inte uppdatera status:',err);
-    toast('Kunde inte uppdatera status');
-  }
-}
-
-async function deleteGift(giftId) {
-  if (!giftId) return false;
-
-  if (!confirm('Ta bort julklappen?')) return false;
-
-  try {
-    await deleteItem('gifts',giftId);
-    closeModal('giftBackdrop');
-    await render();
-    toast('Julklappen är borttagen');
-    return true;
-  } catch(err) {
-    console.error(err);
-    toast('Kunde inte ta bort julklappen');
-    return false;
-  }
-}
-
-async function render() {
-  const people = await getAll('people');
-  const gifts = await getAll('gifts');
-
-  people.sort((a,b) => a.created - b.created);
-
-  const totalCost = gifts.reduce((sum,gift) => sum + (Number(gift.price) || 0),0);
-
-  $('totalGifts').textContent = gifts.length;
-  $('totalCost').innerHTML = `${money(totalCost).replace(' kr','')} <small>kr</small>`;
-  $('personCount').textContent = `${people.length} ${people.length === 1 ? 'person' : 'personer'}`;
-
-  const statusCounts = {
-    ordered:0,
-    pickup:0,
-    home:0
-  };
-
-  gifts.forEach(gift => {
-    const status = GIFT_STATUSES[gift.status] ? gift.status : 'ordered';
-    statusCounts[status]++;
-  });
-
-  $('countOrdered').textContent = statusCounts.ordered;
-  $('countPickup').textContent = statusCounts.pickup;
-  $('countHome').textContent = statusCounts.home;
-
-  const container = $('people');
-  container.innerHTML = '';
-
-  if (!people.length) {
-    container.innerHTML = `
-      <div class="empty-state">
-        <div class="empty-icon">🎄</div>
-        <div class="empty-title">Dags att börja julklappshandeln?</div>
-        <div class="empty-text">Lägg till en person och börja samla julklapparna på ett ställe.</div>
-      </div>
-    `;
-    return;
-  }
-
-  for (const person of people) {
-    const personGifts = gifts.filter(gift => gift.personId === person.id);
-    const personTotal = personGifts.reduce((sum,gift) => sum + (Number(gift.price) || 0),0);
-
-    const card = document.createElement('section');
-    card.className = 'person-card';
-
-    const photo = person.image
-      ? `<img class="person-photo" src="${imageUrl(person.image)}" alt="">`
-      : `<div class="person-placeholder">♟</div>`;
-
-    card.innerHTML = `
-      <div class="person-top">
-        ${photo}
-        <div class="person-info">
-          <div class="person-name">${escapeHTML(person.name)}</div>
-          <div class="person-meta">${personGifts.length} ${personGifts.length === 1 ? 'julklapp' : 'julklappar'}</div>
-        </div>
-        <div class="person-total">
-          <div class="person-total-label">Totalt</div>
-          <div class="person-total-value">${money(personTotal)}</div>
-        </div>
-      </div>
-
-      <div class="person-actions">
-        <button class="secondary-btn" data-action="edit-person" data-id="${person.id}">Redigera person</button>
-        <button class="danger-btn" data-action="delete-person" data-id="${person.id}">Ta bort</button>
-      </div>
-
-      <div class="gift-list">
-        <div class="gift-items"></div>
-        <div class="add-gift-row">
-          <button class="add-gift-btn" data-action="add-gift" data-id="${person.id}">+ Lägg till julklapp</button>
-        </div>
-      </div>
-    `;
-
-    const giftItems = card.querySelector('.gift-items');
-
-    if (!personGifts.length) {
-      giftItems.innerHTML = '<div class="empty-gifts">Inga julklappar tillagda ännu.</div>';
-    }
-
-    for (const gift of personGifts) {
-      const row = document.createElement('div');
-      row.className = 'gift-row';
-
-      const giftPhoto = gift.image
-        ? `<img class="gift-image" src="${imageUrl(gift.image)}" alt="">`
-        : `<div class="gift-placeholder">🎁</div>`;
-
-      const link = safeUrl(gift.url);
-      const linkHTML = link
-        ? `<a class="gift-link" href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer" aria-label="Visa produkt" title="Visa produkt">↗</a>`
-        : '';
-
-      const status = getGiftStatus(gift.status);
-      const nextStatus = status.next;
-
-      const nextActionHTML = nextStatus
-        ? `<button class="gift-action-btn status-action"
-             data-action="advance-status"
-             data-id="${gift.id}">
-             <span class="action-icon">↻</span>
-             <span>${status.actionLabel}</span>
-           </button>`
-        : '';
-
-      row.innerHTML = `
-        ${giftPhoto}
-
-        <div class="gift-info">
-          <div class="gift-heading">
-            <div class="gift-title-group">
-              <div class="gift-name">${escapeHTML(gift.name)}</div>
-              ${linkHTML}
+    <div class="backdrop" id="personBackdrop">
+        <div class="modal">
+            <div class="modal-head">
+                <h2 id="personModalTitle">Lägg till person</h2><button class="close-btn" type="button"
+                    data-close="personBackdrop">×</button>
             </div>
-
-            <span class="gift-status ${status.className}">
-              ${status.label}
-            </span>
-          </div>
-
-          <div class="gift-price">${money(Number(gift.price) || 0)}</div>
+            <form id="personForm">
+                <div class="field"><label for="personName">Namn</label><input id="personName" type="text"
+                        placeholder="Vem ska få julklappar?" required maxlength="70"></div>
+                <div class="field"><label for="personImage">Bild på personen</label><input id="personImage" type="file"
+                        accept="image/*"><img id="personPreview" class="preview" alt="Förhandsvisning">
+                    <div class="field-hint">Välj en bild från mobilen eller datorn.</div>
+                </div>
+                <div class="modal-actions"><button type="button" class="secondary-btn"
+                        data-close="personBackdrop">Avbryt</button><button type="submit" class="primary-btn">Spara
+                        person</button></div>
+            </form>
         </div>
-
-        <div class="gift-controls">
-          ${nextActionHTML}
-
-          <button class="gift-action-btn"
-            data-action="edit-gift"
-            data-id="${gift.id}">
-            <span class="action-icon">✎</span>
-            <span>Editera</span>
-          </button>
+    </div>
+    <div class="backdrop" id="giftBackdrop">
+        <div class="modal">
+            <div class="modal-head">
+                <h2 id="giftModalTitle">Lägg till julklapp</h2><button class="close-btn" type="button"
+                    data-close="giftBackdrop">×</button>
+            </div>
+            <form id="giftForm">
+                <div class="field"><label for="giftName">Vad är det för julklapp?</label><input id="giftName"
+                        type="text" placeholder="Exempelvis hörlurar" required maxlength="100"></div>
+                <div class="field"><label for="giftPrice">Kostnad (kr)</label><input id="giftPrice" type="number"
+                        min="0" step="0.01" placeholder="0"></div>
+                <div class="field"><label for="giftStatus">Leveransstatus</label><select id="giftStatus">
+                        <option value="ordered">🛒 Beställd</option>
+                        <option value="pickup">📦 Att hämta</option>
+                        <option value="home">🏠 Hemma</option>
+                    </select></div>
+                <div class="field"><label for="giftUrl">Länk till produkten</label><input id="giftUrl" type="url"
+                        inputmode="url" placeholder="https://..."></div>
+                <div class="field"><label for="giftImage">Bild på julklappen</label><input id="giftImage" type="file"
+                        accept="image/*"><img id="giftPreview" class="preview" alt="Förhandsvisning"></div>
+                <div class="modal-actions"><button type="button" class="secondary-btn"
+                        data-close="giftBackdrop">Avbryt</button><button type="submit" class="primary-btn">Spara
+                        julklapp</button></div>
+                <div class="modal-delete-row" id="giftDeleteRow" hidden><button type="button" class="modal-delete-btn"
+                        id="deleteGiftFromModal">× Ta bort julklapp</button></div>
+            </form>
         </div>
-      `;
+    </div>
+    <div class="photo-viewer" id="photoViewer"><button class="photo-close" id="closePhoto">×</button><img
+            id="largePhoto" alt="Förstorad bild"></div>
+    <div class="toast" id="toast"></div>
+    <script>
+        const DB_NAME = 'surmi-christmas-db', DB_VERSION = 1; const GIFT_STATUSES = { ordered: { label: '🛒 Beställd', className: 'status-ordered' }, pickup: { label: '📦 Att hämta', className: 'status-pickup' }, home: { label: '🏠 Hemma', className: 'status-home' } }; let db, editingPersonId = null, editingGiftId = null, activePersonId = null, selectedPersonImage = null, selectedGiftImage = null, toastTimer; const $ = id => document.getElementById(id);
+        function makeId() { return crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2) }
+        function openDB() { return new Promise((resolve, reject) => { const request = indexedDB.open(DB_NAME, DB_VERSION); request.onupgradeneeded = e => { const database = e.target.result; if (!database.objectStoreNames.contains('people')) database.createObjectStore('people', { keyPath: 'id' }); if (!database.objectStoreNames.contains('gifts')) { const store = database.createObjectStore('gifts', { keyPath: 'id' }); store.createIndex('personId', 'personId', { unique: false }) } }; request.onsuccess = () => { db = request.result; resolve(db) }; request.onerror = () => reject(request.error) }) }
+        function getAll(s) { return new Promise((r, j) => { const q = db.transaction(s, 'readonly').objectStore(s).getAll(); q.onsuccess = () => r(q.result); q.onerror = () => j(q.error) }) } function getOne(s, id) { return new Promise((r, j) => { const q = db.transaction(s, 'readonly').objectStore(s).get(id); q.onsuccess = () => r(q.result); q.onerror = () => j(q.error) }) } function putItem(s, item) { return new Promise((r, j) => { const tx = db.transaction(s, 'readwrite'); tx.objectStore(s).put(item); tx.oncomplete = r; tx.onerror = () => j(tx.error) }) } function deleteItem(s, id) { return new Promise((r, j) => { const tx = db.transaction(s, 'readwrite'); tx.objectStore(s).delete(id); tx.oncomplete = r; tx.onerror = () => j(tx.error) }) }
+        function money(v) { return new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 2 }).format(Number(v) || 0) + ' kr' } function escapeHTML(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c])) } function safeUrl(v) { try { const u = new URL(v); return ['http:', 'https:'].includes(u.protocol) ? u.href : '' } catch { return '' } } function imageUrl(b) { return b ? URL.createObjectURL(b) : '' } function toast(m) { $('toast').textContent = m; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2300) } function openModal(id) { $(id).classList.add('open') } function closeModal(id) { $(id).classList.remove('open') } function getGiftStatus(s) { return GIFT_STATUSES[s] || GIFT_STATUSES.ordered } function closePersonMenus() { document.querySelectorAll('.person-menu.open').forEach(m => { m.classList.remove('open'); m.querySelector('.person-menu-toggle')?.setAttribute('aria-expanded', 'false') }) }
+        function openPersonModal(p = null) { editingPersonId = p?.id || null; selectedPersonImage = null; $('personForm').reset(); $('personPreview').style.display = 'none'; $('personModalTitle').textContent = p ? 'Redigera person' : 'Lägg till person'; $('personName').value = p?.name || ''; if (p?.image) { $('personPreview').src = imageUrl(p.image); $('personPreview').style.display = 'block' } openModal('personBackdrop') }
+        function openGiftModal(pid, g = null) { activePersonId = pid; editingGiftId = g?.id || null; selectedGiftImage = null; $('giftForm').reset(); $('giftPreview').style.display = 'none'; $('giftModalTitle').textContent = g ? 'Redigera julklapp' : 'Lägg till julklapp'; $('giftName').value = g?.name || ''; $('giftPrice').value = g?.price ?? ''; $('giftUrl').value = g?.url || ''; $('giftStatus').value = GIFT_STATUSES[g?.status] ? g.status : 'ordered'; $('giftDeleteRow').hidden = !g; if (g?.image) { $('giftPreview').src = imageUrl(g.image); $('giftPreview').style.display = 'block' } openModal('giftBackdrop') }
+        async function updateGiftStatus(id, status) {
+    if (!GIFT_STATUSES[status]) return;
 
-      const image = row.querySelector('.gift-image');
-      if (image) {
-        image.addEventListener('click',() => showLargePhoto(image.src));
-      }
+    try {
+        const gift = await getOne('gifts', id);
 
-      giftItems.append(row);
+        if (!gift) return;
+
+        // Spara statusen utan att rendera om alla paket och bilder.
+        gift.status = status;
+        await putItem('gifts', gift);
+
+        // Uppdatera endast statuskontrollen för det aktuella paketet.
+        const select = document.querySelector(
+            `[data-status-gift-id="${id}"]`
+        );
+
+        if (select) {
+            const wrapper = select.closest(
+                '.gift-status-select-wrap'
+            );
+
+            const newClass =
+                GIFT_STATUSES[status].className;
+
+            // Sätt klasserna från grunden så att den gamla
+            // statusfärgen aldrig ligger kvar.
+            select.className =
+                `gift-status-select ${newClass}`;
+
+            if (wrapper) {
+                wrapper.className =
+                    `gift-status-select-wrap ${newClass}`;
+            }
+        }
+
+        // Uppdatera endast statusräknarna.
+        const gifts = await getAll('gifts');
+
+        const counts = {
+            ordered: 0,
+            pickup: 0,
+            home: 0
+        };
+
+        gifts.forEach(currentGift => {
+            const currentStatus =
+                GIFT_STATUSES[currentGift.status]
+                    ? currentGift.status
+                    : 'ordered';
+
+            counts[currentStatus]++;
+        });
+
+        $('countOrdered').textContent =
+            counts.ordered;
+
+        $('countPickup').textContent =
+            counts.pickup;
+
+        $('countHome').textContent =
+            counts.home;
+
+        toast(
+            `Status ändrad till ${GIFT_STATUSES[status].label}`
+        );
+
+    } catch (error) {
+        console.error(
+            'Kunde inte uppdatera status:',
+            error
+        );
+
+        toast('Kunde inte uppdatera status');
     }
-
-    const personImage = card.querySelector('.person-photo');
-    if (personImage) {
-      personImage.addEventListener('click',() => showLargePhoto(personImage.src));
-      personImage.style.cursor = 'zoom-in';
-    }
-
-    container.append(card);
-  }
 }
-
-function showLargePhoto(src) {
-  $('largePhoto').src = src;
-  $('photoViewer').classList.add('open');
-}
-
-function closeLargePhoto() {
-  $('photoViewer').classList.remove('open');
-  $('largePhoto').removeAttribute('src');
-}
-
-// Person image selection
-$('personImage').addEventListener('change',e => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-
-  if (!file.type.startsWith('image/')) {
-    toast('Välj en bildfil');
-    return;
-  }
-
-  selectedPersonImage = file;
-  $('personPreview').src = URL.createObjectURL(file);
-  $('personPreview').style.display = 'block';
-});
-
-// Gift image selection
-$('giftImage').addEventListener('change',e => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-
-  if (!file.type.startsWith('image/')) {
-    toast('Välj en bildfil');
-    return;
-  }
-
-  selectedGiftImage = file;
-  $('giftPreview').src = URL.createObjectURL(file);
-  $('giftPreview').style.display = 'block';
-});
-
-// Save person
-$('personForm').addEventListener('submit',async e => {
-  e.preventDefault();
-
-  const name = $('personName').value.trim();
-  if (!name) return;
-
-  try {
-    const oldPerson = editingPersonId
-      ? await getOne('people',editingPersonId)
-      : null;
-
-    const person = {
-      id: editingPersonId || makeId(),
-      name,
-      image: selectedPersonImage || oldPerson?.image || null,
-      created: oldPerson?.created || Date.now()
-    };
-
-    await putItem('people',person);
-    closeModal('personBackdrop');
-    await render();
-    toast(editingPersonId ? 'Personen är uppdaterad' : 'Personen är sparad');
-  } catch(err) {
-    console.error(err);
-    toast('Kunde inte spara personen');
-  }
-});
-
-// Save gift
-$('giftForm').addEventListener('submit',async e => {
-  e.preventDefault();
-
-  const name = $('giftName').value.trim();
-  if (!name) return;
-
-  const price = Number($('giftPrice').value) || 0;
-
-  if (price < 0) {
-    toast('Ange en giltig kostnad');
-    return;
-  }
-
-  try {
-    const oldGift = editingGiftId
-      ? await getOne('gifts',editingGiftId)
-      : null;
-
-    const gift = {
-      ...(oldGift || {}),
-      id: editingGiftId || makeId(),
-      personId: activePersonId,
-      name,
-      price,
-      status: GIFT_STATUSES[$('giftStatus').value]
-        ? $('giftStatus').value
-        : 'ordered',
-      url: $('giftUrl').value.trim(),
-      created: oldGift?.created || Date.now()
-    };
-
-    if (selectedGiftImage) {
-      gift.image = selectedGiftImage;
-    } else if (!oldGift?.image) {
-      gift.image = null;
-    }
-
-    await putItem('gifts',gift);
-
-    closeModal('giftBackdrop');
-    await render();
-
-    toast(editingGiftId
-      ? 'Julklappen är uppdaterad'
-      : 'Julklappen är sparad'
-    );
-
-  } catch(err) {
-    console.error(err);
-    toast('Kunde inte spara julklappen');
-  }
-});
-
-// Ta bort julklapp från redigeringsläget
-$('deleteGiftFromModal').addEventListener('click',async () => {
-  if (!editingGiftId) return;
-  await deleteGift(editingGiftId);
-});
-
-// Data export and restore
-function blobToDataUrl(blob) {
-  if (!blob) return Promise.resolve(null);
-  return new Promise((resolve,reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(reader.error || new Error('Kunde inte läsa en bild'));
-    reader.readAsDataURL(blob);
-  });
-}
-
-function dataUrlToBlob(dataUrl) {
-  if (!dataUrl) return null;
-  if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) throw new Error('Ogiltigt bildformat i backupen');
-  const parts = dataUrl.split(',');
-  const match = parts[0].match(/^data:([^;]+);base64$/);
-  if (!match) throw new Error('Ogiltig bilddata i backupen');
-  const binary = atob(parts[1]);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  return new Blob([bytes], { type:match[1] });
-}
-
-function downloadFile(blob,filename) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  link.style.display = 'none';
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url),30000);
-}
-
-function dateStamp() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-}
-
-async function exportBackup() {
-  const [people,gifts] = await Promise.all([getAll('people'),getAll('gifts')]);
-
-  const backup = {
-    format:'surmi-christmas-backup',
-    version:1,
-    exportedAt:new Date().toISOString(),
-    people:await Promise.all(people.map(async person => ({
-      ...person,
-      image:await blobToDataUrl(person.image)
-    }))),
-    gifts:await Promise.all(gifts.map(async gift => ({
-      ...gift,
-      status:GIFT_STATUSES[gift.status] ? gift.status : 'ordered',
-      image:await blobToDataUrl(gift.image)
-    })))
-  };
-
-  const blob = new Blob([JSON.stringify(backup)], { type:'application/json;charset=utf-8' });
-  downloadFile(blob,`surmi-christmas-backup-${dateStamp()}.json`);
-  toast(`Backup skapad (${people.length} personer, ${gifts.length} julklappar)`);
-}
-
-function restoreBackupData(people,gifts) {
-  return new Promise((resolve,reject) => {
-    const tx = db.transaction(['people','gifts'],'readwrite');
-    const peopleStore = tx.objectStore('people');
-    const giftsStore = tx.objectStore('gifts');
-
-    peopleStore.clear();
-    giftsStore.clear();
-
-    for (const person of people) peopleStore.put(person);
-
-    for (const gift of gifts) {
-      giftsStore.put({
-        ...gift,
-        status:GIFT_STATUSES[gift.status] ? gift.status : 'ordered'
-      });
-    }
-
-    tx.oncomplete = resolve;
-    tx.onerror = () => reject(tx.error || new Error('Kunde inte återställa backupen'));
-    tx.onabort = () => reject(tx.error || new Error('Återställningen avbröts'));
-  });
-}
-
-async function importBackup(file) {
-  const text = await file.text();
-  const backup = JSON.parse(text);
-
-  if (backup?.format !== 'surmi-christmas-backup' ||
-      backup?.version !== 1 ||
-      !Array.isArray(backup.people) ||
-      !Array.isArray(backup.gifts)) {
-    throw new Error('Filen känns inte igen som en SURMI Christmas-backup');
-  }
-
-  const people = backup.people.map(person => {
-    if (!person || typeof person.id !== 'string' || typeof person.name !== 'string') {
-      throw new Error('Backupen innehåller en ogiltig person');
-    }
-
-    return {
-      ...person,
-      image:dataUrlToBlob(person.image)
-    };
-  });
-
-  const personIds = new Set(people.map(person => person.id));
-
-  const gifts = backup.gifts.map(gift => {
-    if (!gift ||
-        typeof gift.id !== 'string' ||
-        typeof gift.personId !== 'string' ||
-        !personIds.has(gift.personId) ||
-        typeof gift.name !== 'string') {
-      throw new Error('Backupen innehåller en ogiltig julklapp eller personkoppling');
-    }
-
-    return {
-      ...gift,
-      status:GIFT_STATUSES[gift.status] ? gift.status : 'ordered',
-      image:dataUrlToBlob(gift.image)
-    };
-  });
-
-  if (!confirm(`Återställa backupen?
-
-${people.length} personer och ${gifts.length} julklappar kommer att läsas in.
-
-Nuvarande innehåll ersätts helt.`)) return;
-
-  await restoreBackupData(people,gifts);
-  await render();
-  toast('Backupen har återställts');
-}
-
-function csvCell(value) {
-  const text = String(value ?? '');
-  return `"${text.replace(/"/g,'""')}"`;
-}
-
-async function exportCsv() {
-  const [people,gifts] = await Promise.all([getAll('people'),getAll('gifts')]);
-
-  const peopleById = new Map(people.map(person => [person.id,person]));
-  const totals = new Map();
-
-  for (const gift of gifts) {
-    totals.set(
-      gift.personId,
-      (totals.get(gift.personId) || 0) + (Number(gift.price) || 0)
-    );
-  }
-
-  const rows = [[
-    'Person',
-    'Julklapp',
-    'Kostnad (kr)',
-    'Status',
-    'Produktlänk',
-    'Personens total (kr)'
-  ]];
-
-  for (const person of people) {
-    const personGifts = gifts.filter(gift => gift.personId === person.id);
-
-    if (!personGifts.length) {
-      rows.push([person.name,'','','','',totals.get(person.id) || 0]);
-    }
-
-    for (const gift of personGifts) {
-      const status = getGiftStatus(gift.status);
-
-      rows.push([
-        person.name,
-        gift.name,
-        Number(gift.price) || 0,
-        status.label,
-        gift.url || '',
-        totals.get(person.id) || 0
-      ]);
-    }
-  }
-
-  for (const gift of gifts.filter(gift => !peopleById.has(gift.personId))) {
-    rows.push([
-      '(Okänd person)',
-      gift.name,
-      Number(gift.price) || 0,
-      getGiftStatus(gift.status).label,
-      gift.url || '',
-      Number(gift.price) || 0
-    ]);
-  }
-
-  const csv = '\uFEFF' + rows.map(row => row.map(csvCell).join(';')).join('\r\n');
-
-  downloadFile(
-    new Blob([csv],{ type:'text/csv;charset=utf-8' }),
-    `surmi-christmas-${dateStamp()}.csv`
-  );
-
-  toast('CSV-filen har skapats');
-}
-
-$('exportBackupBtn').addEventListener('click',async () => {
-  try {
-    await exportBackup();
-  } catch(err) {
-    console.error(err);
-    toast('Kunde inte skapa backup');
-  }
-});
-
-$('importBackupBtn').addEventListener('click',() => $('importBackupFile').click());
-
-$('importBackupFile').addEventListener('change',async e => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-
-  try {
-    await importBackup(file);
-  } catch(err) {
-    console.error(err);
-    alert(err.message || 'Kunde inte läsa backupfilen');
-  } finally {
-    e.target.value = '';
-  }
-});
-
-$('exportCsvBtn').addEventListener('click',async () => {
-  try {
-    await exportCsv();
-  } catch(err) {
-    console.error(err);
-    toast('Kunde inte exportera CSV');
-  }
-});
-
-// Main add-person action
-$('addPersonMainBtn').addEventListener('click',() => openPersonModal());
-
-// Click actions
-$('people').addEventListener('click',async e => {
-  const button = e.target.closest('[data-action]');
-  if (!button) return;
-
-  const action = button.dataset.action;
-  const id = button.dataset.id;
-
-  if (action === 'add-person') {
-    openPersonModal();
-    return;
-  }
-
-  if (action === 'edit-person') {
-    const person = await getOne('people',id);
-    if (person) openPersonModal(person);
-    return;
-  }
-
-  if (action === 'delete-person') {
-    if (!confirm('Ta bort personen och alla tillhörande julklappar?')) return;
-
-    const gifts = await getAll('gifts');
-
-    for (const gift of gifts.filter(g => g.personId === id)) {
-      await deleteItem('gifts',gift.id);
-    }
-
-    await deleteItem('people',id);
-    await render();
-    toast('Personen är borttagen');
-    return;
-  }
-
-  if (action === 'add-gift') {
-    openGiftModal(id);
-    return;
-  }
-
-  if (action === 'edit-gift') {
-    const gift = await getOne('gifts',id);
-    if (gift) openGiftModal(gift.personId,gift);
-    return;
-  }
-
-  if (action === 'advance-status') {
-    await advanceGiftStatus(id);
-    return;
-  }
-});
-
-// Modal close buttons
-document.querySelectorAll('[data-close]').forEach(button => {
-  button.addEventListener('click',() => closeModal(button.dataset.close));
-});
-
-document.querySelectorAll('.backdrop').forEach(backdrop => {
-  backdrop.addEventListener('click',e => {
-    if (e.target === backdrop) closeModal(backdrop.id);
-  });
-});
-
-$('closePhoto').addEventListener('click',closeLargePhoto);
-
-$('photoViewer').addEventListener('click',e => {
-  if (e.target === $('photoViewer')) closeLargePhoto();
-});
-
-document.addEventListener('keydown',e => {
-  if (e.key === 'Escape') {
-    closeModal('personBackdrop');
-    closeModal('giftBackdrop');
-    closeLargePhoto();
-  }
-});
-
-$('helpBtn').addEventListener('click',() => {
-  alert(
-    'Christmas – SURMI\n\n' +
-    'Lägg till personer och samla deras julklappar på ett ställe.\n\n' +
-    'Du kan följa varje julklapps leveransstatus: Beställd, Att hämta eller Hemma. ' +
-    'Använd snabbknappen på julklappen för att gå vidare till nästa status.\n\n' +
-    'Information och bilder sparas lokalt i webbläsaren. ' +
-    'De synkas inte automatiskt mellan olika enheter.'
-  );
-});
-
-// Start
-(async function init() {
-  try {
-    await openDB();
-    await render();
-  } catch(err) {
-    console.error(err);
-    alert('Kunde inte starta Christmas. Kontrollera att webbläsaren tillåter lokal lagring.');
-  }
-})();
-</script>
+        async function render() { const people = await getAll('people'), gifts = await getAll('gifts'); people.sort((a, b) => (a.created || 0) - (b.created || 0)); const total = gifts.reduce((s, g) => s + (Number(g.price) || 0), 0); $('totalGifts').textContent = gifts.length; $('totalCost').innerHTML = `${money(total).replace(' kr', '')} <small>kr</small>`; $('personCount').textContent = `${people.length} ${people.length === 1 ? 'person' : 'personer'}`; const counts = { ordered: 0, pickup: 0, home: 0 }; gifts.forEach(g => counts[GIFT_STATUSES[g.status] ? g.status : 'ordered']++); $('countOrdered').textContent = counts.ordered; $('countPickup').textContent = counts.pickup; $('countHome').textContent = counts.home; const c = $('people'); c.innerHTML = ''; if (!people.length) { c.innerHTML = '<div class="empty-state"><div class="empty-icon">🎄</div><div class="empty-title">Dags att börja julklappshandeln?</div><div class="empty-text">Lägg till en person och börja samla julklapparna på ett ställe.</div></div>'; return } for (const p of people) { const pg = gifts.filter(g => g.personId === p.id).sort((a, b) => (a.created || 0) - (b.created || 0)), pt = pg.reduce((s, g) => s + (Number(g.price) || 0), 0), card = document.createElement('section'); card.className = 'person-card'; const photo = p.image ? `<img class="person-photo" src="${imageUrl(p.image)}" alt="">` : '<div class="person-placeholder">♟</div>'; card.innerHTML = `<div class="person-top">${photo}<div class="person-info"><div class="person-name">${escapeHTML(p.name)}</div><div class="person-meta">${pg.length} ${pg.length === 1 ? 'julklapp' : 'julklappar'}</div></div><div class="person-total"><div class="person-total-label">Totalt</div><div class="person-total-value">${money(pt)}</div></div><div class="person-menu"><button class="person-menu-toggle" type="button" data-action="toggle-person-menu" aria-expanded="false">…</button><div class="person-menu-panel"><button class="person-menu-item" data-action="edit-person" data-id="${p.id}">Redigera person</button><button class="person-menu-item danger" data-action="delete-person" data-id="${p.id}">Ta bort person</button></div></div></div><div class="gift-list"><div class="gift-items"></div><div class="add-gift-row"><button class="add-gift-btn" data-action="add-gift" data-id="${p.id}">+ Lägg till julklapp</button></div></div>`; const items = card.querySelector('.gift-items'); if (!pg.length) items.innerHTML = '<div class="empty-gifts">Inga julklappar tillagda ännu.</div>'; for (const g of pg) { const row = document.createElement('div'); row.className = 'gift-row'; const gp = g.image ? `<img class="gift-image" src="${imageUrl(g.image)}" alt="">` : '<div class="gift-placeholder">🎁</div>', link = safeUrl(g.url), lh = link ? `<a class="gift-link" href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer" title="Visa produkt">↗</a>` : '', ns = GIFT_STATUSES[g.status] ? g.status : 'ordered', st = getGiftStatus(ns); row.innerHTML = `${gp}<div class="gift-info"><div class="gift-title-group"><div class="gift-name">${escapeHTML(g.name)}</div>${lh}</div><div class="gift-price">${money(g.price)}</div></div><div class="gift-controls"><div class="gift-status-select-wrap ${st.className}"><select class="gift-status-select ${st.className}" data-status-gift-id="${g.id}" aria-label="Leveransstatus"><option value="ordered" ${ns === 'ordered' ? 'selected' : ''}>🛒 Beställd</option><option value="pickup" ${ns === 'pickup' ? 'selected' : ''}>📦 Att hämta</option><option value="home" ${ns === 'home' ? 'selected' : ''}>🏠 Hemma</option></select></div><button class="gift-action-btn" data-action="edit-gift" data-id="${g.id}"><span>✎</span><span>Editera</span></button></div>`; row.querySelector('.gift-image')?.addEventListener('click', e => showLargePhoto(e.currentTarget.src)); items.append(row) } card.querySelector('.person-photo')?.addEventListener('click', e => showLargePhoto(e.currentTarget.src)); c.append(card) } }
+        function showLargePhoto(src) { $('largePhoto').src = src; $('photoViewer').classList.add('open') } function closeLargePhoto() { $('photoViewer').classList.remove('open'); $('largePhoto').removeAttribute('src') }
+        $('personImage').addEventListener('change', e => { const f = e.target.files?.[0]; if (!f) return; if (!f.type.startsWith('image/')) return toast('Välj en bildfil'); selectedPersonImage = f; $('personPreview').src = URL.createObjectURL(f); $('personPreview').style.display = 'block' }); $('giftImage').addEventListener('change', e => { const f = e.target.files?.[0]; if (!f) return; if (!f.type.startsWith('image/')) return toast('Välj en bildfil'); selectedGiftImage = f; $('giftPreview').src = URL.createObjectURL(f); $('giftPreview').style.display = 'block' });
+        $('personForm').addEventListener('submit', async e => { e.preventDefault(); const name = $('personName').value.trim(); if (!name) return; try { const old = editingPersonId ? await getOne('people', editingPersonId) : null, p = { id: editingPersonId || makeId(), name, image: selectedPersonImage || old?.image || null, created: old?.created || Date.now() }, edit = !!editingPersonId; await putItem('people', p); closeModal('personBackdrop'); await render(); toast(edit ? 'Personen är uppdaterad' : 'Personen är sparad') } catch (err) { console.error(err); toast('Kunde inte spara personen') } });
+        $('giftForm').addEventListener('submit', async e => { e.preventDefault(); const name = $('giftName').value.trim(), price = Number($('giftPrice').value) || 0; if (!name) return; if (price < 0) return toast('Ange en giltig kostnad'); try { const old = editingGiftId ? await getOne('gifts', editingGiftId) : null, edit = !!editingGiftId, g = { ...(old || {}), id: editingGiftId || makeId(), personId: activePersonId, name, price, status: GIFT_STATUSES[$('giftStatus').value] ? $('giftStatus').value : 'ordered', url: $('giftUrl').value.trim(), created: old?.created || Date.now() }; if (selectedGiftImage) g.image = selectedGiftImage; else if (!old?.image) g.image = null; await putItem('gifts', g); closeModal('giftBackdrop'); await render(); toast(edit ? 'Julklappen är uppdaterad' : 'Julklappen är sparad') } catch (err) { console.error(err); toast('Kunde inte spara julklappen') } }); $('deleteGiftFromModal').addEventListener('click', () => deleteGift(editingGiftId));
+        function blobToDataUrl(blob) { if (!blob) return Promise.resolve(null); return new Promise((r, j) => { const x = new FileReader(); x.onload = () => r(x.result); x.onerror = () => j(x.error); x.readAsDataURL(blob) }) } function dataUrlToBlob(d) { if (!d) return null; const p = d.split(','), m = p[0].match(/^data:([^;]+);base64$/); if (!m) throw Error('Ogiltig bilddata i backupen'); const b = atob(p[1]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++)u[i] = b.charCodeAt(i); return new Blob([u], { type: m[1] }) } function downloadFile(blob, name) { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000) } function dateStamp() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
+        async function exportBackup() { const [people, gifts] = await Promise.all([getAll('people'), getAll('gifts')]), backup = { format: 'surmi-christmas-backup', version: 1, exportedAt: new Date().toISOString(), people: await Promise.all(people.map(async p => ({ ...p, image: await blobToDataUrl(p.image) }))), gifts: await Promise.all(gifts.map(async g => ({ ...g, status: GIFT_STATUSES[g.status] ? g.status : 'ordered', image: await blobToDataUrl(g.image) }))) }; downloadFile(new Blob([JSON.stringify(backup)], { type: 'application/json;charset=utf-8' }), `surmi-christmas-backup-${dateStamp()}.json`); toast('Backup skapad') }
+        function restoreBackupData(people, gifts) { return new Promise((r, j) => { const tx = db.transaction(['people', 'gifts'], 'readwrite'), ps = tx.objectStore('people'), gs = tx.objectStore('gifts'); ps.clear(); gs.clear(); people.forEach(p => ps.put(p)); gifts.forEach(g => gs.put({ ...g, status: GIFT_STATUSES[g.status] ? g.status : 'ordered' })); tx.oncomplete = r; tx.onerror = () => j(tx.error) }) } async function importBackup(file) { const b = JSON.parse(await file.text()); if (b?.format !== 'surmi-christmas-backup' || b?.version !== 1 || !Array.isArray(b.people) || !Array.isArray(b.gifts)) throw Error('Filen känns inte igen som en SURMI Christmas-backup'); const people = b.people.map(p => ({ ...p, image: dataUrlToBlob(p.image) })), ids = new Set(people.map(p => p.id)), gifts = b.gifts.map(g => { if (!ids.has(g.personId)) throw Error('Ogiltig personkoppling i backupen'); return { ...g, status: GIFT_STATUSES[g.status] ? g.status : 'ordered', image: dataUrlToBlob(g.image) } }); if (!confirm(`Återställa backupen?\n\n${people.length} personer och ${gifts.length} julklappar kommer att läsas in.\n\nNuvarande innehåll ersätts helt.`)) return; await restoreBackupData(people, gifts); await render(); toast('Backupen har återställts') }
+        function csvCell(v) { return `"${String(v ?? '').replace(/"/g, '""')}"` } async function exportCsv() { const [people, gifts] = await Promise.all([getAll('people'), getAll('gifts')]), rows = [['Person', 'Julklapp', 'Kostnad (kr)', 'Status', 'Produktlänk', 'Personens total (kr)']]; for (const p of people) { const pg = gifts.filter(g => g.personId === p.id), t = pg.reduce((s, g) => s + (Number(g.price) || 0), 0); if (!pg.length) rows.push([p.name, '', '', '', '', t]); for (const g of pg) rows.push([p.name, g.name, Number(g.price) || 0, getGiftStatus(g.status).label, g.url || '', t]) } const csv = '\uFEFF' + rows.map(r => r.map(csvCell).join(';')).join('\r\n'); downloadFile(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `surmi-christmas-${dateStamp()}.csv`); toast('CSV-filen har skapats') }
+        $('exportBackupBtn').addEventListener('click', () => exportBackup().catch(e => { console.error(e); toast('Kunde inte skapa backup') })); $('importBackupBtn').addEventListener('click', () => $('importBackupFile').click()); $('importBackupFile').addEventListener('change', async e => { const f = e.target.files?.[0]; if (!f) return; try { await importBackup(f) } catch (err) { alert(err.message || 'Kunde inte läsa backupfilen') } finally { e.target.value = '' } }); $('exportCsvBtn').addEventListener('click', () => exportCsv().catch(e => { console.error(e); toast('Kunde inte exportera CSV') })); $('addPersonMainBtn').addEventListener('click', () => openPersonModal());
+        $('people').addEventListener('click', async e => { const b = e.target.closest('[data-action]'); if (!b) return; const a = b.dataset.action, id = b.dataset.id; if (a === 'toggle-person-menu') { const m = b.closest('.person-menu'), open = m.classList.contains('open'); closePersonMenus(); if (!open) { m.classList.add('open'); b.setAttribute('aria-expanded', 'true') } return } if (a === 'edit-person') { const p = await getOne('people', id); if (p) openPersonModal(p); return } if (a === 'delete-person') { if (!confirm('Ta bort personen och alla tillhörande julklappar?')) return; const g = await getAll('gifts'); for (const x of g.filter(x => x.personId === id)) await deleteItem('gifts', x.id); await deleteItem('people', id); await render(); toast('Personen är borttagen'); return } if (a === 'add-gift') { openGiftModal(id); return } if (a === 'edit-gift') { const g = await getOne('gifts', id); if (g) openGiftModal(g.personId, g) } }); $('people').addEventListener('change', async e => { const s = e.target.closest('[data-status-gift-id]'); if (s) await updateGiftStatus(s.dataset.statusGiftId, s.value) }); document.addEventListener('click', e => { if (!e.target.closest('.person-menu')) closePersonMenus() }); document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close))); document.querySelectorAll('.backdrop').forEach(b => b.addEventListener('click', e => { if (e.target === b) closeModal(b.id) })); $('closePhoto').addEventListener('click', closeLargePhoto); $('photoViewer').addEventListener('click', e => { if (e.target === $('photoViewer')) closeLargePhoto() }); document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePersonMenus(); closeModal('personBackdrop'); closeModal('giftBackdrop'); closeLargePhoto() } }); $('helpBtn').addEventListener('click', () => alert('Christmas - SURMI\n\nÄndra leveransstatus direkt på julklappen genom att välja Beställd, Att hämta eller Hemma.\n\nAnvänd Editera för att ändra julklappen.\n\nInformation och bilder sparas lokalt i webbläsaren.'));
+        (async function init() { try { await openDB(); await render() } catch (e) { console.error(e); alert('Kunde inte starta Christmas. Kontrollera att webbläsaren tillåter lokal lagring.') } })();
+    </script>
 </body>
+
 </html>
