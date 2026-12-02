@@ -469,9 +469,10 @@
         }
 
         .gift-info {
-            grid-column: 2;
-            min-width: 0
-        }
+    grid-column: 2;
+    min-width: 0;
+    align-self: start
+}
 
         .gift-title-group {
             display: flex;
@@ -507,15 +508,32 @@
             font-size: 12px;
             font-weight: 800
         }
+        .gift-edit-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 5px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1.2
+}
+
+.gift-edit-inline:hover {
+    color: var(--green)
+}
 
         .gift-controls {
-            grid-column: 3;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 8px
-        }
+    grid-column: 3;
+    align-self: start;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end
+}
+
 
         .gift-status-select-wrap {
             position: relative;
@@ -885,6 +903,7 @@
             .data-tools-actions {
                 flex-direction: column
             }
+         
 
             .data-tools-actions button {
                 width: 100%
@@ -1188,7 +1207,39 @@
         toast('Kunde inte uppdatera status');
     }
 }
-        async function render() { const people = await getAll('people'), gifts = await getAll('gifts'); people.sort((a, b) => (a.created || 0) - (b.created || 0)); const total = gifts.reduce((s, g) => s + (Number(g.price) || 0), 0); $('totalGifts').textContent = gifts.length; $('totalCost').innerHTML = `${money(total).replace(' kr', '')} <small>kr</small>`; $('personCount').textContent = `${people.length} ${people.length === 1 ? 'person' : 'personer'}`; const counts = { ordered: 0, pickup: 0, home: 0 }; gifts.forEach(g => counts[GIFT_STATUSES[g.status] ? g.status : 'ordered']++); $('countOrdered').textContent = counts.ordered; $('countPickup').textContent = counts.pickup; $('countHome').textContent = counts.home; const c = $('people'); c.innerHTML = ''; if (!people.length) { c.innerHTML = '<div class="empty-state"><div class="empty-icon">🎄</div><div class="empty-title">Dags att börja julklappshandeln?</div><div class="empty-text">Lägg till en person och börja samla julklapparna på ett ställe.</div></div>'; return } for (const p of people) { const pg = gifts.filter(g => g.personId === p.id).sort((a, b) => (a.created || 0) - (b.created || 0)), pt = pg.reduce((s, g) => s + (Number(g.price) || 0), 0), card = document.createElement('section'); card.className = 'person-card'; const photo = p.image ? `<img class="person-photo" src="${imageUrl(p.image)}" alt="">` : '<div class="person-placeholder">♟</div>'; card.innerHTML = `<div class="person-top">${photo}<div class="person-info"><div class="person-name">${escapeHTML(p.name)}</div><div class="person-meta">${pg.length} ${pg.length === 1 ? 'julklapp' : 'julklappar'}</div></div><div class="person-total"><div class="person-total-label">Totalt</div><div class="person-total-value">${money(pt)}</div></div><div class="person-menu"><button class="person-menu-toggle" type="button" data-action="toggle-person-menu" aria-expanded="false">…</button><div class="person-menu-panel"><button class="person-menu-item" data-action="edit-person" data-id="${p.id}">Redigera person</button><button class="person-menu-item danger" data-action="delete-person" data-id="${p.id}">Ta bort person</button></div></div></div><div class="gift-list"><div class="gift-items"></div><div class="add-gift-row"><button class="add-gift-btn" data-action="add-gift" data-id="${p.id}">+ Lägg till julklapp</button></div></div>`; const items = card.querySelector('.gift-items'); if (!pg.length) items.innerHTML = '<div class="empty-gifts">Inga julklappar tillagda ännu.</div>'; for (const g of pg) { const row = document.createElement('div'); row.className = 'gift-row'; const gp = g.image ? `<img class="gift-image" src="${imageUrl(g.image)}" alt="">` : '<div class="gift-placeholder">🎁</div>', link = safeUrl(g.url), lh = link ? `<a class="gift-link" href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer" title="Visa produkt">↗</a>` : '', ns = GIFT_STATUSES[g.status] ? g.status : 'ordered', st = getGiftStatus(ns); row.innerHTML = `${gp}<div class="gift-info"><div class="gift-title-group"><div class="gift-name">${escapeHTML(g.name)}</div>${lh}</div><div class="gift-price">${money(g.price)}</div></div><div class="gift-controls"><div class="gift-status-select-wrap ${st.className}"><select class="gift-status-select ${st.className}" data-status-gift-id="${g.id}" aria-label="Leveransstatus"><option value="ordered" ${ns === 'ordered' ? 'selected' : ''}>🛒 Beställd</option><option value="pickup" ${ns === 'pickup' ? 'selected' : ''}>📦 Att hämta</option><option value="home" ${ns === 'home' ? 'selected' : ''}>🏠 Hemma</option></select></div><button class="gift-action-btn" data-action="edit-gift" data-id="${g.id}"><span>✎</span><span>Editera</span></button></div>`; row.querySelector('.gift-image')?.addEventListener('click', e => showLargePhoto(e.currentTarget.src)); items.append(row) } card.querySelector('.person-photo')?.addEventListener('click', e => showLargePhoto(e.currentTarget.src)); c.append(card) } }
+        async function render() { const people = await getAll('people'), gifts = await getAll('gifts'); people.sort((a, b) => (a.created || 0) - (b.created || 0)); const total = gifts.reduce((s, g) => s + (Number(g.price) || 0), 0); $('totalGifts').textContent = gifts.length; $('totalCost').innerHTML = `${money(total).replace(' kr', '')} <small>kr</small>`; $('personCount').textContent = `${people.length} ${people.length === 1 ? 'person' : 'personer'}`; const counts = { ordered: 0, pickup: 0, home: 0 }; gifts.forEach(g => counts[GIFT_STATUSES[g.status] ? g.status : 'ordered']++); $('countOrdered').textContent = counts.ordered; $('countPickup').textContent = counts.pickup; $('countHome').textContent = counts.home; const c = $('people'); c.innerHTML = ''; if (!people.length) { c.innerHTML = '<div class="empty-state"><div class="empty-icon">🎄</div><div class="empty-title">Dags att börja julklappshandeln?</div><div class="empty-text">Lägg till en person och börja samla julklapparna på ett ställe.</div></div>'; return } for (const p of people) { const pg = gifts.filter(g => g.personId === p.id).sort((a, b) => (a.created || 0) - (b.created || 0)), pt = pg.reduce((s, g) => s + (Number(g.price) || 0), 0), card = document.createElement('section'); card.className = 'person-card'; const photo = p.image ? `<img class="person-photo" src="${imageUrl(p.image)}" alt="">` : '<div class="person-placeholder">♟</div>'; card.innerHTML = `<div class="person-top">${photo}<div class="person-info"><div class="person-name">${escapeHTML(p.name)}</div><div class="person-meta">${pg.length} ${pg.length === 1 ? 'julklapp' : 'julklappar'}</div></div><div class="person-total"><div class="person-total-label">Totalt</div><div class="person-total-value">${money(pt)}</div></div><div class="person-menu"><button class="person-menu-toggle" type="button" data-action="toggle-person-menu" aria-expanded="false">…</button><div class="person-menu-panel"><button class="person-menu-item" data-action="edit-person" data-id="${p.id}">Redigera person</button><button class="person-menu-item danger" data-action="delete-person" data-id="${p.id}">Ta bort person</button></div></div></div><div class="gift-list"><div class="gift-items"></div><div class="add-gift-row"><button class="add-gift-btn" data-action="add-gift" data-id="${p.id}">+ Lägg till julklapp</button></div></div>`; const items = card.querySelector('.gift-items'); if (!pg.length) items.innerHTML = '<div class="empty-gifts">Inga julklappar tillagda ännu.</div>'; for (const g of pg) { const row = document.createElement('div'); row.className = 'gift-row'; const gp = g.image ? `<img class="gift-image" src="${imageUrl(g.image)}" alt="">` : '<div class="gift-placeholder">🎁</div>', link = safeUrl(g.url), lh = link ? `<a class="gift-link" href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer" title="Visa produkt">↗</a>` : '', ns = GIFT_STATUSES[g.status] ? g.status : 'ordered', st = getGiftStatus(ns); row.innerHTML = `${gp}
+        <div class="gift-info">
+    <div class="gift-title-group">
+        <div class="gift-name">${escapeHTML(g.name)}</div>
+        ${lh}
+    </div>
+
+    <div class="gift-price">${money(g.price)}</div>
+
+    <button
+    class="gift-edit-inline"
+    data-action="edit-gift"
+    data-id="${g.id}"
+    aria-label="Ändra ${escapeHTML(g.name)}"
+    title="Ändra">
+    <span>✎</span>
+    <span>Ändra</span>
+</button>
+</div>
+
+<div class="gift-controls">
+    <div class="gift-status-select-wrap ${st.className}">
+        <select
+            class="gift-status-select ${st.className}"
+            data-status-gift-id="${g.id}"
+            aria-label="Leveransstatus">
+            <option value="ordered" ${ns === 'ordered' ? 'selected' : ''}>🛒 Beställd</option>
+            <option value="pickup" ${ns === 'pickup' ? 'selected' : ''}>📦 Att hämta</option>
+            <option value="home" ${ns === 'home' ? 'selected' : ''}>🏠 Hemma</option>
+        </select>
+    </div>
+</div>
+`; row.querySelector('.gift-image')?.addEventListener('click', e => showLargePhoto(e.currentTarget.src)); items.append(row) } card.querySelector('.person-photo')?.addEventListener('click', e => showLargePhoto(e.currentTarget.src)); c.append(card) } }
         function showLargePhoto(src) { $('largePhoto').src = src; $('photoViewer').classList.add('open') } function closeLargePhoto() { $('photoViewer').classList.remove('open'); $('largePhoto').removeAttribute('src') }
         $('personImage').addEventListener('change', e => { const f = e.target.files?.[0]; if (!f) return; if (!f.type.startsWith('image/')) return toast('Välj en bildfil'); selectedPersonImage = f; $('personPreview').src = URL.createObjectURL(f); $('personPreview').style.display = 'block' }); $('giftImage').addEventListener('change', e => { const f = e.target.files?.[0]; if (!f) return; if (!f.type.startsWith('image/')) return toast('Välj en bildfil'); selectedGiftImage = f; $('giftPreview').src = URL.createObjectURL(f); $('giftPreview').style.display = 'block' });
         $('personForm').addEventListener('submit', async e => { e.preventDefault(); const name = $('personName').value.trim(); if (!name) return; try { const old = editingPersonId ? await getOne('people', editingPersonId) : null, p = { id: editingPersonId || makeId(), name, image: selectedPersonImage || old?.image || null, created: old?.created || Date.now() }, edit = !!editingPersonId; await putItem('people', p); closeModal('personBackdrop'); await render(); toast(edit ? 'Personen är uppdaterad' : 'Personen är sparad') } catch (err) { console.error(err); toast('Kunde inte spara personen') } });
