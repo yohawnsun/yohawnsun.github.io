@@ -494,11 +494,14 @@ input[type=file] {display:none}
 
 <div id="app" class="hidden">
   <header>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="icon-btn" onclick="returnToDoor()" aria-label="Tillbaka till nissedörren">🚪</button>
     <div class="brand">Nisse flyttar in
       <small>EN LITEN DOS JULMAGI</small>
     </div>
-    <button class="icon-btn" onclick="openSettings()" aria-label="Inställningar">···</button>
-  </header>
+  </div>
+  <button class="icon-btn" onclick="openSettings()" aria-label="Inställningar">···</button>
+</header>
 
   <main>
     <div class="greeting">
@@ -876,6 +879,13 @@ function shareBus() {
   } else toast("Dela stöds inte i denna webbläsare");
 }
 
+function returnToDoor() {
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("intro").classList.remove("hidden");
+  document.getElementById("door").classList.remove("open");
+}
+
+  
 function openSettings() {
   document.getElementById("panelTitle").textContent="Inställningar";
   renderSettings();
