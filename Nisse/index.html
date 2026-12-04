@@ -1,0 +1,1082 @@
+
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183c32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nisse">
+<title>Nisse flyttar in</title>
+
+<style>
+:root {
+  --green:#183c32;
+  --green2:#285746;
+  --red:#a83e38;
+  --gold:#e4bd70;
+  --cream:#fff8e9;
+  --paper:#f5eddd;
+  --ink:#28362e;
+  --muted:#8b897d;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--green);
+  color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;
+  min-height:100vh;
+}
+button,input {font:inherit}
+button {cursor:pointer}
+#app {min-height:100vh}
+.screen {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+.hidden {display:none!important}
+
+/* INTRO */
+#intro {
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:
+    radial-gradient(ellipse at 50% 65%,#42644c 0%,#183c32 55%,#102b24 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  color:var(--cream);
+  text-align:center;
+  overflow:hidden;
+}
+.snow {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.6;
+  background-image:
+    radial-gradient(2px 2px at 20% 20%,white 50%,transparent),
+    radial-gradient(2px 2px at 70% 40%,white 50%,transparent),
+    radial-gradient(3px 3px at 40% 75%,white 50%,transparent),
+    radial-gradient(2px 2px at 85% 85%,white 50%,transparent);
+  background-size:150px 150px;
+  animation:snowfall 12s linear infinite;
+}
+@keyframes snowfall {
+  from {transform:translateY(-30px)}
+  to {transform:translateY(120px)}
+}
+.intro-title {
+  font-size:clamp(34px,9vw,54px);
+  margin:0 0 8px;
+  color:#f8e9c7;
+  font-weight:normal;
+}
+.intro-sub {color:#d7c9a7;font-size:15px}
+.door-wrap {
+  margin:35px auto 28px;
+  width:190px;
+  height:280px;
+  perspective:900px;
+  position:relative;
+}
+.door-frame {
+  position:absolute;
+  inset:0;
+  border:9px solid #79502f;
+  border-bottom:0;
+  border-radius:100px 100px 0 0;
+  background:#e9bd73;
+  box-shadow:0 0 45px #f4c77c66,0 0 100px #f4c77c22;
+  overflow:hidden;
+}
+.door {
+  position:absolute;
+  inset:0;
+  transform-origin:left;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 42px,#ffffff0b 43px 45px),
+    linear-gradient(90deg,#813c2d,#a84c36 50%,#803a2c);
+  border:4px solid #d5a35b;
+  border-radius:90px 90px 0 0;
+  transition:transform 1.3s cubic-bezier(.6,0,.2,1);
+  z-index:2;
+}
+.door.open {transform:rotateY(-105deg)}
+.door-knob {
+  position:absolute;
+  right:17px;
+  top:55%;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 8px #fce1a1;
+}
+.door-window {
+  position:absolute;
+  top:40px;
+  left:50%;
+  transform:translateX(-50%);
+  width:65px;
+  height:75px;
+  border:5px solid #d9a85d;
+  border-radius:40px 40px 5px 5px;
+  background:#f7d99a;
+  box-shadow:0 0 30px #fff0b8;
+}
+.door-stars {font-size:23px;margin-top:8px}
+.intro-button {
+  background:var(--gold);
+  color:#302b20;
+  border:0;
+  border-radius:50px;
+  padding:16px 30px;
+  font-size:17px;
+  font-weight:bold;
+  box-shadow:0 5px 20px #0003;
+}
+.intro-button:active {transform:scale(.97)}
+
+/* MAIN APP */
+header {
+  background:var(--green);
+  color:var(--cream);
+  padding:calc(16px + env(safe-area-inset-top)) 20px 17px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand {
+  font-size:20px;
+  letter-spacing:.5px;
+}
+.brand small {
+  display:block;
+  color:var(--gold);
+  font:10px Arial,sans-serif;
+  letter-spacing:2px;
+  margin-top:3px;
+}
+.icon-btn {
+  border:1px solid #ffffff35;
+  background:#ffffff0b;
+  color:white;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  font-size:22px;
+}
+main {
+  flex:1;
+  background:var(--paper);
+  border-radius:25px 25px 0 0;
+  padding:23px 18px 35px;
+  max-width:650px;
+  width:100%;
+  margin:0 auto;
+}
+.greeting {
+  text-align:center;
+  margin:4px 0 20px;
+}
+.greeting h1 {
+  font-weight:normal;
+  font-size:29px;
+  margin:0 0 7px;
+  color:var(--green);
+}
+.greeting p {
+  margin:0;
+  color:var(--muted);
+  font-size:14px;
+}
+.mode-label {
+  display:inline-block;
+  background:#e4dfcd;
+  color:#526052;
+  border-radius:20px;
+  padding:7px 13px;
+  font:11px Arial,sans-serif;
+  margin-top:13px;
+}
+.card {
+  background:#fffdf7;
+  border-radius:22px;
+  padding:23px 20px;
+  box-shadow:0 8px 25px #3c33200d;
+  border:1px solid #e8dfcd;
+}
+.card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font:11px Arial,sans-serif;
+  color:#99917f;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.card-emoji {
+  font-size:52px;
+  text-align:center;
+  margin:23px 0 12px;
+}
+.bus-title {
+  font-size:27px;
+  text-align:center;
+  line-height:1.2;
+  color:var(--green);
+  margin:0 0 12px;
+  font-weight:normal;
+}
+.bus-desc {
+  text-align:center;
+  font-size:16px;
+  line-height:1.55;
+  color:#696b5d;
+  margin:0 0 22px;
+}
+.info-row {
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.info-pill {
+  border-radius:20px;
+  background:#f0ecdf;
+  padding:7px 12px;
+  font:12px Arial,sans-serif;
+  color:#696b5d;
+}
+.instruction {
+  background:#f6f1e5;
+  border-radius:14px;
+  padding:16px;
+  line-height:1.55;
+  font-size:15px;
+}
+.instruction strong {
+  display:block;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:var(--green);
+  margin-bottom:7px;
+}
+.materials {
+  margin-top:12px;
+  font-size:13px;
+  color:#777463;
+  line-height:1.6;
+}
+.actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:17px;
+}
+.primary {
+  grid-column:1/-1;
+  border:0;
+  background:var(--red);
+  color:white;
+  padding:17px;
+  border-radius:14px;
+  font-weight:bold;
+  font-size:16px;
+}
+.secondary {
+  border:1px solid #ddd4c0;
+  color:var(--green);
+  background:transparent;
+  padding:12px;
+  border-radius:12px;
+  font-size:14px;
+}
+.primary:active,.secondary:active {transform:scale(.98)}
+.bottom-nav {
+  display:flex;
+  gap:8px;
+  margin-top:22px;
+}
+.nav-btn {
+  flex:1;
+  background:transparent;
+  border:0;
+  color:#777568;
+  padding:12px 4px;
+  font-size:12px;
+  border-radius:12px;
+}
+.nav-btn.active {
+  background:#e9e3d3;
+  color:var(--green);
+}
+.nav-btn span {
+  display:block;
+  font-size:19px;
+  margin-bottom:5px;
+}
+footer {
+  text-align:center;
+  padding:15px;
+  color:#d5c6a5;
+  background:var(--green);
+  font:10px Arial,sans-serif;
+  letter-spacing:1px;
+}
+
+/* PANELS */
+.panel {
+  position:fixed;
+  inset:0;
+  z-index:30;
+  background:#0008;
+  display:flex;
+  justify-content:flex-end;
+}
+.panel-content {
+  background:var(--paper);
+  width:min(100%,440px);
+  height:100%;
+  overflow:auto;
+  padding:25px 21px calc(25px + env(safe-area-inset-bottom));
+  animation:slide .25s ease;
+}
+@keyframes slide {from{transform:translateX(100%)}to{transform:translateX(0)}}
+.panel-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:24px;
+}
+.panel-head h2 {
+  font-weight:normal;
+  color:var(--green);
+  font-size:26px;
+  margin:0;
+}
+.close {
+  background:#e7dfce;
+  border:0;
+  border-radius:50%;
+  width:38px;
+  height:38px;
+  font-size:20px;
+}
+.setting-group {
+  border-bottom:1px solid #e0d8c6;
+  padding:16px 0;
+}
+.setting-group h3 {
+  font-size:16px;
+  font-weight:normal;
+  color:var(--green);
+  margin:0 0 8px;
+}
+.setting-group p {
+  font:13px Arial,sans-serif;
+  line-height:1.5;
+  color:#777568;
+}
+.choice {
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+}
+.choice button {
+  flex:1;
+  padding:12px 8px;
+  border:1px solid #d7cebb;
+  background:transparent;
+  border-radius:12px;
+  color:var(--ink);
+  font-size:13px;
+}
+.choice button.selected {
+  background:var(--green);
+  color:white;
+  border-color:var(--green);
+}
+.setting-action {
+  width:100%;
+  border:1px solid #d7cebb;
+  border-radius:12px;
+  background:#fffaf0;
+  padding:14px;
+  margin:7px 0;
+  text-align:left;
+  color:var(--green);
+  font-size:14px;
+}
+.setting-action small {
+  display:block;
+  color:#99917f;
+  font-size:11px;
+  margin-top:4px;
+}
+input[type=file] {display:none}
+.list-item {
+  background:#fffdf7;
+  border:1px solid #e7decb;
+  border-radius:13px;
+  padding:14px;
+  margin-bottom:9px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+.list-item strong {color:var(--green);font-weight:normal}
+.list-item small {display:block;color:#888;font:11px Arial,sans-serif;margin-top:5px}
+.list-item button {
+  border:0;
+  background:transparent;
+  font-size:20px;
+  color:var(--red);
+}
+.empty {
+  color:#888;
+  text-align:center;
+  padding:35px 10px;
+  line-height:1.6;
+}
+.toast {
+  position:fixed;
+  z-index:50;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#263e32;
+  color:white;
+  border-radius:30px;
+  padding:12px 20px;
+  font:13px Arial,sans-serif;
+  box-shadow:0 5px 20px #0003;
+  white-space:nowrap;
+}
+@media(min-width:700px) {
+  body {background:#102b24}
+  #app {max-width:650px;margin:auto;box-shadow:0 0 50px #0003}
+}
+</style>
+</head>
+
+<body>
+<div id="intro">
+  <div class="snow"></div>
+  <div style="position:relative;z-index:1">
+    <div style="font-size:12px;letter-spacing:4px;color:#e4bd70">EN LITEN JULSAGA</div>
+    <h1 class="intro-title">Nisse flyttar in</h1>
+    <div class="intro-sub">Någon har lämnat små fotspår...</div>
+    <div class="door-wrap">
+      <div class="door-frame">
+        <div class="door-window"></div>
+        <div class="door-stars">✦ ✧ ✦</div>
+      </div>
+      <div class="door" id="door">
+        <div class="door-window"></div>
+        <div class="door-knob"></div>
+      </div>
+    </div>
+    <button class="intro-button" onclick="enterApp()">Öppna dörren ✨</button>
+    <p style="font-size:12px;color:#c5b99d;margin-top:22px">Vem vet vad Nisse har hittat på?</p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <div class="brand">Nisse flyttar in
+      <small>EN LITEN DOS JULMAGI</small>
+    </div>
+    <button class="icon-btn" onclick="openSettings()" aria-label="Inställningar">···</button>
+  </header>
+
+  <main>
+    <div class="greeting">
+      <h1 id="greeting">God morgon!</h1>
+      <p>Nisse har något på gång...</p>
+      <div class="mode-label" id="modeLabel">✨ Osynlig Nisse</div>
+    </div>
+
+    <section class="card" id="busCard">
+      <div class="card-top">
+        <span id="categoryLabel">DAGENS BUS</span>
+        <span id="busNumber">#001</span>
+      </div>
+      <div class="card-emoji" id="busEmoji">🎄</div>
+      <h2 class="bus-title" id="busTitle">Vad har Nisse hittat på?</h2>
+      <p class="bus-desc" id="busDesc">Tryck på knappen och låt Nisse överraska dig.</p>
+      <div class="info-row">
+        <span class="info-pill" id="difficulty">Enkel</span>
+        <span class="info-pill" id="time">⏱ 5 min</span>
+      </div>
+      <div class="instruction">
+        <strong>Så gör du</strong>
+        <div id="instructions">Här kommer instruktionerna.</div>
+      </div>
+      <div class="materials" id="materials"></div>
+      <div class="actions">
+        <button class="primary" onclick="randomBus()">✨ Hitta på ett bus!</button>
+        <button class="secondary" onclick="toggleFavorite()" id="favoriteBtn">♡ Favorit</button>
+        <button class="secondary" onclick="shareBus()">↗ Dela bus</button>
+      </div>
+    </section>
+
+    <div class="bottom-nav">
+      <button class="nav-btn active" onclick="showHome()"><span>🏠</span>Hem</button>
+      <button class="nav-btn" onclick="showFavorites()"><span>♡</span>Favoriter</button>
+      <button class="nav-btn" onclick="showHistory()"><span>📜</span>Historik</button>
+    </div>
+  </main>
+  <footer>GJORD MED LITE JULMAGI · SURMI.SE</footer>
+</div>
+
+<div id="panel" class="panel hidden" onclick="if(event.target===this)closePanel()">
+  <div class="panel-content">
+    <div class="panel-head">
+      <h2 id="panelTitle">Inställningar</h2>
+      <button class="close" onclick="closePanel()">×</button>
+    </div>
+    <div id="panelBody"></div>
+  </div>
+</div>
+
+<script>
+/*
+  BUSFORMAT:
+  titel|beskrivning|instruktioner
+
+  Importera fler bus via JSON.
+  Varje bus ska ha:
+  id, title, description, instructions,
+  difficulty, time, materials
+*/
+
+const rawInvisible = `
+Skorna har rymt|Familjens skor har plötsligt organiserat sig.|Ställ alla skor i en lång kö genom hallen, gärna med de minsta först.
+Frukost på villovägar|Frukosten har hamnat på ett oväntat ställe.|Duka fram frukostbestick och tallrikar på en ovanlig men säker plats.
+Toalettpapperstornet|Nisse har byggt ett imponerande torn.|Stapla några toarullar till ett litet torn och lämna en hälsning.
+Gosedjursmöte|Alla gosedjur verkar ha haft ett viktigt möte.|Samla gosedjuren runt ett bord med en liten lapp: "Vi måste prata".
+Mjölken har fått kläder|Mjölkpaketet har klätt upp sig.|Rita en liten halsduk eller tomteluva på ett löst pappersband runt paketet.
+Bestick på semester|Besticken har tagit ledigt från kökslådan.|Lägg besticken på en handduk i soffan med en liten semesterhälsning.
+En mystisk väg|Något har lämnat en väg genom hemmet.|Gör en stig av pappersstjärnor som leder till en liten överraskning.
+Spegelhälsning|Nisse har lämnat ett meddelande på spegeln.|Skriv ett glatt meddelande med en avtorkningsbar whiteboardpenna.
+Tofflor i formation|Tofflorna har börjat marschera.|Ställ alla tofflor i en prydlig formation på golvet.
+Banan med ansikte|Frukten har fått nya personligheter.|Rita roliga ansikten på bananskal med en penna.
+Papperssnö i hallen|Det har snöat inomhus.|Klipp ut några stora snöflingor av papper och placera dem i hallen.
+Kylskåpets hemlighet|Något oväntat gömmer sig i kylskåpet.|Placera en liten lapp på en hylla där det står "Kallt här inne!"
+Klädnypornas invasion|Klädnyporna har spridit sig.|Placera klädnypor på några ofarliga saker och lämna en ledtråd.
+Tandborstarnas parad|Tandborstarna har ställt upp sig.|Ställ tandborstarna på rad i sina muggar.
+Bokstapeln|Böckerna har byggt ett eget hus.|Stapla några böcker som ett litet hus med en pappersdörr.
+Kuddfest|Kuddarna har haft fest i vardagsrummet.|Samla soffkuddarna i en hög och lägg en festinbjudan bredvid.
+Strumpornas tvättmöte|Strumporna har samlats för att diskutera tvätten.|Lägg rena strumpor i en cirkel med en liten mötesagenda.
+Frukt på rad|Frukten har ställt upp sig för fotografering.|Ställ frukterna i storleksordning på köksbordet.
+Omvänd värld|Något i hemmet har hamnat upp och ner.|Vänd några lätta prydnadssaker upp och ner där det är säkert.
+En stol för liten|En stol har fått en märklig plats.|Placera en liten pall framför en vanlig stol med en lapp om VIP-plats.
+Pappersflygplanspost|Nisse har skickat ett meddelande med flygpost.|Vik ett pappersflygplan med en liten hälsning inuti.
+Kylskåpskonsert|Köket verkar ha fått ett eget band.|Placera några träslevar och kastruller som ett litet instrumentband.
+En sko i taget|Skorna har tappat bort sina kompisar.|Placera ett par skor på olika platser med en ledtråd mellan dem.
+Leksakernas picknick|Leksakerna har ordnat picknick.|Lägg en liten servett på golvet och placera leksaker runt den.
+En mystisk cirkel|Någon har ritat en hemlig symbol.|Gör en cirkel av papperstjärnor på golvet.
+Köksrulleorm|Hushållspappret har blivit en lång orm.|Rulla ut en kort bit hushållspapper som en slingrande orm.
+Fruktskålens nya ordning|Frukten har bytt platser.|Ordna frukterna i ett roligt mönster eller efter färg.
+Fjärrkontrollen på rymmen|Fjärrkontrollen har gömt sig.|Lägg fjärrkontrollen på ett oväntat men synligt ställe med en ledtråd.
+Stjärnor i taket|Det har flyttat in stjärnor.|Fäst pappersstjärnor på en vägg eller i taket med skonsam tejp.
+En ovanlig dukning|Nisse har dukat lite annorlunda.|Duka med tallrikarna i en spiral eller med besticken på fel sida.
+Gosedjurens biosalong|Gosedjuren ska se film.|Placera gosedjuren framför en avstängd skärm med små pappersbiljetter.
+Morgonens gåta|Nisse har lämnat en klurig fråga.|Skriv en enkel gåta på en lapp och lägg den vid frukosten.
+Paket i paket|En liten sak har fått flera lager.|Lägg en liten överraskning i flera lager av papper.
+Strumpa som mössa|Något har fått en ny huvudbonad.|Sätt en ren liten strumpa över en mjuk leksak.
+Skedar i glas|Skedarna har flyttat in i glasen.|Ställ några skedar i dricksglas på köksbordet.
+En ny väg till sängen|Nisse har byggt en väg.|Lägg ut pappersfotspår som leder till sängen.
+Pennornas klassfoto|Pennorna har ordnat fotografering.|Ställ pennor på rad och rita små ansikten på lösa papperslappar.
+Kuddarnas berg|Kuddarna har byggt ett berg.|Stapla kuddar till ett litet berg på golvet.
+Leksakståg|Leksakerna har bildat ett tåg.|Ställ leksaker i en lång rad som ett tåg.
+Hemlig färgordning|Nisse har sorterat hemmet.|Ordna några böcker eller leksaker efter färg.
+En liten skattkarta|Nisse har ritat en karta.|Rita en enkel karta som leder till en liten överraskning.
+Pappersmustascher|Föremålen har fått mustascher.|Klipp små mustascher i papper och placera dem framför några familjefoton utan att skada dem.
+Vantar på rad|Vantarna har ställt upp sig.|Placera vantarna på rad från minst till störst.
+Köksstolarnas möte|Stolarna har flyttat ihop.|Ställ köksstolarna i en ring med en liten lapp i mitten.
+En hemlig dörr|Nisse har hittat en ny dörr.|Rita en liten dörr på ett papper och sätt den på en vägg.
+Glasens pyramider|Glasen har byggt ett torn.|Bygg en liten pyramid av plastmuggar på ett säkert underlag.
+En dag utan färg|Nisse har sorterat efter färg.|Samla några röda saker på ett bord och lämna en färgutmaning.
+Tandkrämens meddelande|Badrummet har fått en hälsning.|Placera en lapp bredvid tandkrämen med texten "Glöm inte leendet!"
+Leksakernas bibliotek|Leksakerna vill läsa.|Placera några böcker framför gosedjur som en liten läsecirkel.
+Klädernas parad|Kläderna har ordnat en modevisning.|Lägg fram några rena klädesplagg i en rolig ordning.
+En jätteliten säng|Någon har bäddat åt en liten gäst.|Gör en säng av en liten handduk i en låda.
+Papperskedja|Nisse har byggt en kedja.|Gör en kort papperskedja och häng den på en lämplig plats.
+Kylskåpspoesi|Nisse har skrivit en dikt.|Lägg ordlappar på kylskåpet som tillsammans bildar en rolig dikt.
+En stol med utsikt|En stol har fått VIP-plats.|Ställ en stol framför fönstret med en liten biljett.
+Böckerna sover|Böckerna har gått och lagt sig.|Lägg ett litet papperstäcke över en bokhög.
+En oväntad tvätt|Tvätten har blivit sorterad på nytt.|Sortera rena plagg i en rolig färgordning.
+Papperssnögubbe|En snögubbe har flyttat in.|Gör en liten snögubbe av papper och placera den på bordet.
+Fjärrkontrollens säng|Fjärrkontrollen har fått en säng.|Gör en liten bädd av en servett åt fjärrkontrollen.
+En hemlig kod|Nisse har lämnat ett chiffer.|Skriv ett enkelt bild- eller bokstavschiffer som leder till en hälsning.
+Gosedjur i kö|Gosedjuren väntar på något.|Ställ gosedjuren i en kö framför en stängd dörr.
+Köksredskapens orkester|Köksredskapen ska spela konsert.|Arrangera träslevar, vispar och kastruller som en orkester.
+En ny sorts frukost|Nisse har tänkt ut en annorlunda dukning.|Servera frukosten med en liten pappersmeny.
+Pappersglasögon|Hemmet har fått nya glasögon.|Klipp glasögon i papper och placera dem framför några teckningar.
+Leksakernas gym|Leksakerna tränar.|Ställ leksaker i träningsposition med små pappersvikter.
+En hemlig parkeringsplats|Nisse har ordnat parkering.|Gör parkeringsrutor av papper för leksaksbilar.
+Kuddarnas tågstation|Kuddarna har blivit tågstation.|Lägg kuddar på rad och gör en liten stationsskylt.
+En lapp från norr|Nisse har fått post från Nordpolen.|Lägg ett kuvert med ett kort meddelande på frukostbordet.
+Skåpets överraskning|Ett skåp har fått en hemlig hälsning.|Sätt en liten pappersstjärna på insidan av ett skåp.
+Pappersrosett på allt|Nisse har pyntat lite extra.|Sätt små pappersrosetter på några vardagliga föremål.
+En mystisk pil|En pil visar vägen.|Gör pilar av papper som leder till en liten överraskning.
+En omöjlig ordning|Nisse har sorterat saker baklänges.|Ordna några böcker från tjockast till tunnast, baklänges.
+Frukostens hemliga gäst|Någon har reserverat en plats.|Duka en extra plats med en liten namnskylt: Nisse.
+Leksakernas fotboll|Leksakerna har spelat match.|Ställ två lag av leksaker med en liten pappersboll.
+En liten snöstorm|Det har snöat på bordet.|Sprid några stora papperssnöflingor över bordet.
+Klockornas paus|Klockorna har fått en hälsning.|Sätt en liten lapp bredvid en klocka: "Ta det lugnt idag".
+En ny bokstav|Nisse har ändrat alfabetet.|Byt plats på två bokstäver i ett löst bokstavsspel.
+Köksbordets labyrint|Nisse har byggt en bana.|Bygg en enkel labyrint av klossar på bordet.
+En hemlig present|Nisse har gömt en liten sak.|Göm en liten överraskning och lämna tre ledtrådar.
+Pappersflaggor|Det är fest i huset.|Gör små flaggor av papper och dekorera en hylla.
+Gosedjurens klassrum|Gosedjuren går i skolan.|Placera gosedjur framför en tavla med en liten lektion.
+En ovanlig bokmärkning|Nisse har läst vidare.|Lägg ett roligt bokmärke i en bok som någon läser.
+Skedarnas skattjakt|Skedarna har gömt sig.|Göm några skedar på synliga och säkra platser.
+Klädnypetävling|Klädnyporna tävlar.|Lägg klädnypor i storleksordning och gör en liten prispall.
+En ny husregel|Nisse har infört en regel.|Skriv en rolig och snäll husregel på en lapp.
+Pappershattarnas dag|Alla behöver hatt.|Gör små pappershattar till några gosedjur.
+Leksaksbiblioteket|Leksakerna lånar böcker.|Lägg små papperslånekort bredvid leksaker och böcker.
+En snäll överraskning|Nisse vill sprida glädje.|Lägg en uppmuntrande lapp på någons kudde.
+`;
+
+const rawVisible = `
+Nisse i tekoppen|Nisse har hittat en ovanlig sittplats.|Placera Nisse i en stor tom kopp eller mugg.
+Nisse läser tidningen|Nisse vill hålla sig uppdaterad.|Sätt Nisse med en liten tidning eller ett vikt papper.
+Nisse på utflykt|Nisse har gett sig ut på äventyr.|Placera Nisse i en leksaksbil med en liten karta.
+Nisse fiskar|Nisse har hittat ett fiskeställe.|Låt Nisse fiska med ett snöre från kanten av en tom skål.
+Nisse fast i burken|Nisse har hamnat i knipa.|Sätt Nisse bredvid en genomskinlig tom burk med ett "Hjälp!"-meddelande.
+Nisse på gymmet|Nisse tränar inför julen.|Placera Nisse med små vikter gjorda av papper eller klossar.
+Nisse i skafferiet|Nisse letar efter något gott.|Sätt Nisse bredvid en burk med en liten inköpslista.
+Nisse kör racerbil|Nisse har bråttom.|Placera Nisse i en leksaksbil vid en mållinje av papper.
+Nisse på bio|Nisse har ordnat filmkväll.|Sätt Nisse framför en skärm med små popcorn av papper.
+Nisse sover middag|Nisse är trött efter allt bus.|Bädda ner Nisse i en liten låda med en servett som täcke.
+Nisse klättrar|Nisse har hittat en klättervägg.|Placera Nisse på en stadig hylla eller klossar.
+Nisse spelar kort|Nisse vill utmana familjen.|Sätt Nisse vid ett bord med några spelkort.
+Nisse på toaletten|Nisse har tagit en paus.|Placera Nisse bredvid en liten rulle toalettpapper och en bok.
+Nisse bakar|Nisse har startat ett bageri.|Sätt Nisse vid en tom bunke med en liten pappersmössa.
+Nisse målar|Nisse är konstnär idag.|Placera Nisse framför ett litet papper med en teckning.
+Nisse i julgranen|Nisse har klättrat högt.|Placera Nisse tryggt på en stadig gren nära stammen.
+Nisse på camping|Nisse har slagit läger.|Bygg ett litet tält av tyg eller papper och sätt Nisse bredvid.
+Nisse kör tåg|Nisse har tagit lokförarbevis.|Placera Nisse i ett leksakståg eller bakom en rad leksaker.
+Nisse i skolan|Nisse har börjat undervisa.|Sätt Nisse framför en liten tavla med en enkel uppgift.
+Nisse på spa|Nisse behöver lite avkoppling.|Lägg Nisse på en liten handduk med pappersgurkskivor.
+Nisse spelar trummor|Nisse har startat ett band.|Placera Nisse med två pennor och en uppochnedvänd mugg som trummor.
+Nisse på skattjakt|Nisse har hittat en ledtråd.|Ge Nisse en liten karta och placera honom vid första ledtråden.
+Nisse i skokartongen|Nisse har flyttat in i ett nytt hus.|Gör ett litet rum i en skokartong och placera Nisse där.
+Nisse åker skidor|Nisse älskar vinterväder.|Gör skidor av glasspinnar eller papper och placera Nisse på dem.
+Nisse i tvättkorgen|Nisse har gömt sig bland kläderna.|Sätt Nisse ovanpå ren tvätt med en liten tvättlapp.
+Nisse har picknick|Nisse har dukat upp.|Placera Nisse på en servett med några små leksaksmatvaror.
+Nisse bygger torn|Nisse är byggmästare.|Låt Nisse stå bredvid ett torn av klossar.
+Nisse i paketet|Nisse har blivit inslagen.|Sätt Nisse i en öppen presentkartong med huvudet synligt.
+Nisse som frisör|Nisse har öppnat salong.|Placera Nisse bredvid en borste och en leksaksfigur.
+Nisse på äventyr|Nisse har klättrat upp på en ryggsäck.|Sätt Nisse på en ryggsäck med en liten packlista.
+Nisse i kylskåpet|Nisse söker svalka.|Placera Nisse på en säker hylla i kylskåpet.
+Nisse spelar gitarr|Nisse har konsert.|Låt Nisse sitta med en leksaksgitarr eller en liten pappgitarr.
+Nisse på biblioteket|Nisse har läst hela natten.|Sätt Nisse med en öppen bok och en liten läslampa.
+Nisse fast i garnet|Nisse har trasslat in sig.|Linda lite garn löst runt Nisse och låt honom se förvånad ut.
+Nisse i blomkrukan|Nisse har hittat en djungel.|Sätt Nisse bredvid en blomkruka, utan att skada växten.
+Nisse som doktor|Nisse tar hand om patienterna.|Placera Nisse med ett litet plåster och ett gosedjur.
+Nisse kör grävmaskin|Nisse bygger något stort.|Sätt Nisse i en leksaksgrävmaskin eller bredvid klossar.
+Nisse har fiskelycka|Nisse har fått napp.|Placera Nisse med ett snöre och en pappersfisk.
+Nisse på restaurang|Nisse har bokat bord.|Sätt Nisse vid ett litet bord med en meny.
+Nisse i skålen|Nisse har tagit ett bad.|Placera Nisse i en torr stor skål med en liten handduk.
+Nisse som fotograf|Nisse dokumenterar julen.|Ge Nisse en liten kamera av papper eller en leksakskamera.
+Nisse på dansgolvet|Nisse älskar musik.|Placera Nisse på ett papper med färgade dansrutor.
+Nisse har byggt koja|Nisse har skapat ett krypin.|Bygg en liten koja av servetter eller tyg och sätt Nisse där.
+Nisse spelar bowling|Nisse tränar på strike.|Placera Nisse bakom små käglor av tomma plastmuggar.
+Nisse som målare|Nisse har renoverat.|Sätt Nisse med en liten papperspensel framför en tecknad vägg.
+Nisse på yogapass|Nisse hittar lugnet.|Placera Nisse i en enkel yogaposition på en liten handduk.
+Nisse på rymdresa|Nisse har lämnat jorden.|Gör en raket av papper och sätt Nisse bredvid den.
+Nisse på stranden|Nisse drömmer om sommaren.|Placera Nisse i en liten låda med blått papper som hav.
+Nisse i dockhuset|Nisse hälsar på.|Låt Nisse sitta i ett dockhusmöblemang.
+Nisse har fångat ett monster|Nisse har mött ett monster.|Placera Nisse bredvid en leksaksfigur under en genomskinlig kopp.
+Nisse på nattpass|Nisse har arbetat hela natten.|Sätt Nisse med en liten kaffekopp och en pappersklocka.
+Nisse som bagare|Nisse har bakat nattens bullar.|Placera Nisse bredvid några leksaksbakverk.
+Nisse spelar schack|Nisse tänker flera drag framåt.|Sätt Nisse vid ett schackbräde med en pjäs i handen.
+Nisse i en sko|Nisse har hittat en grotta.|Placera Nisse i en ren och torr sko.
+Nisse på äggvakt|Nisse vaktar en skatt.|Sätt Nisse bredvid ett rent kokt ägg med en liten skylt.
+Nisse kör buss|Nisse har tagit över trafiken.|Placera Nisse i en leksaksbuss med små passagerare.
+Nisse har byggt snögubbe|Nisse har skapat en vinterkompis.|Ställ Nisse bredvid en liten snögubbe av papper eller bomull.
+Nisse spelar tennis|Nisse är redo för match.|Gör ett litet racket av papper och placera Nisse vid en boll.
+Nisse har fastnat i tejpen|Nisse har råkat illa ut.|Fäst en liten bit maskeringstejp löst runt Nisses fötter.
+Nisse på konferens|Nisse har kallat till möte.|Placera Nisse framför gosedjur med en liten agenda.
+Nisse på klättertur|Nisse bestiger ett berg.|Bygg ett berg av kuddar och placera Nisse på toppen.
+Nisse som DJ|Nisse spelar julmusik.|Sätt Nisse vid en liten pappersskivspelare.
+Nisse i fruktskålen|Nisse har hittat en hängmatta.|Låt Nisse vila i en tom fruktskål.
+Nisse som superhjälte|Nisse räddar julen.|Gör en mantel av papper eller tyg och placera Nisse i hjältepose.
+Nisse på café|Nisse tar en fikapaus.|Sätt Nisse vid en liten kopp och ett fat.
+Nisse på fågelspaning|Nisse spanar efter vintergäster.|Placera Nisse vid fönstret med en liten kikare av papper.
+Nisse som tandläkare|Nisse har öppnat klinik.|Placera Nisse bredvid ett gosedjur och en liten tandborste.
+Nisse i presentpåsen|Nisse har gömt sig.|Låt Nisse kika upp ur en tom presentpåse.
+Nisse på månen|Nisse har landat på månen.|Gör en måne av papper och placera Nisse på den.
+Nisse på biblioteksvagn|Nisse levererar böcker.|Placera Nisse på en leksaksvagn med små böcker.
+Nisse i kastrullen|Nisse har blivit kock.|Sätt Nisse i en kall och tom kastrull.
+Nisse med paraply|Nisse väntar på regn.|Gör ett litet paraply av papper och sätt det i Nisses hand.
+Nisse spelar fotboll|Nisse har ordnat match.|Placera Nisse med en liten boll och två lag av leksaker.
+Nisse på paketinspektion|Nisse kontrollerar julklapparna.|Sätt Nisse vid några inslagna paket med en checklista.
+Nisse har byggt en koja|Nisse har skapat ett hemligt rum.|Gör en koja av böcker och tyg och låt Nisse sitta inuti.
+Nisse som brandman|Nisse rycker ut.|Placera Nisse i en leksaksbil med en liten pappershjälm.
+Nisse på bibliotekets tak|Nisse har hittat utsikten.|Sätt Nisse på en stadig bokhög med kikare.
+Nisse i en äggkartong|Nisse har hittat ett nytt bo.|Placera Nisse i ett tomt fack i en ren äggkartong.
+Nisse på bowlingbanan|Nisse siktar på strike.|Gör en bana av papper och ställ upp små käglor.
+Nisse på massage|Nisse behöver återhämtning.|Lägg Nisse på en liten handduk med ett hoprullat tyg som kudde.
+Nisse som detektiv|Nisse löser ett mysterium.|Ge Nisse ett pappersförstoringsglas och en ledtråd.
+Nisse i fåtöljen|Nisse har tagit bästa platsen.|Sätt Nisse i fåtöljen med en liten filt och bok.
+Nisse på cirkus|Nisse har blivit akrobat.|Placera Nisse på en liten scen av böcker.
+Nisse som dirigent|Nisse leder orkestern.|Ställ gosedjur med köksredskap som instrument framför Nisse.
+Nisse på rullskridskor|Nisse tränar balans.|Gör små skidor eller rullskridskor av papper och placera Nisse på dem.
+Nisse i en ballong|Nisse har hittat ett luftskepp.|Placera Nisse bredvid en ouppblåst ballong som rekvisita.
+Nisse i duschen|Nisse har tagit en dusch.|Sätt Nisse i en torr dusch med en liten handduk.
+Nisse som kung|Nisse har krönt sig själv.|Gör en liten krona av papper och sätt den på Nisse.
+Nisse på skattkista|Nisse har hittat guld.|Placera Nisse på en liten ask med några pappersmynt.
+Nisse som astronaut|Nisse tränar inför rymden.|Gör en hjälm av papper och placera Nisse vid en raket.
+Nisse på tågtur|Nisse har köpt biljett.|Sätt Nisse i ett leksakståg med en liten biljett.
+Nisse i en handväska|Nisse ska följa med.|Låt Nisse kika upp ur en tom väska.
+Nisse har ordnat disco|Nisse bjuder på dans.|Placera Nisse med gosedjur under en pappersgirlang.
+Nisse på frukostmöte|Nisse har kallat till samling.|Sätt Nisse vid frukostbordet med en liten dagordning.
+Nisse på biblioteksgolvet|Nisse läser för sina vänner.|Placera Nisse med en öppen bok framför gosedjur.
+Nisse som trädgårdsmästare|Nisse pysslar om växterna.|Sätt Nisse bredvid en liten vattenkanna.
+Nisse på skattö|Nisse har hittat en ö.|Gör en ö av en liten handduk och placera Nisse på den.
+Nisse som riddare|Nisse vaktar slottet.|Gör en sköld av papper och placera Nisse framför ett klossslott.
+Nisse i en bur|Nisse har blivit inlåst.|Placera Nisse bakom ett litet galler av sugrör eller klossar.
+Nisse som kock|Nisse lagar middag.|Ge Nisse en liten pappersmössa och placera honom vid en leksaksspis.
+Nisse på målarverkstad|Nisse har skapat konst.|Sätt Nisse framför flera små teckningar.
+Nisse har tappat byxorna|Nisse har fått problem med kläderna.|Placera Nisse med en liten pappersbyxa bredvid sig.
+Nisse i en ryggsäck|Nisse vill följa med.|Låt Nisse kika upp ur en öppen ryggsäck.
+Nisse har byggt en snökoja|Nisse har byggt vinterhus.|Bygg en liten koja av vita klossar och placera Nisse vid ingången.
+Nisse på teater|Nisse spelar huvudrollen.|Gör en liten scen av en kartong och placera Nisse framför den.
+Nisse på jakt efter pepparkakor|Nisse är sugen på julbak.|Sätt Nisse bredvid en tom kakburk och några smulor av papper.
+`;
+
+function parseData(raw, prefix) {
+  return raw.trim().split("\n").filter(Boolean).map((line,i)=>{
+    const [title,description,instructions] = line.split("|");
+    return {
+      id:prefix+"-"+String(i+1).padStart(3,"0"),
+      title,description,instructions,
+      difficulty:i%5===0?"Medel":"Enkel",
+      time:[2,3,5,5,10][i%5],
+      materials:[],
+      category:prefix
+    };
+  });
+}
+
+let invisibleBuses = parseData(rawInvisible,"invisible");
+let visibleBuses = parseData(rawVisible,"visible");
+
+let settings = JSON.parse(localStorage.getItem("nisse-settings")||'{"mode":"invisible","introSeen":false}');
+let favorites = JSON.parse(localStorage.getItem("nisse-favorites")||"[]");
+let history = JSON.parse(localStorage.getItem("nisse-history")||"[]");
+let used = JSON.parse(localStorage.getItem("nisse-used")||'{"invisible":[],"visible":[]}');
+let imported = JSON.parse(localStorage.getItem("nisse-imported")||'{"invisible":[],"visible":[]}');
+
+let currentBus = null;
+let currentView = "home";
+
+function save() {
+  localStorage.setItem("nisse-settings",JSON.stringify(settings));
+  localStorage.setItem("nisse-favorites",JSON.stringify(favorites));
+  localStorage.setItem("nisse-history",JSON.stringify(history));
+  localStorage.setItem("nisse-used",JSON.stringify(used));
+  localStorage.setItem("nisse-imported",JSON.stringify(imported));
+}
+
+function allBuses(mode=settings.mode) {
+  return (mode==="invisible"?invisibleBuses:visibleBuses)
+    .concat(imported[mode]||[]);
+}
+
+function enterApp() {
+  const door=document.getElementById("door");
+  door.classList.add("open");
+  setTimeout(()=>{
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    settings.introSeen=true;
+    save();
+    if(!currentBus)randomBus();
+  },950);
+}
+
+function randomBus() {
+  const mode=settings.mode;
+  const buses=allBuses(mode);
+  if(!buses.length) return;
+  let available=buses.filter(b=>!used[mode].includes(b.id));
+  if(!available.length) {
+    used[mode]=[];
+    available=buses;
+    toast("Alla bus använda – nu börjar vi om!");
+  }
+  const previous=currentBus?.id;
+  if(available.length>1) available=available.filter(b=>b.id!==previous);
+  currentBus=available[Math.floor(Math.random()*available.length)];
+  used[mode].push(currentBus.id);
+  history.unshift({id:currentBus.id,mode,title:currentBus.title,date:new Date().toISOString()});
+  history=history.slice(0,100);
+  save();
+  renderBus();
+  showHome();
+}
+
+function renderBus() {
+  if(!currentBus)return;
+  document.getElementById("busTitle").textContent=currentBus.title;
+  document.getElementById("busDesc").textContent=currentBus.description;
+  document.getElementById("instructions").textContent=currentBus.instructions;
+  document.getElementById("difficulty").textContent="★ "+(currentBus.difficulty||"Enkel");
+  document.getElementById("time").textContent="⏱ "+(currentBus.time||5)+" min";
+  document.getElementById("materials").textContent=
+    currentBus.materials?.length?"Du behöver: "+currentBus.materials.join(", "):"";
+  document.getElementById("busNumber").textContent="#"+currentBus.id.slice(-3);
+  document.getElementById("modeLabel").textContent=
+    settings.mode==="invisible"?"✨ Osynlig Nisse":"🎅 Synlig Nisse";
+  document.getElementById("categoryLabel").textContent=
+    settings.mode==="invisible"?"OSYNLIG NISSE":"SYNLIG NISSE";
+  document.getElementById("favoriteBtn").textContent=
+    favorites.some(b=>b.id===currentBus.id)?"♥ Favorit":"♡ Favorit";
+  document.getElementById("busEmoji").textContent=
+    settings.mode==="invisible"?"✨":"🎅";
+}
+
+function toggleFavorite() {
+  if(!currentBus)return;
+  const index=favorites.findIndex(b=>b.id===currentBus.id);
+  if(index>=0) {
+    favorites.splice(index,1);
+    toast("Borttagen från favoriter");
+  } else {
+    favorites.unshift({...currentBus,mode:settings.mode});
+    toast("Sparad som favorit ♥");
+  }
+  save();
+  renderBus();
+}
+
+function shareBus() {
+  if(!currentBus)return;
+  const text=`${currentBus.title}\n\n${currentBus.description}\n\nSå gör du:\n${currentBus.instructions}`;
+  if(navigator.share) navigator.share({title:"Nisse flyttar in",text}).catch(()=>{});
+  else if(navigator.clipboard) {
+    navigator.clipboard.writeText(text);
+    toast("Buset kopierat!");
+  } else toast("Dela stöds inte i denna webbläsare");
+}
+
+function openSettings() {
+  document.getElementById("panelTitle").textContent="Inställningar";
+  renderSettings();
+  document.getElementById("panel").classList.remove("hidden");
+}
+
+function renderSettings() {
+  const invisible=settings.mode==="invisible";
+  document.getElementById("panelBody").innerHTML=`
+    <div class="setting-group">
+      <h3>Vilken Nisse bor hos er?</h3>
+      <p>Detta val styr vilka bus som visas när du slumpat fram ett nytt bus.</p>
+      <div class="choice">
+        <button class="${invisible?"selected":""}" onclick="setMode('invisible')">✨ Osynlig</button>
+        <button class="${!invisible?"selected":""}" onclick="setMode('visible')">🎅 Synlig</button>
+      </div>
+    </div>
+    <div class="setting-group">
+      <h3>Din busbank</h3>
+      <p>${allBuses("invisible").length} bus med osynlig Nisse<br>${allBuses("visible").length} bus med synlig Nisse</p>
+      <label class="setting-action" style="display:block;cursor:pointer">
+        <strong>＋ Importera JSON</strong>
+        <small>Lägg till fler bus i din busbank</small>
+        <input type="file" accept=".json,application/json" onchange="importJSON(event)">
+      </label>
+      <button class="setting-action" onclick="exportJSON()">
+        <strong>↓ Exportera bus</strong>
+        <small>Spara hela din busbank som JSON</small>
+      </button>
+    </div>
+    <div class="setting-group">
+      <h3>Övrigt</h3>
+      <button class="setting-action" onclick="resetUsed()">↻ Nollställ använda bus</button>
+      <button class="setting-action" onclick="resetAll()">Återställ appens data</button>
+    </div>
+    <p style="font-size:11px;text-align:center;margin-top:30px;color:#aaa">NISSE FLYTTAR IN · SURMI.SE</p>
+  `;
+}
+
+function setMode(mode) {
+  settings.mode=mode;
+  save();
+  currentBus=null;
+  used[mode]=used[mode]||[];
+  randomBus();
+  renderSettings();
+  toast(mode==="invisible"?"Osynlig Nisse vald":"Synlig Nisse vald");
+}
+
+function closePanel() {
+  document.getElementById("panel").classList.add("hidden");
+}
+
+function resetUsed() {
+  used={invisible:[],visible:[]};
+  save();
+  toast("Busbanken är återställd");
+  closePanel();
+}
+
+function resetAll() {
+  if(!confirm("Vill du verkligen återställa favoriter, historik och importerade bus?"))return;
+  favorites=[];
+  history=[];
+  imported={invisible:[],visible:[]};
+  used={invisible:[],visible:[]};
+  save();
+  randomBus();
+  renderSettings();
+  toast("Appen är återställd");
+}
+
+function importJSON(event) {
+  const file=event.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try {
+      let data=JSON.parse(reader.result);
+      if(!Array.isArray(data)) {
+        data=data.buses||data.bus||[];
+      }
+      if(!Array.isArray(data)||!data.length)throw new Error("Ingen buslista hittades");
+      let added=0;
+      data.forEach((b,i)=>{
+        if(!b.title||!b.instructions)return;
+        let mode=b.category||b.mode||settings.mode;
+        if(mode==="visible"||mode==="synlig"||mode==="Synlig Nisse")mode="visible";
+        else mode="invisible";
+        const id=b.id||"import-"+Date.now()+"-"+i;
+        const exists=allBuses(mode).some(x=>x.id===id);
+        if(exists)return;
+        imported[mode].push({
+          id,title:String(b.title),
+          description:String(b.description||"Ett nytt bus från Nisses busbank."),
+          instructions:String(b.instructions),
+          difficulty:b.difficulty||"Enkel",
+          time:Number(b.time)||5,
+          materials:Array.isArray(b.materials)?b.materials:[]
+        });
+        added++;
+      });
+      save();
+      renderSettings();
+      toast(added+" nya bus importerade!");
+    } catch(e) {
+      alert("Kunde inte läsa JSON-filen: "+e.message);
+    }
+    event.target.value="";
+  };
+  reader.readAsText(file);
+}
+
+function exportJSON() {
+  const data={
+    invisible:allBuses("invisible"),
+    visible:allBuses("visible")
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="nisse-busbank.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  toast("Busbanken exporterad");
+}
+
+function showHome() {
+  currentView="home";
+  document.querySelectorAll(".nav-btn").forEach((b,i)=>b.classList.toggle("active",i===0));
+  document.getElementById("busCard").classList.remove("hidden");
+  document.getElementById("greeting").textContent="God morgon!";
+}
+
+function showFavorites() {
+  currentView="favorites";
+  document.querySelectorAll(".nav-btn").forEach((b,i)=>b.classList.toggle("active",i===1));
+  renderList(favorites,"Dina favoriter");
+}
+
+function showHistory() {
+  currentView="history";
+  document.querySelectorAll(".nav-btn").forEach((b,i)=>b.classList.toggle("active",i===2));
+  renderList(history,"Tidigare bus");
+}
+
+function renderList(items,title) {
+  document.getElementById("panelTitle").textContent=title;
+  document.getElementById("panelBody").innerHTML=items.length?
+    items.map((b,i)=>`
+      <div class="list-item">
+        <div><strong>${escapeHTML(b.title)}</strong>
+          <small>${b.mode==="visible"?"Synlig Nisse":"Osynlig Nisse"}</small>
+        </div>
+        <button onclick="openSavedBus('${escapeHTML(b.id)}','${b.mode||settings.mode}')">›</button>
+      </div>`).join("")
+    :'<div class="empty">Här var det tomt ännu.<br>Hitta ett bus och spara det!</div>';
+  document.getElementById("panel").classList.remove("hidden");
+}
+
+function openSavedBus(id,mode) {
+  let bus=allBuses(mode).find(b=>b.id===id);
+  if(!bus)bus=favorites.find(b=>b.id===id);
+  if(!bus)bus=history.find(b=>b.id===id);
+  if(!bus)return;
+  settings.mode=mode;
+  currentBus=bus;
+  renderBus();
+  closePanel();
+  showHome();
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+let toastTimer;
+function toast(message) {
+  document.querySelector(".toast")?.remove();
+  const el=document.createElement("div");
+  el.className="toast";
+  el.textContent=message;
+  document.body.appendChild(el);
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.remove(),2300);
+}
+
+function init() {
+  const hour=new Date().getHours();
+  document.getElementById("greeting").textContent=
+    hour<10?"God morgon!":hour<18?"Hej på er!":"God kväll!";
+  if(settings.introSeen) {
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    randomBus();
+  }
+}
+init();
+</script>
+</body>
+</html>
