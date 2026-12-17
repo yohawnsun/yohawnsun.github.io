@@ -190,13 +190,17 @@ textarea {
   display: flex;
   align-items: center;
   gap: 9px;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   cursor: grab;
 }
 
 .sectionHead .grip {
   font-size: 20px;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .item {
@@ -896,8 +900,8 @@ function renderList() {
       grip.className = 'grip';
       grip.textContent = '☰';
 
-      head.prepend(grip);
-      dragSort(head,box,host);
+     head.prepend(grip);
+            dragSort(grip,box,host);
     }
 
     box.append(head);
