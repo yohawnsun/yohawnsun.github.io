@@ -462,6 +462,26 @@ dialog::backdrop { background: #0b2229a8; }
   .hero h1 { font-size: 40px; }
   .zone { font-size: 11px; padding: 4px; }
 }
+
+/* Förhindra iOS textmarkering vid långtryck */
+.sectionHead,
+.sectionHead *,
+.routeRow .grip,
+.routeRow .label,
+.ghost,
+.ghost * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Förhindra att iOS markerar eller drar HTML-element */
+.sectionHead,
+.routeRow .grip {
+  -webkit-user-drag: none;
+}
+
+
 </style>
 </head>
 
