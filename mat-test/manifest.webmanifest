@@ -1,9 +1,9 @@
 {
   "name": "Matlistan | Surmi.se",
   "short_name": "Matlistan",
-  "id": "/mat",
-  "start_url": "/mat",
-  "scope": "/mat",
+  "id": "/mat-test",
+  "start_url": "/mat-test",
+  "scope": "/mat-test",
   "display": "standalone",
   "background_color": "#f3f6f6",
   "theme_color": "#0c6076",
