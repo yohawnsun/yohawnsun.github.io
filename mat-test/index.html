@@ -1192,7 +1192,7 @@ async function cloudInit() {
 $('syncLogin').addEventListener('click',async()=>{
   const email=$('syncEmail').value.trim();
   if (!email || !$('syncEmail').checkValidity()) {alert('Ange en giltig e-postadress.');return;}
-  const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:'https://surmi.se/mat'}});
+  const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:'https://surmi.se/mat-test'}});
   cloudStatus(error ? 'Inloggning misslyckades: '+error.message : 'Kontrollera din e-post och öppna länken på den här enheten.',!!error);
 });
 $('syncCreate').addEventListener('click',async()=>{
