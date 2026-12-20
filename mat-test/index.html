@@ -587,10 +587,13 @@ dialog::backdrop { background: #0b2229a8; }
 .syncStatus.error { background:#fff1f1; color:#a53c4c; }
 .syncPanel input { margin:6px 0 10px; }
 .syncPanel button { margin:3px 3px 3px 0; }
+.syncPanel input[type=email], .syncPanel input[type=text] { width:100%; border:1px solid #bdcccd; border-radius:9px; padding:11px; background:white; color:#163b44; }
+body.cloud-booting #items, body.cloud-booting #openAdd, body.cloud-booting #showImport { visibility:hidden; }
+body.cloud-booting #listView::before { content:"Hämtar din inköpslista…"; display:block; padding:15px; color:#627b7e; }
 </style>
 </head>
 
-<body>
+<body class="cloud-booting">
 
 <header>
   <div>
@@ -687,8 +690,13 @@ dialog::backdrop { background: #0b2229a8; }
       <div id="syncLoggedOut">
         <label for="syncEmail">Din e-postadress</label>
         <input id="syncEmail" type="email" autocomplete="email" placeholder="namn@exempel.se">
-        <button id="syncLogin" class="primary">Skicka inloggningslänk</button>
-        <p class="muted">Öppna länken på samma enhet där du vill använda appen. Inloggningen sparas normalt.</p>
+        <button id="syncLogin" class="primary">Skicka inloggningskod</button>
+        <div id="syncOtpArea" class="hidden">
+          <label for="syncOtp">Engångskod från mejlet</label>
+          <input id="syncOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Ange koden (6–8 siffror)">
+          <button id="syncVerify" class="primary">Logga in med kod</button>
+        </div>
+        <p class="muted">Läs koden i mejlet och skriv in den här i appen. Inloggningen sparas normalt.</p>
       </div>
       <div id="syncLoggedIn" class="hidden">
         <p class="muted" id="syncAccount"></p>
@@ -1006,6 +1014,8 @@ const CLOUD_KEY = 'sb_publishable_CDOj0mASOzZHotbYnGhiQg_1KMmgdql';
 const LOCAL_KEY = KEY;
 const CLOUD_CACHE_PREFIX = 'surmi-shared-cache-';
 const SELECTED_LIST_KEY = 'surmi-selected-shared-list';
+const CACHE_VERSION = 'v2';
+let cloudWritable = false;
 let localData = structuredClone(data);
 let activeListId = null;
 let activeOwnerId = null;
@@ -1019,6 +1029,27 @@ let reloadTimer = null;
 let cloudLoading = false;
 
 const clone = x => JSON.parse(JSON.stringify(x));
+function finishBoot() { document.body.classList.remove('cloud-booting'); }
+function scopedCacheKey(listId) {
+  return CLOUD_CACHE_PREFIX + CACHE_VERSION + '-' + currentUser.id + '-' + listId;
+}
+function cachedShared(listId) {
+  try {
+    const x=JSON.parse(localStorage.getItem(scopedCacheKey(listId)));
+    if (x && Array.isArray(x.items) && Array.isArray(x.zones)) return x;
+  } catch {}
+  return null;
+}
+function showSharedCache(listId) {
+  const x=cachedShared(listId);
+  if (!x) return false;
+  data={...clone(x),recipes:localData.recipes || [],weeklyPlan:localData.weeklyPlan || []};
+  ensureMeals(); renderAll();
+  cloudStatus('Visar senast sparade gemensamma lista. Kontrollerar synkronisering…');
+  finishBoot();
+  return true;
+}
+
 function cloudStatus(text, error=false) {
   const e = $('syncStatus');
   e.textContent = text;
@@ -1085,10 +1116,12 @@ async function fetchCloud() {
     }};
     data={...incoming,recipes:localData.recipes || [],weeklyPlan:localData.weeklyPlan || []};
     ensureMeals();
-    localStorage.setItem(CLOUD_CACHE_PREFIX+listId,JSON.stringify(incoming));
+    localStorage.setItem(scopedCacheKey(listId),JSON.stringify(incoming));
+    cloudWritable = true;
+    finishBoot();
     renderAll();
     cloudStatus('Synkroniserad: '+($('syncListSelect').selectedOptions[0]?.textContent || 'Gemensam lista'));
-  } catch(e) { cloudStatus('Kunde inte hämta listan: '+e.message,true); }
+  } catch(e) { cloudWritable=false; if (!cachedShared(activeListId)) {data={items:[],zones:[],memory:{},catalog:{},deletedCatalog:{},recipes:localData.recipes || [],weeklyPlan:localData.weeklyPlan || []};renderAll();} finishBoot(); cloudStatus('Ingen anslutning till Supabase. Senast sparade listan visas endast för läsning: '+e.message,true); }
   finally { cloudLoading=false; }
 }
 function scheduleCloudReload() {
@@ -1104,7 +1137,7 @@ function subscribeCloud() {
     .subscribe();
 }
 function queueCloudSave() {
-  if (!activeListId || !knownCloud) {
+  if (!activeListId || !knownCloud || !cloudWritable) {
     if (activeListId) cloudStatus('Molnlistan är inte redo. Försök uppdatera innan du ändrar.',true);
     return;
   }
@@ -1132,6 +1165,7 @@ function queueCloudSave() {
       if (r.error) throw r.error;
     }
     knownCloud=snapshot;
+    localStorage.setItem(scopedCacheKey(listId),JSON.stringify({items:snapshot.items,zones:snapshot.settings.zones,memory:snapshot.settings.memory,catalog:snapshot.settings.catalog,deletedCatalog:snapshot.settings.deleted_catalog}));
     cloudStatus('Sparat i gemensam lista');
   }).catch(e=>{cloudStatus('Synkronisering misslyckades: '+e.message+' – kontrollera innan du fortsätter.',true);})
     .finally(()=>{queuedSaves--; if (!queuedSaves) scheduleCloudReload();});
@@ -1140,21 +1174,21 @@ async function chooseList(listId) {
   await saveChain;
   if (cloudChannel) { await client.removeChannel(cloudChannel); cloudChannel=null; }
   activeListId=listId || null;
+  cloudWritable=false;
   if (activeListId) localStorage.setItem(SELECTED_LIST_KEY,activeListId);
   else localStorage.removeItem(SELECTED_LIST_KEY);
   knownCloud=null;
   if (!listId) {
-    data=clone(localData); ensureMeals(); renderAll();
+    data=clone(localData); ensureMeals(); renderAll(); finishBoot();
     $('syncOwnerControls').classList.add('hidden');
     cloudStatus('Lokal lista. Ändringar synkroniseras inte.');
     return;
   }
   cloudStatus('Hämtar gemensam lista…');
-  const cached=localStorage.getItem(CLOUD_CACHE_PREFIX+listId);
-  if (cached) { /* Cache används bara för återhämtning, aldrig för tyst överskrivning. */ }
+  showSharedCache(listId);
   $('syncOwnerControls').classList.toggle('hidden',activeOwnerId !== currentUser.id);
   await fetchCloud();
-  subscribeCloud();
+  if (cloudWritable) subscribeCloud();
 }
 async function listChoices(selectId) {
   const r=await client.from('shopping_lists').select('id,name,created_by').order('created_at');
@@ -1169,7 +1203,7 @@ async function listChoices(selectId) {
   await chooseList(chosen);
 }
 async function cloudInit() {
-  if (!window.supabase) { cloudStatus('Supabase-biblioteket kunde inte laddas.',true); return; }
+  if (!window.supabase) { finishBoot(); cloudStatus('Supabase-biblioteket kunde inte laddas.',true); return; }
   client=window.supabase.createClient(CLOUD_URL,CLOUD_KEY,{
     auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
   });
@@ -1182,19 +1216,43 @@ async function cloudInit() {
     $('syncAccount').textContent=user ? 'Inloggad: '+user.email : '';
     setTimeout(async()=>{
       try { if (user) await listChoices(null); else await chooseList(null); }
-      catch(e) { cloudStatus('Kunde inte läsa listorna: '+e.message,true); }
+      catch(e) { finishBoot(); cloudStatus('Kunde inte läsa listorna: '+e.message,true); }
     },0);
   });
   const {data:sessionData,error}=await client.auth.getSession();
   if (error) cloudStatus(error.message,true);
-  else if (!sessionData.session) cloudStatus('Lokal lista. Logga in för att dela.');
+  else if (!sessionData.session) { finishBoot(); cloudStatus('Lokal lista. Logga in för att dela.'); }
 }
 $('syncLogin').addEventListener('click',async()=>{
   const email=$('syncEmail').value.trim();
   if (!email || !$('syncEmail').checkValidity()) {alert('Ange en giltig e-postadress.');return;}
-  const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:'https://surmi.se/mat-test'}});
-  cloudStatus(error ? 'Inloggning misslyckades: '+error.message : 'Kontrollera din e-post och öppna länken på den här enheten.',!!error);
+  if (!client) {cloudStatus('Inloggningstjänsten är inte redo.',true);return;}
+  $('syncLogin').disabled=true;
+  try {
+    const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+    if (error) throw error;
+    $('syncOtpArea').classList.remove('hidden');
+    cloudStatus('Kod skickad. Läs mejlet och ange koden här i Matlistan.');
+    $('syncOtp').focus();
+  } catch(e) { cloudStatus('Kunde inte skicka kod: '+e.message,true); }
+  finally { $('syncLogin').disabled=false; }
 });
+$('syncVerify').addEventListener('click',async()=>{
+  const email=$('syncEmail').value.trim();
+  const token=$('syncOtp').value.replace(/\s/g,'');
+  if (!/^\d{6,8}$/.test(token)) {cloudStatus('Ange den 6–8-siffriga koden från mejlet.',true);return;}
+  $('syncVerify').disabled=true;
+  try {
+    const {error}=await client.auth.verifyOtp({email,token,type:'email'});
+    if (error) throw error;
+    $('syncOtp').value='';
+    cloudStatus('Inloggad. Hämtar din gemensamma lista…');
+  } catch(e) {cloudStatus('Koden kunde inte verifieras: '+e.message,true);}
+  finally {$('syncVerify').disabled=false;}
+});
+$('syncOtp').addEventListener('keydown',e=>{if(e.key==='Enter') $('syncVerify').click();});
+$('syncEmail').addEventListener('input',()=>{$('syncOtpArea').classList.add('hidden');$('syncOtp').value='';});
+/* Inloggning med engångskod färdig. */
 $('syncCreate').addEventListener('click',async()=>{
   if (!currentUser) return;
   const name=prompt('Namn på gemensam lista','Pontus & Emma');
@@ -1247,15 +1305,20 @@ $('syncInvite').addEventListener('click',async()=>{
 });
 
 function save() {
-  if (activeListId) queueCloudSave();
+    if (activeListId && !cloudWritable) {
+      const last=cachedShared(activeListId);
+      if (last) data={...clone(last),recipes:localData.recipes || [],weeklyPlan:localData.weeklyPlan || []};
+      renderAll();
+      cloudStatus('Ändringar är spärrade tills Supabase har bekräftat anslutningen. Tryck Uppdatera.',true);
+      return;
+    }
+    if (activeListId) queueCloudSave();
   try {
     if (!activeListId) {
       localData=clone(data);
       localStorage.setItem(LOCAL_KEY,JSON.stringify(localData));
     } else {
-      localStorage.setItem(CLOUD_CACHE_PREFIX+activeListId,JSON.stringify({
-        items:data.items,zones:data.zones,memory:data.memory,catalog:data.catalog,deletedCatalog:data.deletedCatalog
-      }));
+        // Molncachen uppdateras först efter bekräftad skrivning.
       localData.recipes=clone(data.recipes || []);
       localData.weeklyPlan=clone(data.weeklyPlan || []);
       localStorage.setItem(LOCAL_KEY,JSON.stringify(localData));
@@ -2573,7 +2636,6 @@ $('backupFile').addEventListener('change',async e => {
 });
 
 ensureMeals();
-save();
 renderList();
 cloudInit();
 
