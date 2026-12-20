@@ -381,11 +381,16 @@ dialog::backdrop { background: #0b2229a8; }
 
 .modal {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100dvh;
+  height: var(--visible-height, 100dvh);
   z-index: 1000;
   background: #f8fafa;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .modalHeader {
@@ -1554,11 +1559,30 @@ function renderList() {
   }
 }
 
+function updateModalHeight() {
+  const viewport = window.visualViewport;
+  if (!viewport) return;
+
+  document.documentElement.style.setProperty(
+    '--visible-height',
+    viewport.height + 'px'
+  );
+}
+
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', updateModalHeight);
+  window.visualViewport.addEventListener('scroll', updateModalHeight);
+}
+
 function openAdd() {
   $('addSearch').value = '';
   $('addModal').classList.remove('hidden');
+  updateModalHeight();
   renderLibrary();
-  $('addSearch').focus();
+
+  requestAnimationFrame(() => {
+    $('addSearch').focus();
+  });
 }
 
 function closeAdd() {
