@@ -198,16 +198,17 @@ textarea {
   gap: 9px;
   touch-action: pan-y;
   user-select: none;
-
-  -webkit-user-select: none;
--webkit-touch-callout: none;
-
   cursor: grab;
 }
 
 .sectionHead .grip {
   font-size: 20px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
+
 
 .item {
   display: flex;
@@ -1414,8 +1415,10 @@ function renderList() {
       grip.className = 'grip';
       grip.textContent = '☰';
 
+  
       head.prepend(grip);
-      dragSort(head,box,host);
+dragSort(grip,box,host);
+
     }
 
     box.append(head);
