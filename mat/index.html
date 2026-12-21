@@ -604,6 +604,21 @@ body.cloud-booting #listView::before{content:"Hämtar inköpslistan…";display:
 .syncBadge.error{color:#a53c4c}
 .undoToast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:3000;background:#173c44;color:white;padding:12px;border-radius:12px;display:flex;gap:15px;align-items:center;max-width:95vw;box-shadow:0 8px 25px #0004}
 .undoToast button{background:white;color:#155763}
+
+/* MVP 1.2: Sök, lägg till och klar förblir åtkomliga över tangentbordet. */
+.modalHeader { gap: 7px; }
+.modalHeader > button { flex: 0 0 auto; padding: 10px 9px; font-size: 14px; white-space: nowrap; }
+.modalHeader .addSearchWrap { position: relative; flex: 1 1 0; min-width: 0; }
+.modalHeader .addSearchWrap input { width: 100%; padding-right: 32px; font-size: 16px; }
+.modalHeader .addSearchWrap #clearSearch {
+  position: absolute; right: 3px; top: 50%; transform: translateY(-50%);
+  background: transparent; padding: 6px 8px; font-size: 20px;
+}
+@media(max-width:380px) {
+  .modalHeader { padding: 9px 8px; gap: 5px; }
+  .modalHeader > button { font-size: 12px; padding: 10px 7px; }
+  .modalHeader .addSearchWrap input { padding-left: 8px; }
+}
 </style>
 </head>
 
@@ -832,12 +847,14 @@ body.cloud-booting #listView::before{content:"Hämtar inköpslistan…";display:
   <div class="modalHeader">
     <button id="closeAdd">Klar</button>
 
-    <input id="addSearch" type="text"
-      placeholder="Hitta eller lägg till"
-      autocomplete="off"
-      aria-label="Sök bland varor">
-
-    <button id="clearSearch" aria-label="Rensa sökning">×</button>
+    <div class="addSearchWrap">
+      <input id="addSearch" type="text"
+        placeholder="Hitta eller lägg till"
+        autocomplete="off"
+        aria-label="Sök bland varor">
+      <button id="clearSearch" type="button" aria-label="Rensa sökning">×</button>
+    </div>
+    <button class="primary" id="addTyped" type="button">+ Lägg till</button>
   </div>
 
   <div class="modalHint">
@@ -848,11 +865,6 @@ body.cloud-booting #listView::before{content:"Hämtar inköpslistan…";display:
 
   <div class="modalList" id="libraryList"></div>
 
-  <div class="modalFooter">
-    <button class="primary" id="addTyped">
-      + Lägg till det jag skrivit
-    </button>
-  </div>
 </div>
 
 <dialog id="editDialog" class="editDialog">
@@ -1617,10 +1629,11 @@ function openAdd() {
   requestAnimationFrame(() => $('addSearch').focus());
 }
 
-function resetAddSearch() {
-  $('addSearch').value='';
+function resetAddSearch(keepKeyboard = false) {
+  $('addSearch').value = '';
+  if (!keepKeyboard) $('addSearch').blur();
   renderLibrary();
-  $('addSearch').focus();
+  if (keepKeyboard) $('addSearch').focus();
 }
 function closeAdd() {
   $('addModal').classList.add('hidden');
@@ -1671,7 +1684,7 @@ function renderLibrary() {
 
     choose.addEventListener('click',() => {
       add(x.name);
-      resetAddSearch();
+      resetAddSearch(false);
     });
 
     const del = document.createElement('button');
@@ -1733,7 +1746,7 @@ $('addSearch').addEventListener('keydown',e => {
 
     if (value.trim()) {
       add(value);
-      resetAddSearch();
+      resetAddSearch(true);
     }
   }
 
@@ -1745,7 +1758,7 @@ $('addTyped').addEventListener('click',() => {
 
   if (value.trim()) {
     add(value);
-    resetAddSearch();
+    resetAddSearch(true);
   }
 });
 
