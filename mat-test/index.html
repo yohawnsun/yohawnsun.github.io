@@ -604,6 +604,21 @@ body.cloud-booting #listView::before{content:"Hämtar inköpslistan…";display:
 .syncBadge.error{color:#a53c4c}
 .undoToast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:3000;background:#173c44;color:white;padding:12px;border-radius:12px;display:flex;gap:15px;align-items:center;max-width:95vw;box-shadow:0 8px 25px #0004}
 .undoToast button{background:white;color:#155763}
+
+/* MVP 1.2: Sök, lägg till och klar förblir åtkomliga över tangentbordet. */
+.modalHeader { gap: 7px; }
+.modalHeader > button { flex: 0 0 auto; padding: 10px 9px; font-size: 14px; white-space: nowrap; }
+.modalHeader .addSearchWrap { position: relative; flex: 1 1 0; min-width: 0; }
+.modalHeader .addSearchWrap input { width: 100%; padding-right: 32px; font-size: 16px; }
+.modalHeader .addSearchWrap #clearSearch {
+  position: absolute; right: 3px; top: 50%; transform: translateY(-50%);
+  background: transparent; padding: 6px 8px; font-size: 20px;
+}
+@media(max-width:380px) {
+  .modalHeader { padding: 9px 8px; gap: 5px; }
+  .modalHeader > button { font-size: 12px; padding: 10px 7px; }
+  .modalHeader .addSearchWrap input { padding-left: 8px; }
+}
 </style>
 </head>
 
@@ -719,10 +734,14 @@ body.cloud-booting #listView::before{content:"Hämtar inköpslistan…";display:
           <button id="syncLogout">Logga ut</button>
         </div>
         <div id="syncOwnerControls" class="hidden" style="margin-top:12px">
-          <label for="syncInviteEmail">Bjud in befintlig användare</label>
+          <h3 id="syncInviteTarget">Dela vald lista</h3>
+          <label for="syncInviteEmail">Bjud in via e-postadress</label>
           <input id="syncInviteEmail" type="email" placeholder="E-postadress till personen">
           <button id="syncInvite">Ge tillgång till listan</button>
-          <p class="muted">Personen måste först ha loggat in i Matlistan minst en gång. Dela sedan adressen till Matlistan.</p>
+          <p class="muted">Du kan bjuda in även innan personen har loggat in. Be personen öppna Matlistan med samma e-postadress.</p>
+          <h3 style="margin-top:14px">Medlemmar och väntande inbjudningar</h3>
+          <div id="syncMembers" class="route"></div>
+          <button id="syncMembersRefresh" type="button">Uppdatera medlemmar</button>
         </div>
         <p class="muted">Vid skapande väljer du om din befintliga lokala inköpslista ska kopieras till molnet. Recept och veckomeny stannar på den här enheten.</p>
       </div>
@@ -826,29 +845,26 @@ body.cloud-booting #listView::before{content:"Hämtar inköpslistan…";display:
      aria-label="Lägg till vara">
 
   <div class="modalHeader">
-    <button id="closeAdd">Avbryt</button>
+    <button id="closeAdd">Klar</button>
 
-    <input id="addSearch" type="text"
-      placeholder="Hitta eller lägg till"
-      autocomplete="off"
-      aria-label="Sök bland varor">
-
-    <button id="clearSearch" aria-label="Rensa sökning">×</button>
+    <div class="addSearchWrap">
+      <input id="addSearch" type="text"
+        placeholder="Hitta eller lägg till"
+        autocomplete="off"
+        aria-label="Sök bland varor">
+      <button id="clearSearch" type="button" aria-label="Rensa sökning">×</button>
+    </div>
+    <button class="primary" id="addTyped" type="button">+ Lägg till</button>
   </div>
 
   <div class="modalHint">
-    Tryck på en vara för att lägga till.
+    Lägg till flera varor i följd. Tryck Klar när du är färdig.
     Enter lägger till exakt det du skrivit.
     Papperskorgen tar bort varan ur biblioteket.
   </div>
 
   <div class="modalList" id="libraryList"></div>
 
-  <div class="modalFooter">
-    <button class="primary" id="addTyped">
-      + Lägg till det jag skrivit
-    </button>
-  </div>
 </div>
 
 <dialog id="editDialog" class="editDialog">
@@ -964,6 +980,7 @@ if (!data || !Array.isArray(data.zones) || !Array.isArray(data.items)) {
 data.memory ??= {};
 data.catalog ??= {};
 data.deletedCatalog ??= {};
+data.recentItems ??= [];
 
 data.items.forEach(x => {
   x.name = proper(x.name);
@@ -1215,6 +1232,8 @@ async function chooseList(listId) {
   cloudStatus('Hämtar gemensam lista…');
   if(renderCached(listId)) cloudStatus('Visar sparad lista. Kontrollerar synkronisering…');
   $('syncOwnerControls').classList.toggle('hidden',activeOwnerId !== currentUser.id);
+  $('syncInviteTarget').textContent='Dela: '+($('syncListSelect').selectedOptions[0]?.textContent || 'vald lista');
+  if(activeOwnerId===currentUser.id) refreshMembers();
   await fetchCloud();
   if(cloudWritable) subscribeCloud();
 }
@@ -1243,7 +1262,13 @@ async function cloudInit() {
     $('syncLoggedIn').classList.toggle('hidden',!user);
     $('syncAccount').textContent=user ? 'Inloggad: '+user.email : '';
     setTimeout(async()=>{
-      try { if (user) await listChoices(null); else await chooseList(null); }
+      try {
+        if(user){
+          const claim=await client.rpc('claim_list_invitations');
+          if(claim.error)console.warn('Inbjudningar:',claim.error.message);
+          await listChoices(null);
+        } else await chooseList(null);
+      }
       catch(e) {bootDone();cloudStatus('Kunde inte läsa listorna: '+e.message,true);}
     },0);
   });
@@ -1308,19 +1333,46 @@ $('syncLocal').addEventListener('click',async()=>{
 });
 $('syncRefresh').addEventListener('click',async()=>{
   if (activeListId) {await saveChain;await fetchCloud();}
-  else if (currentUser) await listChoices(null);
+  else if (currentUser) {await client.rpc('claim_list_invitations');await listChoices(null);}
 });
 $('syncLogout').addEventListener('click',async()=>{
   await saveChain;
   const {error}=await client.auth.signOut();
   if (error) {bootDone();cloudStatus(error.message,true);}
 });
+async function refreshMembers(){
+  if(!activeListId || activeOwnerId!==currentUser?.id)return;
+  const listId=activeListId;
+  const host=$('syncMembers');host.replaceChildren();
+  const {data:members,error}=await client.rpc('list_member_details',{p_list_id:listId});
+  if(error){host.textContent='Kunde inte läsa medlemmar: '+error.message;return;}
+  if(activeListId!==listId)return;
+  for(const m of members||[]){
+    const row=document.createElement('div');row.className='routeRow';
+    const label=document.createElement('span');label.className='label';
+    label.textContent=(m.email||'Okänd')+(m.status==='pending'?' (väntar)':'')+(m.role==='owner'?' (ägare)':'');
+    row.append(label);
+    if(m.role!=='owner'){
+      const btn=document.createElement('button');btn.className='danger';btn.textContent='Ta bort';
+      btn.onclick=async()=>{
+        if(!confirm('Ta bort åtkomst för '+m.email+'?'))return;
+        const {error}=await client.rpc('remove_list_member_by_email',{p_list_id:listId,p_email:m.email});
+        if(error)cloudStatus('Kunde inte ta bort: '+error.message,true);
+        else {cloudStatus('Åtkomst borttagen');await refreshMembers();}
+      };
+      row.append(btn);
+    }
+    host.append(row);
+  }
+}
+$('syncMembersRefresh').addEventListener('click',refreshMembers);
 $('syncInvite').addEventListener('click',async()=>{
   if (!activeListId || activeOwnerId!==currentUser?.id) return;
   const email=$('syncInviteEmail').value.trim();
   if (!email || !$('syncInviteEmail').checkValidity()) {alert('Ange giltig e-postadress.');return;}
-  const {error}=await client.rpc('add_list_member_by_email',{p_list_id:activeListId,p_email:email});
-  cloudStatus(error ? 'Kunde inte lägga till: '+error.message : 'Åtkomst tillagd. Be personen logga in i Matlistan.',!!error);
+  const {error}=await client.rpc('invite_list_member',{p_list_id:activeListId,p_email:email});
+  cloudStatus(error ? 'Kunde inte bjuda in: '+error.message : 'Inbjudan registrerad. Be personen öppna Matlistan med den adressen.',!!error);
+  if(!error){$('syncInviteEmail').value='';await refreshMembers();}
 });
 
 function save() {
@@ -1394,7 +1446,8 @@ function add(name) {
 
   data.catalog[key] = {
     name: x.name,
-    zone: x.zone
+    zone: x.zone,
+    lastUsed: new Date().toISOString()
   };
 
   save();
@@ -1562,29 +1615,26 @@ function renderList() {
 function updateModalHeight() {
   const viewport = window.visualViewport;
   if (!viewport) return;
-
-  document.documentElement.style.setProperty(
-    '--visible-height',
-    viewport.height + 'px'
-  );
+  document.documentElement.style.setProperty('--visible-height', viewport.height + 'px');
 }
-
 if (window.visualViewport) {
   window.visualViewport.addEventListener('resize', updateModalHeight);
   window.visualViewport.addEventListener('scroll', updateModalHeight);
 }
-
 function openAdd() {
   $('addSearch').value = '';
   $('addModal').classList.remove('hidden');
   updateModalHeight();
   renderLibrary();
-
-  requestAnimationFrame(() => {
-    $('addSearch').focus();
-  });
+  requestAnimationFrame(() => $('addSearch').focus());
 }
 
+function resetAddSearch(keepKeyboard = false) {
+  $('addSearch').value = '';
+  if (!keepKeyboard) $('addSearch').blur();
+  renderLibrary();
+  if (keepKeyboard) $('addSearch').focus();
+}
 function closeAdd() {
   $('addModal').classList.add('hidden');
   $('addSearch').blur();
@@ -1602,9 +1652,16 @@ function renderLibrary() {
       ? Number(!norm(a.name).startsWith(q)) -
         Number(!norm(b.name).startsWith(q)) ||
         a.name.localeCompare(b.name,'sv')
-      : a.name.localeCompare(b.name,'sv')
+      : String(b.lastUsed || '').localeCompare(String(a.lastUsed || '')) ||
+        a.name.localeCompare(b.name,'sv')
     );
 
+  if (!q && entries.some(x=>x.lastUsed)) {
+    const label=document.createElement('div');
+    label.className='modalHint';
+    label.textContent='Senast använda varor först';
+    host.append(label);
+  }
   entries.forEach(x => {
     const row = document.createElement('div');
     row.className = 'libraryRow';
@@ -1627,7 +1684,7 @@ function renderLibrary() {
 
     choose.addEventListener('click',() => {
       add(x.name);
-      closeAdd();
+      resetAddSearch(false);
     });
 
     const del = document.createElement('button');
@@ -1689,7 +1746,7 @@ $('addSearch').addEventListener('keydown',e => {
 
     if (value.trim()) {
       add(value);
-      closeAdd();
+      resetAddSearch(true);
     }
   }
 
@@ -1701,7 +1758,7 @@ $('addTyped').addEventListener('click',() => {
 
   if (value.trim()) {
     add(value);
-    closeAdd();
+    resetAddSearch(true);
   }
 });
 
