@@ -659,6 +659,25 @@ body.cloud-booting #listView::before{content:"Hämtar inköpslistan…";display:
 #recipeModal .recipeModalBody{min-height:0;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #recipeModal .modalHeader{flex-shrink:0}
 html.recipe-search-open,body.recipe-search-open{overscroll-behavior:none}
+  /* Ny9: Dagredigeraren följer iPhones synliga viewport vid tangentbord. */
+  #dayEditorModal{
+    position:fixed!important;
+    top:var(--day-viewport-top,0px)!important;
+    left:var(--day-viewport-left,0px)!important;
+    right:auto!important;
+    width:var(--day-viewport-width,100%)!important;
+    height:var(--day-viewport-height,100dvh)!important;
+    max-height:none!important;
+    overflow:hidden;
+    z-index:2500;
+  }
+  #dayEditorModal .modalHeader{flex:0 0 auto}
+  #dayEditorModal .recipeModalBody{
+    flex:1 1 auto;min-height:0;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    padding-bottom:24px;
+  }
+  html.day-editor-open,body.day-editor-open{overflow:hidden;overscroll-behavior:none}
 </style>
 </head>
 
@@ -810,15 +829,12 @@ html.recipe-search-open,body.recipe-search-open{overscroll-behavior:none}
         </div>
         <div id="syncOwnerControls" class="hidden" style="margin-top:12px">
           <h3 id="syncInviteTarget">Dela vald lista</h3>
-          <label for="syncInviteEmail">Bjud in via e-postadress</label>
+          <label for="syncInviteEmail">Lägg till befintlig användare via e-postadress</label>
           <input id="syncInviteEmail" type="email" placeholder="E-postadress till personen">
           <button id="syncInvite">Ge tillgång till listan</button>
-          <p class="muted">Du kan bjuda in även innan personen har loggat in. Be personen öppna Matlistan med samma e-postadress.</p>
-          <h3 style="margin-top:14px">Medlemmar och väntande inbjudningar</h3>
-          <div id="syncMembers" class="route"></div>
-          <button id="syncMembersRefresh" type="button">Uppdatera medlemmar</button>
+          <p class="muted">Personen måste först ha loggat in i Matlistan och bekräftat sin e-postadress. Endast listans ägare kan ge åtkomst.</p>
         </div>
-        <p class="muted">Vid skapande väljer du om din befintliga lokala inköpslista ska kopieras till molnet. Recept och veckomeny stannar på den här enheten.</p>
+        <p class="muted">Inköpslista, recept och veckomeny synkroniseras för den valda gemensamma listan. Befintliga lokala recept förs över första gången om molnlistan saknar recept.</p>
       </div>
     </section>
     <section class="panel">
@@ -1137,7 +1153,7 @@ let cloudLoading = false;
 const clone = x => JSON.parse(JSON.stringify(x));
 function cacheKey(listId){return CLOUD_CACHE_PREFIX+(currentUser?.id||'unknown')+'-'+listId;}
 function cachedShared(listId){try{const c=JSON.parse(localStorage.getItem(cacheKey(listId)));return Array.isArray(c?.items)&&Array.isArray(c?.zones)?c:null;}catch{return null;}}
-function renderCached(listId){const c=cachedShared(listId);if(!c)return false;data={...clone(c),recipes:localData.recipes||[],weeklyPlan:localData.weeklyPlan||[]};ensureMeals();renderAll();bootDone();return true;}
+function renderCached(listId){const c=cachedShared(listId);if(!c)return false;data={...clone(c),recipes:c.recipes||[],weeklyPlan:c.weeklyPlan||[]};ensureMeals();renderAll();bootDone();return true;}
 let undoTimer=null;
 function offerUndo(label,restore){
   clearTimeout(undoTimer);
@@ -1166,7 +1182,8 @@ function renderAll() {
 function cloudFields() {
   return {
     zones: clone(data.zones), memory: clone(data.memory),
-    catalog: clone(data.catalog), deleted_catalog: clone(data.deletedCatalog)
+    catalog: clone(data.catalog), deleted_catalog: clone(data.deletedCatalog),
+    recipes: clone(data.recipes || []), weekly_plan: clone(data.weeklyPlan || [])
   };
 }
 function cloudSnapshot() {
@@ -1208,19 +1225,32 @@ async function fetchCloud() {
     const s=b.data || {};
     const incoming={
       items:a.data.map(rowItem), zones:s.zones || [], memory:s.memory || {},
-      catalog:s.catalog || {}, deletedCatalog:s.deleted_catalog || {}
+      catalog:s.catalog || {}, deletedCatalog:s.deleted_catalog || {},
+      recipes:Array.isArray(s.recipes)?s.recipes:[],
+      weeklyPlan:Array.isArray(s.weekly_plan)?s.weekly_plan:[]
     };
     knownCloud = {items:clone(incoming.items),settings:{
       zones:clone(incoming.zones),memory:clone(incoming.memory),
-      catalog:clone(incoming.catalog),deleted_catalog:clone(incoming.deletedCatalog)
+      catalog:clone(incoming.catalog),deleted_catalog:clone(incoming.deletedCatalog),
+      recipes:clone(incoming.recipes),weekly_plan:clone(incoming.weeklyPlan)
     },settingsUpdatedAt:s.updated_at||null};
-    data={...incoming,recipes:localData.recipes || [],weeklyPlan:localData.weeklyPlan || []};
+    data=incoming;
     ensureMeals();
     localStorage.setItem(cacheKey(listId),JSON.stringify(incoming));
     cloudWritable=true;bootDone();
+    // Första anslutningen: migrera endast om molnlistan saknar recept/veckoplan.
+    // Lokal kopia behålls som säkerhetskopia tills molnskrivningen bekräftats.
+    if(s.recipes===null || s.weekly_plan===null){
+      const localRecipes=Array.isArray(localData.recipes)?localData.recipes:[];
+      const localWeek=Array.isArray(localData.weeklyPlan)?localData.weeklyPlan:[];
+      if(s.recipes===null && localRecipes.length)data.recipes=clone(localRecipes);
+      if(s.weekly_plan===null && localWeek.some(d=>d.text||d.recipeId||d.temporaryRecipe))data.weeklyPlan=clone(localWeek);
+      ensureMeals();
+      queueCloudSave();
+    }
     renderAll();
     cloudStatus('Synkroniserad: '+($('syncListSelect').selectedOptions[0]?.textContent || 'Gemensam lista'));
-  } catch(e) {cloudWritable=false;if(!cachedShared(activeListId)){data={items:[],zones:[],memory:{},catalog:{},deletedCatalog:{},recipes:localData.recipes||[],weeklyPlan:localData.weeklyPlan||[]};renderAll();}bootDone();cloudStatus('Offline: senast sparade lista visas endast för läsning. '+e.message,true);}
+  } catch(e) {cloudWritable=false;if(!cachedShared(activeListId)){data={items:[],zones:[],memory:{},catalog:{},deletedCatalog:{},recipes:[],weeklyPlan:[]};renderAll();}bootDone();cloudStatus('Offline: senast sparade lista visas endast för läsning. '+e.message,true);}
   finally { cloudLoading=false; }
 }
 function scheduleCloudReload() {
@@ -1285,7 +1315,8 @@ function queueCloudSave() {
     }else snapshot.settingsUpdatedAt=before.settingsUpdatedAt;
     knownCloud=snapshot;
     // Cache uppdateras först efter bekräftad skrivning.
-    const confirmed={items:snapshot.items,zones:snapshot.settings.zones,memory:snapshot.settings.memory,catalog:snapshot.settings.catalog,deletedCatalog:snapshot.settings.deleted_catalog};
+    const confirmed={items:snapshot.items,zones:snapshot.settings.zones,memory:snapshot.settings.memory,catalog:snapshot.settings.catalog,deletedCatalog:snapshot.settings.deleted_catalog,
+        recipes:snapshot.settings.recipes,weeklyPlan:snapshot.settings.weekly_plan};
     localStorage.setItem(cacheKey(listId),JSON.stringify(confirmed));
     cloudStatus('Synkroniserad');
   }).catch(e=>{
@@ -1311,7 +1342,6 @@ async function chooseList(listId) {
   if(renderCached(listId)) cloudStatus('Visar sparad lista. Kontrollerar synkronisering…');
   $('syncOwnerControls').classList.toggle('hidden',activeOwnerId !== currentUser.id);
   $('syncInviteTarget').textContent='Dela: '+($('syncListSelect').selectedOptions[0]?.textContent || 'vald lista');
-  if(activeOwnerId===currentUser.id) refreshMembers();
   await fetchCloud();
   if(cloudWritable) subscribeCloud();
 }
@@ -1342,8 +1372,6 @@ async function cloudInit() {
     setTimeout(async()=>{
       try {
         if(user){
-          const claim=await client.rpc('claim_list_invitations');
-          if(claim.error)console.warn('Inbjudningar:',claim.error.message);
           await listChoices(null);
         } else await chooseList(null);
       }
@@ -1384,7 +1412,7 @@ $('syncCreate').addEventListener('click',async()=>{
     const r=await client.from('shopping_lists').insert({name:name.trim(),created_by:currentUser.id}).select('id').single();
     if (r.error) throw r.error;
     const listId=r.data.id;
-    const source=copy ? clone(localData) : {items:[],zones:[],memory:{},catalog:{},deletedCatalog:{}};
+    const source=copy ? clone(localData) : {items:[],zones:[],memory:{},catalog:{},deletedCatalog:{},recipes:[],weeklyPlan:[]};
     const savedData=data; data=source; prepareCloudIds();
     const snapshot=cloudSnapshot(); data=savedData;
     const settings=await client.from('list_settings').insert({list_id:listId,...snapshot.settings});
@@ -1411,46 +1439,20 @@ $('syncLocal').addEventListener('click',async()=>{
 });
 $('syncRefresh').addEventListener('click',async()=>{
   if (activeListId) {await saveChain;await fetchCloud();}
-  else if (currentUser) {await client.rpc('claim_list_invitations');await listChoices(null);}
+  else if (currentUser) {await listChoices(null);}
 });
 $('syncLogout').addEventListener('click',async()=>{
   await saveChain;
   const {error}=await client.auth.signOut();
   if (error) {bootDone();cloudStatus(error.message,true);}
 });
-async function refreshMembers(){
-  if(!activeListId || activeOwnerId!==currentUser?.id)return;
-  const listId=activeListId;
-  const host=$('syncMembers');host.replaceChildren();
-  const {data:members,error}=await client.rpc('list_member_details',{p_list_id:listId});
-  if(error){host.textContent='Kunde inte läsa medlemmar: '+error.message;return;}
-  if(activeListId!==listId)return;
-  for(const m of members||[]){
-    const row=document.createElement('div');row.className='routeRow';
-    const label=document.createElement('span');label.className='label';
-    label.textContent=(m.email||'Okänd')+(m.status==='pending'?' (väntar)':'')+(m.role==='owner'?' (ägare)':'');
-    row.append(label);
-    if(m.role!=='owner'){
-      const btn=document.createElement('button');btn.className='danger';btn.textContent='Ta bort';
-      btn.onclick=async()=>{
-        if(!confirm('Ta bort åtkomst för '+m.email+'?'))return;
-        const {error}=await client.rpc('remove_list_member_by_email',{p_list_id:listId,p_email:m.email});
-        if(error)cloudStatus('Kunde inte ta bort: '+error.message,true);
-        else {cloudStatus('Åtkomst borttagen');await refreshMembers();}
-      };
-      row.append(btn);
-    }
-    host.append(row);
-  }
-}
-$('syncMembersRefresh').addEventListener('click',refreshMembers);
 $('syncInvite').addEventListener('click',async()=>{
   if (!activeListId || activeOwnerId!==currentUser?.id) return;
   const email=$('syncInviteEmail').value.trim();
   if (!email || !$('syncInviteEmail').checkValidity()) {alert('Ange giltig e-postadress.');return;}
-  const {error}=await client.rpc('invite_list_member',{p_list_id:activeListId,p_email:email});
-  cloudStatus(error ? 'Kunde inte bjuda in: '+error.message : 'Inbjudan registrerad. Be personen öppna Matlistan med den adressen.',!!error);
-  if(!error){$('syncInviteEmail').value='';await refreshMembers();}
+  const {error}=await client.rpc('add_list_member_by_email',{p_list_id:activeListId,p_email:email});
+  cloudStatus(error ? 'Kunde inte ge åtkomst: '+error.message : 'Åtkomst tillagd. Personen kan nu välja den gemensamma listan.',!!error);
+  if(!error){$('syncInviteEmail').value='';}
 });
 
 function save() {
@@ -1466,7 +1468,7 @@ function save() {
       localData=clone(data);
       localStorage.setItem(LOCAL_KEY,JSON.stringify(localData));
     } else {
-      // Bekräftad molncache hanteras i queueCloudSave.
+      // Lokal säkerhetskopia av recept/vecka bevaras även vid molnläge.
       localData.recipes=clone(data.recipes || []);
       localData.weeklyPlan=clone(data.weeklyPlan || []);
       localStorage.setItem(LOCAL_KEY,JSON.stringify(localData));
@@ -1993,6 +1995,26 @@ function renderWeek() {
     row.append(button);host.append(row);
   });
 }
+function updateDayViewport(){
+  if($('dayEditorModal').classList.contains('hidden'))return;
+  const v=window.visualViewport;
+  const root=document.documentElement;
+  root.style.setProperty('--day-viewport-top',(v?.offsetTop||0)+'px');
+  root.style.setProperty('--day-viewport-left',(v?.offsetLeft||0)+'px');
+  root.style.setProperty('--day-viewport-width',(v?.width||window.innerWidth)+'px');
+  root.style.setProperty('--day-viewport-height',Math.max(180,v?.height||window.innerHeight)+'px');
+}
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',updateDayViewport);
+  window.visualViewport.addEventListener('scroll',updateDayViewport);
+}
+window.addEventListener('orientationchange',updateDayViewport);
+$('dayOwnMeal').addEventListener('focus',()=>{
+  updateDayViewport();
+  requestAnimationFrame(updateDayViewport);
+  setTimeout(updateDayViewport,300);
+});
+$('dayOwnMeal').addEventListener('blur',()=>setTimeout(updateDayViewport,100));
 function openDayEditor(index){
   ensureMeals();editingDayIndex=index;
   const d=data.weeklyPlan[index];
@@ -2001,11 +2023,15 @@ function openDayEditor(index){
   $('dayOwnStatus').textContent='';
   $('daySaveTemporary').classList.toggle('hidden',!d.temporaryRecipe);
   $('dayViewRecipe').classList.toggle('hidden',!d.temporaryRecipe && !d.recipeId);
+  document.documentElement.classList.add('day-editor-open');
+  document.body.classList.add('day-editor-open');
   $('dayEditorModal').classList.remove('hidden');
-  updateModalHeight();
+  updateDayViewport();
 }
 function closeDayEditor(){
   $('dayEditorModal').classList.add('hidden');
+  document.documentElement.classList.remove('day-editor-open');
+  document.body.classList.remove('day-editor-open');
   $('dayOwnMeal').blur();editingDayIndex=null;renderWeek();
 }
 $('dayEditorClose').onclick=closeDayEditor;
