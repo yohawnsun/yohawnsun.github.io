@@ -1,0 +1,3017 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<title>Matlistan | Surmi.se</title>
+<meta name="theme-color" content="#0c6076">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+<style>
+:root {
+  font-family: system-ui,-apple-system,Arial,sans-serif;
+  color: #12363e;
+  background: #f3f6f6;
+}
+
+* { box-sizing: border-box; }
+
+html,body {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+button,input,textarea,select { font: inherit; }
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 15px;
+  background: #e4f0f1;
+  color: #155763;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #61adff;
+}
+
+button.primary { background: #087d88; color: white; }
+button.danger { color: #a53c4c; background: #fff1f1; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px max(16px,calc((100vw - 860px)/2));
+  background: #f6f8f9;
+  border-bottom: 1px solid #e2e8eb;
+}
+
+.brand {
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: -.05em;
+}
+
+.dot { color: #c64f75; }
+
+.crumb {
+  font-size: 10px;
+  letter-spacing: .15em;
+  font-weight: 750;
+  color: #77919b;
+}
+
+.cart {
+  background: white;
+  border: 1px solid #dce6e8;
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.hero {
+  max-width: 880px;
+  margin: auto;
+  padding: 28px 16px 4px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: .2em;
+  font-weight: 800;
+  color: #31737d;
+}
+
+.heroLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero h1 {
+  font-size: clamp(36px,7vw,54px);
+  letter-spacing: -.055em;
+  margin: 8px 0;
+  color: #092f34;
+}
+
+.pill {
+  font-size: 12px;
+  border: 1px solid #dce6e7;
+  border-radius: 30px;
+  background: white;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+main {
+  max-width: 880px;
+  margin: auto;
+  padding: 12px 16px 70px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tabs button[aria-selected=true] {
+  background: #087d88;
+  color: white;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #e0e9e9;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px #12343b09;
+}
+
+h2 { font-size: 19px; margin: 0 0 12px; }
+h3 { font-size: 16px; margin: 0 0 9px; }
+
+.muted {
+  font-size: 13px;
+  color: #627b7e;
+  line-height: 1.5;
+}
+
+.wide {
+  width: 100%;
+  padding: 15px;
+  font-weight: 750;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+input[type=text],textarea,select {
+  border: 1px solid #bdcccd;
+  border-radius: 9px;
+  padding: 11px;
+  background: white;
+  color: #163b44;
+  width: 100%;
+}
+
+textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.hidden { display: none!important; }
+
+.section {
+  background: white;
+  border: 1px solid #e0e8e8;
+  border-radius: 13px;
+  margin: 14px 0;
+  overflow: hidden;
+}
+
+.sectionHead {
+  background: #dce9e9;
+  padding: 12px 14px;
+  font-weight: 750;
+  color: #173c44;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.sectionHead .grip {
+  font-size: 20px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 55px;
+  padding: 10px 13px;
+  border-top: 1px solid #e4ebeb;
+  cursor: pointer;
+}
+
+.item:active { background: #eaf4f4; }
+.item span { flex: 1; overflow-wrap: anywhere; }
+
+.item.done span {
+  text-decoration: line-through;
+  color: #9ca9a9;
+}
+
+.item input {
+  width: 20px;
+  height: 20px;
+  accent-color: #087d88;
+}
+
+.item button { padding: 7px 12px; }
+
+.route {
+  display: grid;
+  gap: 8px;
+}
+
+.routeRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #f0f7f7;
+  border: 1px solid #cfe1e1;
+  padding: 10px;
+  border-radius: 11px;
+}
+
+.routeRow .grip {
+  touch-action: none;
+  font-size: 24px;
+  padding: 4px 9px;
+  background: #dceced;
+  border-radius: 8px;
+  cursor: grab;
+}
+
+.routeRow .label { flex: 1; }
+.routeRow button { padding: 7px 10px; }
+
+.ghost {
+  position: fixed!important;
+  pointer-events: none!important;
+  z-index: 9999;
+  background: #e9f7f7!important;
+  border: 2px solid #0b9da6!important;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px #12343b50;
+  opacity: .95;
+}
+
+.placeholder {
+  background: #d7f0f1;
+  border: 2px dashed #0b9da6;
+  border-radius: 12px;
+}
+
+.map {
+  height: 390px;
+  position: relative;
+  border: 3px solid #8badae;
+  border-radius: 12px;
+  background-color: #f6faf9;
+  background-image:
+    linear-gradient(#dbe9e7 1px,transparent 1px),
+    linear-gradient(90deg,#dbe9e7 1px,transparent 1px);
+  background-size: 24px 24px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.zone {
+  position: absolute;
+  border: 2px solid #0b7d87;
+  border-radius: 10px;
+  background: #c9e8e8;
+  min-width: 55px;
+  min-height: 48px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+  font-size: 13px;
+}
+
+.zone.selected {
+  border-color: #416cdb;
+  box-shadow: 0 0 0 3px #416cdb35;
+}
+
+.zone small {
+  font-size: 10px;
+  overflow: hidden;
+  max-height: 45px;
+}
+
+.resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: #0b7d87;
+  color: white;
+  border-radius: 7px 0 6px 0;
+  padding: 1px 5px;
+  cursor: nwse-resize;
+}
+
+.editor,.backup {
+  background: #f1f7f7;
+  border: 1px solid #dce8e8;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+.editor label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 10px 0 5px;
+}
+
+.editor input[type=number] {
+  width: 100px;
+  padding: 9px;
+  border: 1px solid #b9cece;
+  border-radius: 8px;
+}
+
+dialog {
+  border: 0;
+  padding: 0;
+  border-radius: 17px;
+  box-shadow: 0 20px 70px #071a2370;
+  color: #12363e;
+}
+
+dialog::backdrop { background: #0b2229a8; }
+
+.editDialog {
+  width: min(92vw,440px);
+  padding: 22px;
+}
+
+.editDialog label {
+  display: block;
+  font-weight: 650;
+  margin: 14px 0 5px;
+}
+
+.editDialog select { width: 100%; }
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100dvh;
+  height: var(--visible-height, 100dvh);
+  z-index: 1000;
+  background: #f8fafa;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modalHeader {
+  padding: 12px 15px;
+  background: #f3f8f8;
+  border-bottom: 1px solid #dce8e8;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.modalHeader button { padding: 10px; }
+
+.modalHeader input {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+}
+
+.modalList {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 25vh;
+}
+
+.libraryRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #e2ebeb;
+  min-height: 61px;
+  padding: 4px 14px;
+}
+
+.librarySelect {
+  flex: 1;
+  text-align: left;
+  background: transparent;
+  padding: 12px 3px;
+  color: #163a42;
+}
+
+.librarySelect strong {
+  display: block;
+  font-weight: 550;
+}
+
+.librarySelect small {
+  display: block;
+  color: #668085;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.trash {
+  background: transparent;
+  padding: 9px;
+  color: #71888b;
+  font-size: 21px;
+}
+
+.modalHint {
+  padding: 10px 15px;
+  font-size: 12px;
+  color: #607b7e;
+  background: #f5fafa;
+}
+
+.modalFooter {
+  padding: 10px 15px;
+  background: white;
+  border-top: 1px solid #e2eaea;
+}
+
+.modalFooter button { width: 100%; }
+
+@media(max-width:480px) {
+  header { padding: 10px 13px; }
+  .hero { padding: 22px 12px 0; }
+  main { padding: 10px 10px 60px; }
+  .panel { padding: 13px; }
+  .hero h1 { font-size: 40px; }
+  .zone { font-size: 11px; padding: 4px; }
+}
+
+.mealDay {
+  padding:12px 0;
+  border-bottom:1px solid var(--line,#ddd);
+}
+
+.mealDay label {
+  display:block;
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+.mealDay select,.mealDay input {
+  width:100%;
+  margin:4px 0;
+}
+
+.recipeCard {
+  padding:12px 0;
+  border-bottom:1px solid var(--line,#ddd);
+}
+
+.recipeCard .row {
+  margin-top:8px;
+  flex-wrap:wrap;
+}
+
+.ingredientRow {
+  display:grid;
+  grid-template-columns:1fr 75px 85px auto;
+  gap:6px;
+  margin:8px 0;
+  align-items:center;
+}
+
+.ingredientRow input {
+  min-width:0;
+  width:100%;
+}
+
+@media(max-width:430px) {
+  .ingredientRow {
+    grid-template-columns:1fr 58px 65px auto;
+  }
+  .tabs button {
+    font-size:13px;
+    padding:10px 7px;
+  }
+}
+
+.pickItem {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:13px 4px;
+  border-bottom:1px solid var(--line,#444);
+  cursor:pointer;
+}
+
+.pickItem input {
+  width:23px;
+  height:23px;
+  accent-color:#80b83d;
+}
+
+.pickItem span { flex:1; }
+.pickItem small { opacity:.65; }
+
+/*
+ * AVBOCKADE VAROR
+ * Endast denna design är ändrad.
+ */
+.completedSection {
+  margin-top:28px;
+  background:#f1f3f3;
+  border:1px dashed #b8c8c9;
+  border-radius:13px;
+}
+
+.completedSection .sectionHead {
+  background:#e2e7e7;
+  color:#647779;
+  cursor:default;
+  border-bottom:1px dashed #c5d0d0;
+}
+
+.completedSection .item {
+  background:#f5f7f7;
+  color:#91a0a1;
+}
+
+.completedSection .item span {
+  text-decoration:line-through;
+  color:#91a0a1;
+}
+
+.completedSection .item input {
+  accent-color:#82999b;
+}
+
+.completedActions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:12px;
+  background:#e9eeee;
+  border-top:1px dashed #c5d0d0;
+}
+
+.completedActions button {
+  flex:1;
+  min-width:130px;
+}
+
+
+.syncStatus { padding:10px 12px; background:#f0f7f7; border-radius:10px; margin:10px 0; font-size:13px; }
+.syncStatus.error { background:#fff1f1; color:#a53c4c; }
+.syncPanel input { margin:6px 0 10px; }
+.syncPanel button { margin:3px 3px 3px 0; }
+
+.syncPanel input[type=email],.syncPanel input[type=text]{width:100%;border:1px solid #bdcccd;border-radius:9px;padding:11px;background:white;color:#163b44}
+body.cloud-booting #items,body.cloud-booting #openAdd,body.cloud-booting #showImport{visibility:hidden}
+body.cloud-booting #listView::before{content:"Hämtar inköpslistan…";display:block;padding:15px;color:#627b7e}
+.syncBadge{font-size:12px;color:#31737d;padding:6px 0 12px}
+.syncBadge.error{color:#a53c4c}
+.undoToast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:3000;background:#173c44;color:white;padding:12px;border-radius:12px;display:flex;gap:15px;align-items:center;max-width:95vw;box-shadow:0 8px 25px #0004}
+.undoToast button{background:white;color:#155763}
+
+/* MVP 1.2: Sök, lägg till och klar förblir åtkomliga över tangentbordet. */
+.modalHeader { gap: 7px; }
+.modalHeader > button { flex: 0 0 auto; padding: 10px 9px; font-size: 14px; white-space: nowrap; }
+.modalHeader .addSearchWrap { position: relative; flex: 1 1 0; min-width: 0; }
+.modalHeader .addSearchWrap input { width: 100%; padding-right: 32px; font-size: 16px; }
+.modalHeader .addSearchWrap #clearSearch {
+  position: absolute; right: 3px; top: 50%; transform: translateY(-50%);
+  background: transparent; padding: 6px 8px; font-size: 20px;
+}
+@media(max-width:380px) {
+  .modalHeader { padding: 9px 8px; gap: 5px; }
+  .modalHeader > button { font-size: 12px; padding: 10px 7px; }
+  .modalHeader .addSearchWrap input { padding-left: 8px; }
+}
+
+.recipeModalBody{overflow-y:auto;flex:1;min-height:0;padding:12px 12px 30px;overscroll-behavior:contain}
+#recipeModal .modalHeader{justify-content:flex-start}#recipeModalTitle{margin-left:12px}
+.recipeSearchRow{flex-wrap:nowrap}.recipeSearchRow input{min-width:0;flex:1}
+.apiRecipeCard{background:#fff;border:1px solid #dce8e8;border-radius:11px;padding:12px;margin:10px 0}
+.apiRecipeCard p{margin:6px 0}.apiRecipeCard .row{margin-top:10px}
+.apiIngredient{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #e1eaea}
+.apiIngredient input{width:20px;height:20px;flex-shrink:0;accent-color:#087d88}
+.apiIngredient span{flex:1;min-width:0}.apiIngredient small{display:block;color:#627b7e;margin-top:3px}
+.dayRecipe{padding:12px;background:#f0f7f7;border-radius:10px;margin:8px 0}
+.dayRecipe strong{display:block;margin-bottom:8px}
+.dayActions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#recipeModal .muted{overflow-wrap:anywhere}
+
+/* Ny3: kompakt veckoplanering */
+.mealDay{padding:0;border-bottom:1px solid #e1e9e9}
+.mealDay .daySummary{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:transparent;color:#12363e;padding:13px 3px;border-radius:8px}
+.mealDay .daySummary:active{background:#f0f7f7}
+.mealDay .dayLabel{width:85px;flex-shrink:0;font-weight:750;font-size:14px}
+.mealDay .dayMeal{flex:1;min-width:0;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.mealDay .dayMeal.empty{color:#789094;font-weight:400}
+.mealDay .dayEditIcon{font-size:18px;color:#087d88;flex-shrink:0}
+#dayOwnMeal{margin-top:10px}
+@media(max-width:380px){.mealDay .dayLabel{width:72px}}
+
+/* Ny5: Receptvyn följer iPhones synliga viewport även med tangentbord. */
+#recipeModal{
+  position:fixed!important;
+  top:var(--recipe-viewport-top,0px)!important;
+  left:var(--recipe-viewport-left,0px)!important;
+  right:auto!important;
+  width:var(--recipe-viewport-width,100%)!important;
+  height:var(--recipe-viewport-height,100dvh)!important;
+  max-height:none!important;
+  overflow:hidden;
+  z-index:2500;
+}
+#recipeModal .recipeModalBody{min-height:0;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#recipeModal .modalHeader{flex-shrink:0}
+html.recipe-search-open,body.recipe-search-open{overscroll-behavior:none}
+</style>
+</head>
+
+<body class="cloud-booting">
+
+<header>
+  <div>
+    <span class="brand">SURMI<span class="dot">.</span>SE</span>
+    <span class="crumb">/ MATLISTAN</span>
+  </div>
+  <span class="cart">🛒</span>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">DIN SMARTA INKÖPSLISTA</div>
+  <div class="heroLine">
+    <h1>Matlistan<span class="dot">.</span></h1>
+    <span class="pill" id="count">0 kvar</span>
+  </div>
+</div>
+
+<main>
+  <nav class="tabs">
+    <button id="tabList" aria-selected="true">Inköpslista</button>
+    <button id="tabWeek" aria-selected="false">Veckomeny</button>
+    <button id="tabAdmin" aria-selected="false">Admin</button>
+  </nav>
+
+  <div id="listView">
+    <section class="panel">
+      <button class="primary wide" id="openAdd">
+        + Lägg till vara
+      </button>
+
+      <div class="row" style="margin-top:12px">
+        <button id="showImport">Importera lista</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="importPanel">
+      <h2>Importera lista</h2>
+
+      <textarea id="importText"
+        placeholder="Mjöl&#10;Mjölk&#10;Havregryn"></textarea>
+
+      <p class="muted">
+        En vara per rad. Tidigare kategorier används automatiskt.
+      </p>
+
+      <div class="row">
+        <button id="cancelImport">Avbryt</button>
+        <button class="primary" id="importButton">Importera</button>
+      </div>
+
+      <p class="muted" id="importMessage"></p>
+    </section>
+
+    <div id="syncBadge" class="syncBadge" role="status" aria-live="polite"></div>
+    <div id="items"></div>
+  </div>
+
+  <div id="ingredientPicker" class="hidden">
+    <section class="panel">
+      <button id="pickerBack">← Tillbaka</button>
+      <h2 id="pickerTitle">Välj ingredienser</h2>
+      <p class="muted">
+        Alla är markerade från början. Avmarkera det du redan har hemma,
+        eller lägg till en extra vara.
+      </p>
+      <div id="pickerItems"></div>
+      <div class="row" style="margin-top:14px">
+        <input id="pickerExtra" placeholder="Lägg till en vara...">
+        <button id="pickerExtraAdd">+</button>
+      </div>
+      <button id="pickerConfirm" class="primary wide" style="margin-top:16px">
+        Lägg till markerade varor
+      </button>
+    </section>
+  </div>
+
+  <div id="weekView" class="hidden">
+    <section class="panel">
+      <h2>Veckans mat</h2>
+      <p class="muted">
+        Tryck på en dag för att skriva en maträtt eller välja recept.
+      </p>
+      <div id="weekDays"></div>
+      <button class="primary wide" id="addWeek" style="margin-top:16px">
+        + Lägg veckans ingredienser i inköpslistan
+      </button>
+      <p class="muted" id="weekStatus"></p>
+    </section>
+    <section class="panel">
+      <h2>Receptbibliotek</h2>
+      <p class="muted">
+        Spara recept en gång och återanvänd dem i veckomenyn.
+      </p>
+      <div id="recipeLibrary"></div>
+      <button id="newRecipe" class="primary">+ Nytt recept</button>
+
+      <div id="recipeEditor" class="editor hidden" style="margin-top:16px">
+        <h3 id="recipeHeading">Recept</h3>
+        <label>Receptnamn</label>
+        <input id="recipeName" placeholder="T.ex. Kycklingcurry">
+        <label>Portioner</label>
+        <input id="recipePortions" type="number" min="1" value="4">
+        <label>Tillagning (valfritt)</label>
+        <textarea id="recipeInstructions" placeholder="Så här gör du..."></textarea>
+        <h3>Ingredienser</h3>
+        <p class="muted">
+          Mängd och enhet är valfria. Varans namn används i inköpslistan.
+        </p>
+        <div id="ingredientRows"></div>
+        <button id="addIngredient">+ Ingrediens</button>
+        <div class="row" style="margin-top:16px">
+          <button id="cancelRecipe">Avbryt</button>
+          <button id="saveRecipe" class="primary">Spara recept</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="adminView" class="hidden">
+    <section class="panel syncPanel">
+      <h2>☁️ Gemensam inköpslista</h2>
+      <div id="syncStatus" class="syncStatus" role="status" aria-live="polite">Lokal lista. Ingen inloggning krävs.</div>
+      <div id="syncLoggedOut">
+        <label for="syncEmail">Din e-postadress</label>
+        <input id="syncEmail" type="email" autocomplete="email" placeholder="namn@exempel.se">
+        <button id="syncLogin" class="primary">Skicka inloggningskod</button>
+        <div id="syncOtpArea" class="hidden"><label for="syncOtp">Engångskod från mejlet</label><input id="syncOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Ange koden (6–8 siffror)"><button id="syncVerify" class="primary">Logga in med kod</button></div><p class="muted">Läs koden i mejlet och skriv in den här i appen. Inloggningen sparas normalt.</p>
+      </div>
+      <div id="syncLoggedIn" class="hidden">
+        <p class="muted" id="syncAccount"></p>
+        <label for="syncListSelect">Gemensam lista</label>
+        <select id="syncListSelect"></select>
+        <div class="row">
+          <button id="syncCreate" class="primary">Skapa gemensam lista</button>
+          <button id="syncRefresh">Uppdatera</button>
+          <button id="syncLocal">Använd lokal lista</button>
+          <button id="syncLogout">Logga ut</button>
+        </div>
+        <div id="syncOwnerControls" class="hidden" style="margin-top:12px">
+          <h3 id="syncInviteTarget">Dela vald lista</h3>
+          <label for="syncInviteEmail">Bjud in via e-postadress</label>
+          <input id="syncInviteEmail" type="email" placeholder="E-postadress till personen">
+          <button id="syncInvite">Ge tillgång till listan</button>
+          <p class="muted">Du kan bjuda in även innan personen har loggat in. Be personen öppna Matlistan med samma e-postadress.</p>
+          <h3 style="margin-top:14px">Medlemmar och väntande inbjudningar</h3>
+          <div id="syncMembers" class="route"></div>
+          <button id="syncMembersRefresh" type="button">Uppdatera medlemmar</button>
+        </div>
+        <p class="muted">Vid skapande väljer du om din befintliga lokala inköpslista ska kopieras till molnet. Recept och veckomeny stannar på den här enheten.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Butikens områden</h2>
+
+      <p class="muted">
+        Håll in ett område innan du drar det till den ordning
+        du går genom butiken. Alla områden visas här, även tomma.
+      </p>
+
+      <div class="route" id="route"></div>
+
+      <button id="addZone" class="primary" style="margin-top:12px">
+        + Nytt område
+      </button>
+
+      <div class="editor hidden" id="zoneEditor">
+        <h3>Redigera område</h3>
+
+        <label for="zoneName">Namn</label>
+        <input id="zoneName" type="text">
+
+        <label for="zoneOrder">Ordning (1 = först)</label>
+        <input id="zoneOrder" type="number" min="1" max="999">
+
+        <div class="row" style="margin-top:12px">
+          <button id="saveZone" class="primary">Spara</button>
+          <button id="removeZone" class="danger">Ta bort</button>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px">Butikskarta (valfri)</h3>
+
+      <p class="muted">
+        Dra och ändra storlek på områden.
+        Tryck på ett område för att redigera det.
+      </p>
+
+      <div class="map" id="map"></div>
+
+      <div class="backup">
+        <h3>Säkerhetskopia</h3>
+
+        <p class="muted">
+          Exportera alla varor, kategorier, ordning och butikskarta
+          som JSON, eller återställ från en tidigare fil.
+        </p>
+
+        <div class="row">
+          <button id="exportJson" class="primary">
+            ↓ Exportera JSON
+          </button>
+
+          <button id="importJson">
+            ↑ Återställ JSON
+          </button>
+
+          <input class="hidden" type="file" id="backupFile"
+            accept=".json,application/json">
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+  <div id="dayEditorModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Planera veckodag">
+    <div class="modalHeader"><button id="dayEditorClose" type="button">Klar</button><strong id="dayEditorTitle">Planera dag</strong></div>
+    <div class="recipeModalBody">
+      <section class="panel">
+        <h3>Vad ska vi äta?</h3>
+        <label for="dayOwnMeal" class="muted">Skriv egen maträtt, t.ex. Rester, Pyttipanna eller Äta ute</label>
+        <input id="dayOwnMeal" type="text" placeholder="Skriv maträtt" autocomplete="off">
+        <button id="dayOwnSave" class="primary wide" type="button" style="margin-top:12px">Spara maträtt</button>
+        <p id="dayOwnStatus" class="muted" role="status" aria-live="polite"></p>
+        <hr style="border:0;border-top:1px solid #e0e9e9;margin:22px 0">
+        <h3>Vill du använda ett recept?</h3>
+        <button id="dayFindRecipe" class="wide" type="button">🔎 Välj eller sök recept</button>
+        <button id="dayClearMeal" class="wide danger" type="button" style="margin-top:16px">Rensa dagen</button>
+      </section>
+    </div>
+  </div>
+  <div id="recipeModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Välj recept">
+    <div class="modalHeader"><button id="recipeModalClose" type="button">Klar</button><strong id="recipeModalTitle">Hitta recept</strong></div>
+    <div class="recipeModalBody">
+      <div class="panel">
+        <h3>Mina recept</h3><div id="recipeModalSaved"></div>
+        <h3 style="margin-top:18px">Sök nya recept</h3>
+        <div class="row recipeSearchRow"><input id="apiRecipeSearch" type="text" placeholder="T.ex. kyckling eller pasta" aria-label="Sök recept"><button id="apiRecipeSearchButton" class="primary" type="button">Sök</button></div>
+        <p id="apiRecipeStatus" class="muted" aria-live="polite"></p>
+        <div id="apiRecipeResults"></div><div id="apiRecipeDetail" class="hidden"></div>
+        <p class="muted">Data från <a href="https://receptapi.se" target="_blank" rel="noopener noreferrer">ReceptAPI</a>.</p>
+      </div>
+    </div>
+  </div>
+<div id="undoToast" class="undoToast hidden" role="status" aria-live="polite"><span id="undoText"></span><button id="undoButton">Ångra</button></div>
+
+<div id="addModal" class="modal hidden"
+     role="dialog" aria-modal="true"
+     aria-label="Lägg till vara">
+
+  <div class="modalHeader">
+    <button id="closeAdd">Klar</button>
+
+    <div class="addSearchWrap">
+      <input id="addSearch" type="text"
+        placeholder="Hitta eller lägg till"
+        autocomplete="off"
+        aria-label="Sök bland varor">
+      <button id="clearSearch" type="button" aria-label="Rensa sökning">×</button>
+    </div>
+    <button class="primary" id="addTyped" type="button">+ Lägg till</button>
+  </div>
+
+  <div class="modalHint">
+    Lägg till flera varor i följd. Tryck Klar när du är färdig.
+    Enter lägger till exakt det du skrivit.
+    Papperskorgen tar bort varan ur biblioteket.
+  </div>
+
+  <div class="modalList" id="libraryList"></div>
+
+</div>
+
+<dialog id="editDialog" class="editDialog">
+  <h2>Redigera vara</h2>
+
+  <label for="editName">Namn</label>
+  <input id="editName" type="text">
+
+  <label for="editCategory">Butiksområde</label>
+  <select id="editCategory"></select>
+
+  <p class="muted">
+    Kategorin sparas till nästa gång.
+  </p>
+
+  <div class="row" style="justify-content:space-between;margin-top:20px">
+    <button class="danger" id="deleteItem">Ta bort</button>
+
+    <div class="row">
+      <button id="cancelEdit">Avbryt</button>
+      <button class="primary" id="saveEdit">Spara</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+'use strict';
+
+const KEY = 'surmi-mat-v2';
+const OLD = 'surmi-mat-v1';
+
+const $ = x => document.getElementById(x);
+
+const norm = x =>
+  String(x || '').trim().toLocaleLowerCase('sv-SE');
+
+const id = () =>
+  typeof crypto !== 'undefined' && crypto.randomUUID
+    ? crypto.randomUUID()
+    : 'id' + Date.now() + Math.random();
+
+const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
+
+const proper = x => {
+  const t = String(x || '')
+    .trim()
+    .replace(/\s+/g,' ')
+    .toLocaleLowerCase('sv-SE');
+
+  return t
+    ? t[0].toLocaleUpperCase('sv-SE') + t.slice(1)
+    : '';
+};
+
+let data;
+
+try {
+  data = JSON.parse(localStorage.getItem(KEY));
+} catch {}
+
+if (!data || !Array.isArray(data.zones) || !Array.isArray(data.items)) {
+  let old;
+
+  try {
+    old = JSON.parse(localStorage.getItem(OLD));
+  } catch {}
+
+  if (old && Array.isArray(old.sections)) {
+    data = {
+      zones: old.sections.map((z,i) => ({
+        id: z.id,
+        name: z.name,
+        order: i + 1,
+        x: 5 + (i % 3) * 30,
+        y: 8 + Math.floor(i / 3) * 26,
+        w: 26,
+        h: 21
+      })),
+      items: old.items.map(x => ({
+        id: x.id || id(),
+        name: x.name,
+        zone: x.section || '',
+        qty: 1,
+        done: !!x.done
+      })),
+      memory: old.memory || {},
+      catalog: {}
+    };
+  } else {
+    data = {
+      zones: [
+        {
+          id: id(), name: 'Mejeri', order: 1,
+          x: 5, y: 8, w: 27, h: 22
+        },
+        {
+          id: id(), name: 'Frukt & grönt', order: 2,
+          x: 37, y: 8, w: 27, h: 22
+        },
+        {
+          id: id(), name: 'Skafferi', order: 3,
+          x: 5, y: 39, w: 27, h: 22
+        }
+      ],
+      items: [],
+      memory: {},
+      catalog: {}
+    };
+  }
+}
+
+data.memory ??= {};
+data.catalog ??= {};
+data.deletedCatalog ??= {};
+data.recentItems ??= [];
+
+data.items.forEach(x => {
+  x.name = proper(x.name);
+  x.qty = Math.max(1,Number(x.qty) || 1);
+
+  if (!data.deletedCatalog[norm(x.name)]) {
+    data.catalog[norm(x.name)] ??= {
+      name: x.name,
+      zone: x.zone || ''
+    };
+  }
+});
+
+Object.values(data.catalog).forEach(x => {
+  x.name = proper(x.name);
+});
+
+data.zones.forEach((z,i) => {
+  z.order = Number(z.order) || i + 1;
+});
+
+function normalizeZones() {
+  const seen = new Map();
+  const replace = new Map();
+
+  data.zones = data.zones.filter(z => {
+    z.name = proper(z.name);
+
+    const key = norm(z.name);
+
+    if (!key) return false;
+
+    if (seen.has(key)) {
+      replace.set(z.id,seen.get(key));
+      return false;
+    }
+
+    seen.set(key,z.id);
+    return true;
+  });
+
+  data.items.forEach(x => {
+    x.zone = replace.get(x.zone) || x.zone;
+  });
+
+  Object.keys(data.memory).forEach(k => {
+    data.memory[k] = replace.get(data.memory[k]) || data.memory[k];
+  });
+
+  Object.values(data.catalog).forEach(x => {
+    x.zone = replace.get(x.zone) || x.zone;
+  });
+}
+
+normalizeZones();
+
+// Delad lagring: lokal data hålls separat från molnlistan.
+const CLOUD_URL = 'https://xtwouiubxjtjyfccrkzg.supabase.co';
+const CLOUD_KEY = 'sb_publishable_CDOj0mASOzZHotbYnGhiQg_1KMmgdql';
+const LOCAL_KEY = KEY;
+const CLOUD_CACHE_PREFIX = 'surmi-shared-cache-v2-';
+let cloudWritable = false;
+const bootDone=()=>document.body.classList.remove('cloud-booting');
+const SELECTED_LIST_KEY = 'surmi-selected-shared-list';
+let localData = structuredClone(data);
+let activeListId = null;
+let activeOwnerId = null;
+let currentUser = null;
+let client = null;
+let cloudChannel = null;
+let knownCloud = null;
+let saveChain = Promise.resolve();
+let queuedSaves = 0;
+let reloadTimer = null;
+let cloudLoading = false;
+
+const clone = x => JSON.parse(JSON.stringify(x));
+function cacheKey(listId){return CLOUD_CACHE_PREFIX+(currentUser?.id||'unknown')+'-'+listId;}
+function cachedShared(listId){try{const c=JSON.parse(localStorage.getItem(cacheKey(listId)));return Array.isArray(c?.items)&&Array.isArray(c?.zones)?c:null;}catch{return null;}}
+function renderCached(listId){const c=cachedShared(listId);if(!c)return false;data={...clone(c),recipes:localData.recipes||[],weeklyPlan:localData.weeklyPlan||[]};ensureMeals();renderAll();bootDone();return true;}
+let undoTimer=null;
+function offerUndo(label,restore){
+  clearTimeout(undoTimer);
+  $('undoText').textContent=label;
+  $('undoToast').classList.remove('hidden');
+  $('undoButton').onclick=()=>{$('undoToast').classList.add('hidden');clearTimeout(undoTimer);restore();};
+  undoTimer=setTimeout(()=>$('undoToast').classList.add('hidden'),6000);
+}
+
+function cloudStatus(text, error=false) {
+  const e = $('syncStatus');
+  e.textContent = text;
+  e.classList.toggle('error', error);
+  $('syncBadge').textContent=activeListId ? text : 'Lokal lista';
+  $('syncBadge').classList.toggle('error',error);
+}
+function renderAll() {
+  renderList();
+  if (!$('adminView').classList.contains('hidden')) {
+    renderRoute(); renderMap();
+  }
+  if (!$('weekView').classList.contains('hidden')) renderRecipes();
+  if (!$('weekView').classList.contains('hidden')) renderWeek();
+  if (!$('addModal').classList.contains('hidden')) renderLibrary();
+}
+function cloudFields() {
+  return {
+    zones: clone(data.zones), memory: clone(data.memory),
+    catalog: clone(data.catalog), deleted_catalog: clone(data.deletedCatalog)
+  };
+}
+function cloudSnapshot() {
+  return { items: clone(data.items), settings: cloudFields() };
+}
+function uuid(v) {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v || '');
+}
+function prepareCloudIds() {
+  const zones = new Map();
+  data.zones.forEach(z => {
+    if (!uuid(z.id)) { const old=z.id; z.id=crypto.randomUUID(); zones.set(old,z.id); }
+  });
+  const fix = v => zones.get(v) || v || '';
+  data.items.forEach(x => { x.zone=fix(x.zone); if (!uuid(x.id)) x.id=crypto.randomUUID(); });
+  Object.keys(data.memory).forEach(k => data.memory[k]=fix(data.memory[k]));
+  Object.values(data.catalog).forEach(x => x.zone=fix(x.zone));
+}
+function itemRow(x,listId) {
+  return { id:x.id, list_id:listId, name:x.name, zone_id:x.zone || '',
+    quantity:Math.max(1,Number(x.qty)||1), done:!!x.done,
+    updated_at:new Date().toISOString() };
+}
+function rowItem(x) {
+  return {id:x.id,name:x.name,zone:x.zone_id||'',qty:x.quantity,done:x.done,_updatedAt:x.updated_at};
+}
+async function fetchCloud() {
+  if (!activeListId || cloudLoading || queuedSaves) return;
+  cloudLoading = true;
+  try {
+    const listId = activeListId;
+    const [a,b] = await Promise.all([
+      client.from('shopping_items').select('*').eq('list_id',listId),
+      client.from('list_settings').select('*').eq('list_id',listId).maybeSingle()
+    ]);
+    if (a.error) throw a.error;
+    if (b.error) throw b.error;
+    if (activeListId !== listId || queuedSaves) return;
+    const s=b.data || {};
+    const incoming={
+      items:a.data.map(rowItem), zones:s.zones || [], memory:s.memory || {},
+      catalog:s.catalog || {}, deletedCatalog:s.deleted_catalog || {}
+    };
+    knownCloud = {items:clone(incoming.items),settings:{
+      zones:clone(incoming.zones),memory:clone(incoming.memory),
+      catalog:clone(incoming.catalog),deleted_catalog:clone(incoming.deletedCatalog)
+    },settingsUpdatedAt:s.updated_at||null};
+    data={...incoming,recipes:localData.recipes || [],weeklyPlan:localData.weeklyPlan || []};
+    ensureMeals();
+    localStorage.setItem(cacheKey(listId),JSON.stringify(incoming));
+    cloudWritable=true;bootDone();
+    renderAll();
+    cloudStatus('Synkroniserad: '+($('syncListSelect').selectedOptions[0]?.textContent || 'Gemensam lista'));
+  } catch(e) {cloudWritable=false;if(!cachedShared(activeListId)){data={items:[],zones:[],memory:{},catalog:{},deletedCatalog:{},recipes:localData.recipes||[],weeklyPlan:localData.weeklyPlan||[]};renderAll();}bootDone();cloudStatus('Offline: senast sparade lista visas endast för läsning. '+e.message,true);}
+  finally { cloudLoading=false; }
+}
+function scheduleCloudReload() {
+  clearTimeout(reloadTimer);
+  reloadTimer=setTimeout(() => { if (queuedSaves) scheduleCloudReload(); else fetchCloud(); },350);
+}
+function subscribeCloud() {
+  if (cloudChannel) { client.removeChannel(cloudChannel); cloudChannel=null; }
+  if (!activeListId) return;
+  cloudChannel=client.channel('list-'+activeListId)
+    .on('postgres_changes',{event:'*',schema:'public',table:'shopping_items',filter:'list_id=eq.'+activeListId},scheduleCloudReload)
+    .on('postgres_changes',{event:'*',schema:'public',table:'list_settings',filter:'list_id=eq.'+activeListId},scheduleCloudReload)
+    .subscribe();
+}
+function queueCloudSave() {
+  if (!activeListId || !knownCloud || !cloudWritable) return;
+  const listId=activeListId;
+  const snapshot=cloudSnapshot();
+  queuedSaves++;
+  cloudStatus('Sparar…');
+  saveChain=saveChain.then(async()=>{
+    if (activeListId!==listId) return;
+    const before=knownCloud;
+    const prev=new Map(before.items.map(x=>[x.id,x]));
+    const next=new Map(snapshot.items.map(x=>[x.id,x]));
+    const itemContent=x=>x&&JSON.stringify([x.name,x.zone,x.qty,x.done]);
+    const changed=snapshot.items.filter(x=>itemContent(x)!==itemContent(prev.get(x.id)));
+    const removed=before.items.filter(x=>!next.has(x.id));
+    for(const x of changed){
+      const old=prev.get(x.id);
+      let q;
+      if (!old){
+        q=await client.from('shopping_items').insert(itemRow(x,listId)).select('updated_at');
+      }else{
+        q=await client.from('shopping_items').update(itemRow(x,listId))
+          .eq('list_id',listId).eq('id',x.id).eq('updated_at',old._updatedAt)
+          .select('updated_at');
+      }
+      if(q.error)throw q.error;
+      if(!q.data?.length)throw Error('Konflikt: varan ändrades på en annan enhet');
+      x._updatedAt=q.data[0].updated_at;
+      const live=data.items.find(y=>y.id===x.id);
+      if(live && itemContent(live)===itemContent(x))live._updatedAt=x._updatedAt;
+    }
+    for(const x of removed){
+      const q=await client.from('shopping_items').delete().eq('list_id',listId)
+        .eq('id',x.id).eq('updated_at',x._updatedAt).select('id');
+      if(q.error)throw q.error;
+      if(!q.data?.length)throw Error('Konflikt: varan ändrades på en annan enhet');
+    }
+    if(JSON.stringify(snapshot.settings)!==JSON.stringify(before.settings)){
+      let q;
+      if(before.settingsUpdatedAt){
+        q=await client.from('list_settings').update({...snapshot.settings,updated_at:new Date().toISOString()})
+          .eq('list_id',listId).eq('updated_at',before.settingsUpdatedAt).select('updated_at');
+      }else{
+        q=await client.from('list_settings').insert({list_id:listId,...snapshot.settings}).select('updated_at');
+      }
+      if(q.error)throw q.error;
+      if(!q.data?.length)throw Error('Konflikt: kategorier ändrades på en annan enhet');
+      snapshot.settingsUpdatedAt=q.data[0].updated_at;
+    }else snapshot.settingsUpdatedAt=before.settingsUpdatedAt;
+    knownCloud=snapshot;
+    // Cache uppdateras först efter bekräftad skrivning.
+    const confirmed={items:snapshot.items,zones:snapshot.settings.zones,memory:snapshot.settings.memory,catalog:snapshot.settings.catalog,deletedCatalog:snapshot.settings.deleted_catalog};
+    localStorage.setItem(cacheKey(listId),JSON.stringify(confirmed));
+    cloudStatus('Synkroniserad');
+  }).catch(e=>{
+    cloudWritable=false;
+    cloudStatus('Kunde inte spara. Ändra inget mer innan du uppdaterat listan: '+e.message,true);
+  }).finally(()=>{queuedSaves--;if(!queuedSaves && cloudWritable)scheduleCloudReload();});
+}
+
+async function chooseList(listId) {
+  await saveChain;
+  if (cloudChannel) { await client.removeChannel(cloudChannel); cloudChannel=null; }
+  activeListId=listId || null;cloudWritable=false;
+  if (activeListId) localStorage.setItem(SELECTED_LIST_KEY,activeListId);
+  else localStorage.removeItem(SELECTED_LIST_KEY);
+  knownCloud=null;
+  if (!listId) {
+    data=clone(localData); ensureMeals(); renderAll();bootDone();
+    $('syncOwnerControls').classList.add('hidden');
+    cloudStatus('Lokal lista. Ändringar synkroniseras inte.');
+    return;
+  }
+  cloudStatus('Hämtar gemensam lista…');
+  if(renderCached(listId)) cloudStatus('Visar sparad lista. Kontrollerar synkronisering…');
+  $('syncOwnerControls').classList.toggle('hidden',activeOwnerId !== currentUser.id);
+  $('syncInviteTarget').textContent='Dela: '+($('syncListSelect').selectedOptions[0]?.textContent || 'vald lista');
+  if(activeOwnerId===currentUser.id) refreshMembers();
+  await fetchCloud();
+  if(cloudWritable) subscribeCloud();
+}
+async function listChoices(selectId) {
+  const r=await client.from('shopping_lists').select('id,name,created_by').order('created_at');
+  if (r.error) throw r.error;
+  const select=$('syncListSelect');
+  select.replaceChildren(new Option('Lokal lista',''));
+  r.data.forEach(x=>select.append(new Option(x.name,x.id)));
+  const preferred=selectId || localStorage.getItem(SELECTED_LIST_KEY);
+  const chosen=preferred && r.data.some(x=>x.id===preferred) ? preferred : '';
+  select.value=chosen;
+  activeOwnerId=r.data.find(x=>x.id===chosen)?.created_by || null;
+  await chooseList(chosen);
+}
+async function cloudInit() {
+  if (!window.supabase) {bootDone();cloudStatus('Supabase-biblioteket kunde inte laddas.',true);return;}
+  client=window.supabase.createClient(CLOUD_URL,CLOUD_KEY,{
+    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+  });
+  client.auth.onAuthStateChange((_event,session)=>{
+    const user=session?.user || null;
+    if (user?.id===currentUser?.id) return;
+    currentUser=user;
+    $('syncLoggedOut').classList.toggle('hidden',!!user);
+    $('syncLoggedIn').classList.toggle('hidden',!user);
+    $('syncAccount').textContent=user ? 'Inloggad: '+user.email : '';
+    setTimeout(async()=>{
+      try {
+        if(user){
+          const claim=await client.rpc('claim_list_invitations');
+          if(claim.error)console.warn('Inbjudningar:',claim.error.message);
+          await listChoices(null);
+        } else await chooseList(null);
+      }
+      catch(e) {bootDone();cloudStatus('Kunde inte läsa listorna: '+e.message,true);}
+    },0);
+  });
+  const {data:sessionData,error}=await client.auth.getSession();
+  if (error) {bootDone();cloudStatus(error.message,true);}
+  else if (!sessionData.session) {bootDone();cloudStatus('Lokal lista. Logga in för att dela.');}
+}
+$('syncLogin').addEventListener('click',async()=>{
+  const email=$('syncEmail').value.trim();
+  if (!email || !$('syncEmail').checkValidity()) {alert('Ange en giltig e-postadress.');return;}
+  const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+  if (!error) $('syncOtpArea').classList.remove('hidden');
+  cloudStatus(error ? 'Kunde inte skicka kod: '+error.message : 'Kod skickad. Ange den i Matlistan.',!!error);
+});
+$('syncVerify').addEventListener('click',async()=>{
+  const email=$('syncEmail').value.trim();
+  const token=$('syncOtp').value.replace(/\s/g,'');
+  if (!/^\d{6,8}$/.test(token)) {cloudStatus('Ange koden från mejlet.',true);return;}
+  $('syncVerify').disabled=true;
+  try {
+    const {error}=await client.auth.verifyOtp({email,token,type:'email'});
+    if (error) throw error;
+    $('syncOtp').value='';
+  } catch(e) {cloudStatus('Koden kunde inte verifieras: '+e.message,true);}
+  finally {$('syncVerify').disabled=false;}
+});
+$('syncOtp').addEventListener('keydown',e=>{if(e.key==='Enter') $('syncVerify').click();});
+$('syncCreate').addEventListener('click',async()=>{
+  if (!currentUser) return;
+  const name=prompt('Namn på gemensam lista','Pontus & Emma');
+  if (!name?.trim()) return;
+  const copy=confirm('Kopiera din nuvarande lokala inköpslista och kategorier till den nya gemensamma listan?\nOK = kopiera, Avbryt = skapa tom lista.');
+  cloudStatus('Skapar lista…');
+  try {
+    const r=await client.from('shopping_lists').insert({name:name.trim(),created_by:currentUser.id}).select('id').single();
+    if (r.error) throw r.error;
+    const listId=r.data.id;
+    const source=copy ? clone(localData) : {items:[],zones:[],memory:{},catalog:{},deletedCatalog:{}};
+    const savedData=data; data=source; prepareCloudIds();
+    const snapshot=cloudSnapshot(); data=savedData;
+    const settings=await client.from('list_settings').insert({list_id:listId,...snapshot.settings});
+    if (settings.error) throw settings.error;
+    if (snapshot.items.length) {
+      const items=await client.from('shopping_items').insert(snapshot.items.map(x=>itemRow(x,listId)));
+      if (items.error) throw items.error;
+    }
+    await listChoices(listId);
+  } catch(e) {cloudStatus('Kunde inte skapa listan: '+e.message,true);}
+});
+$('syncListSelect').addEventListener('change',async e=>{
+  const id=e.target.value;
+  try {
+    if (!id) {activeOwnerId=null;await chooseList(null);return;}
+    const r=await client.from('shopping_lists').select('created_by').eq('id',id).maybeSingle();
+    if (r.error) throw r.error;
+    activeOwnerId=r.data?.created_by || null;
+    await chooseList(id);
+  } catch(err) {cloudStatus(err.message,true);}
+});
+$('syncLocal').addEventListener('click',async()=>{
+  $('syncListSelect').value=''; activeOwnerId=null; await chooseList(null);
+});
+$('syncRefresh').addEventListener('click',async()=>{
+  if (activeListId) {await saveChain;await fetchCloud();}
+  else if (currentUser) {await client.rpc('claim_list_invitations');await listChoices(null);}
+});
+$('syncLogout').addEventListener('click',async()=>{
+  await saveChain;
+  const {error}=await client.auth.signOut();
+  if (error) {bootDone();cloudStatus(error.message,true);}
+});
+async function refreshMembers(){
+  if(!activeListId || activeOwnerId!==currentUser?.id)return;
+  const listId=activeListId;
+  const host=$('syncMembers');host.replaceChildren();
+  const {data:members,error}=await client.rpc('list_member_details',{p_list_id:listId});
+  if(error){host.textContent='Kunde inte läsa medlemmar: '+error.message;return;}
+  if(activeListId!==listId)return;
+  for(const m of members||[]){
+    const row=document.createElement('div');row.className='routeRow';
+    const label=document.createElement('span');label.className='label';
+    label.textContent=(m.email||'Okänd')+(m.status==='pending'?' (väntar)':'')+(m.role==='owner'?' (ägare)':'');
+    row.append(label);
+    if(m.role!=='owner'){
+      const btn=document.createElement('button');btn.className='danger';btn.textContent='Ta bort';
+      btn.onclick=async()=>{
+        if(!confirm('Ta bort åtkomst för '+m.email+'?'))return;
+        const {error}=await client.rpc('remove_list_member_by_email',{p_list_id:listId,p_email:m.email});
+        if(error)cloudStatus('Kunde inte ta bort: '+error.message,true);
+        else {cloudStatus('Åtkomst borttagen');await refreshMembers();}
+      };
+      row.append(btn);
+    }
+    host.append(row);
+  }
+}
+$('syncMembersRefresh').addEventListener('click',refreshMembers);
+$('syncInvite').addEventListener('click',async()=>{
+  if (!activeListId || activeOwnerId!==currentUser?.id) return;
+  const email=$('syncInviteEmail').value.trim();
+  if (!email || !$('syncInviteEmail').checkValidity()) {alert('Ange giltig e-postadress.');return;}
+  const {error}=await client.rpc('invite_list_member',{p_list_id:activeListId,p_email:email});
+  cloudStatus(error ? 'Kunde inte bjuda in: '+error.message : 'Inbjudan registrerad. Be personen öppna Matlistan med den adressen.',!!error);
+  if(!error){$('syncInviteEmail').value='';await refreshMembers();}
+});
+
+function save() {
+  if (activeListId && !cloudWritable) {
+    const cached=cachedShared(activeListId);
+    if(cached){data={...clone(cached),recipes:localData.recipes||[],weeklyPlan:localData.weeklyPlan||[]};renderAll();}
+    cloudStatus('Ingen anslutning: ändringen sparades inte. Tryck Uppdatera.',true);
+    return;
+  }
+  if (activeListId) queueCloudSave();
+  try {
+    if (!activeListId) {
+      localData=clone(data);
+      localStorage.setItem(LOCAL_KEY,JSON.stringify(localData));
+    } else {
+      // Bekräftad molncache hanteras i queueCloudSave.
+      localData.recipes=clone(data.recipes || []);
+      localData.weeklyPlan=clone(data.weeklyPlan || []);
+      localStorage.setItem(LOCAL_KEY,JSON.stringify(localData));
+    }
+  } catch {
+    alert('Det gick inte att spara i webbläsaren.');
+  }
+}
+
+function ordered() {
+  return [...data.zones].sort((a,b) => a.order - b.order);
+}
+
+function options(el,value) {
+  el.replaceChildren();
+
+  el.append(new Option('Okategoriserat',''));
+
+  ordered().forEach(z => {
+    el.append(new Option(z.name,z.id));
+  });
+
+  el.value = value || '';
+}
+
+function category(zoneId) {
+  return data.zones.find(z => z.id === zoneId)?.name || '';
+}
+
+function add(name) {
+  name = proper(name);
+  if (!name) return;
+
+  const key = norm(name);
+  const existing = data.items.find(x => norm(x.name) === key);
+
+  if (existing) {
+    existing.qty++;
+    existing.done = false;
+  } else {
+    const zone = data.memory[key] || data.catalog[key]?.zone || '';
+
+    data.items.push({
+      id: id(),
+      name,
+      zone: data.zones.some(z => z.id === zone) ? zone : '',
+      qty: 1,
+      done: false
+    });
+  }
+
+  const x = data.items.find(x => norm(x.name) === key);
+
+  delete data.deletedCatalog[key];
+
+  data.catalog[key] = {
+    name: x.name,
+    zone: x.zone,
+    lastUsed: new Date().toISOString()
+  };
+
+  save();
+  renderList();
+}
+
+function renderList() {
+  $('count').textContent =
+    data.items.filter(x => !x.done).length + ' kvar';
+
+  const host = $('items');
+  host.replaceChildren();
+
+  // Visa endast kvarvarande varor i sina ordinarie kategorier.
+  for (const z of [...ordered(),{id:'',name:'Okategoriserat'}]) {
+    const items = data.items
+      .filter(x => x.zone === z.id && !x.done);
+
+    if (!items.length) continue;
+
+    const box = document.createElement('section');
+    box.className = 'section';
+    box.dataset.id = z.id;
+
+    const head = document.createElement('div');
+    head.className = 'sectionHead';
+    head.textContent = z.name + ' (' + items.length + ')';
+
+    if (z.id) {
+      const grip = document.createElement('span');
+      grip.className = 'grip';
+      grip.textContent = '☰';
+
+      head.prepend(grip);
+      dragSort(grip,box,host);
+    }
+
+    box.append(head);
+
+    items.forEach(x => {
+      const row = document.createElement('div');
+      row.className = 'item';
+
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.checked = false;
+      check.setAttribute('aria-label','Klarmarkera ' + x.name);
+
+      check.addEventListener('change',() => {
+        x.done = check.checked;
+        save();
+        renderList();
+      });
+
+      const label = document.createElement('span');
+      label.textContent =
+        x.name + (x.qty > 1 ? ' (' + x.qty + ')' : '');
+
+      const edit = document.createElement('button');
+      edit.textContent = '⋯';
+      edit.setAttribute('aria-label','Redigera ' + x.name);
+
+      edit.addEventListener('click',() => editItem(x.id));
+
+      row.append(check,label,edit);
+
+      row.addEventListener('click',e => {
+        if (e.target === check || e.target === edit) return;
+
+        x.done = true;
+        save();
+        renderList();
+      });
+
+      box.append(row);
+    });
+
+    host.append(box);
+  }
+
+  // Avbockade varor visas alltid sist, efter Okategoriserat.
+  const completed = data.items.filter(x => x.done);
+
+  if (completed.length) {
+    const box = document.createElement('section');
+    box.className = 'section completedSection';
+
+    const head = document.createElement('div');
+    head.className = 'sectionHead';
+    head.textContent = '✓ Avbockade varor (' + completed.length + ')';
+    box.append(head);
+
+    completed.forEach(x => {
+      const row = document.createElement('div');
+      row.className = 'item done';
+
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.checked = true;
+      check.setAttribute('aria-label','Ta tillbaka ' + x.name);
+
+      const restore = () => {
+        x.done = false;
+        save();
+        renderList();
+      };
+
+      check.addEventListener('change',restore);
+
+      const label = document.createElement('span');
+      label.textContent =
+        x.name + (x.qty > 1 ? ' (' + x.qty + ')' : '');
+
+      row.append(check,label);
+
+      row.addEventListener('click',e => {
+        if (e.target !== check) restore();
+      });
+
+      box.append(row);
+    });
+
+    const actions = document.createElement('div');
+    actions.className = 'completedActions';
+
+    const restoreAll = document.createElement('button');
+    restoreAll.textContent = '↩ Ta tillbaka alla';
+
+    restoreAll.addEventListener('click',() => {
+      completed.forEach(x => x.done = false);
+      save();
+      renderList();
+    });
+
+    const clearAll = document.createElement('button');
+    clearAll.className = 'danger';
+    clearAll.textContent = '🗑 Rensa avbockade';
+
+    clearAll.addEventListener('click',() => {
+      if (!confirm('Rensa alla avbockade varor?')) return;
+
+      const removed=clone(data.items.filter(x=>x.done));
+      data.items=data.items.filter(x=>!x.done);
+      save();renderList();
+      offerUndo(removed.length+' varor rensade',()=>{
+        const ids=new Set(data.items.map(x=>x.id));
+        data.items.push(...removed.filter(x=>!ids.has(x.id)));
+        save();renderList();
+      });
+    });
+
+    actions.append(restoreAll,clearAll);
+    box.append(actions);
+    host.append(box);
+  }
+
+  if (!data.items.length) {
+    const p = document.createElement('p');
+    p.className = 'muted';
+    p.textContent = 'Listan är tom. Tryck på Lägg till vara.';
+    host.append(p);
+  }
+}
+
+function updateModalHeight() {
+  const viewport = window.visualViewport;
+  if (!viewport) return;
+  document.documentElement.style.setProperty('--visible-height', viewport.height + 'px');
+}
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', updateModalHeight);
+  window.visualViewport.addEventListener('scroll', updateModalHeight);
+}
+function openAdd() {
+  $('addSearch').value = '';
+  $('addModal').classList.remove('hidden');
+  updateModalHeight();
+  renderLibrary();
+  requestAnimationFrame(() => $('addSearch').focus());
+}
+
+function resetAddSearch(keepKeyboard = false) {
+  $('addSearch').value = '';
+  if (!keepKeyboard) $('addSearch').blur();
+  renderLibrary();
+  if (keepKeyboard) $('addSearch').focus();
+}
+function closeAdd() {
+  $('addModal').classList.add('hidden');
+  $('addSearch').blur();
+}
+
+function renderLibrary() {
+  const host = $('libraryList');
+  host.replaceChildren();
+
+  const q = norm($('addSearch').value);
+
+  const entries = Object.values(data.catalog)
+    .filter(x => !q || norm(x.name).includes(q))
+    .sort((a,b) => q
+      ? Number(!norm(a.name).startsWith(q)) -
+        Number(!norm(b.name).startsWith(q)) ||
+        a.name.localeCompare(b.name,'sv')
+      : String(b.lastUsed || '').localeCompare(String(a.lastUsed || '')) ||
+        a.name.localeCompare(b.name,'sv')
+    );
+
+  if (!q && entries.some(x=>x.lastUsed)) {
+    const label=document.createElement('div');
+    label.className='modalHint';
+    label.textContent='Senast använda varor först';
+    host.append(label);
+  }
+  entries.forEach(x => {
+    const row = document.createElement('div');
+    row.className = 'libraryRow';
+
+    const choose = document.createElement('button');
+    choose.className = 'librarySelect';
+
+    const name = document.createElement('strong');
+    name.textContent = x.name;
+    choose.append(name);
+
+    const zoneId = data.memory[norm(x.name)] || x.zone;
+    const zone = category(zoneId);
+
+    if (zone) {
+      const sub = document.createElement('small');
+      sub.textContent = zone;
+      choose.append(sub);
+    }
+
+    choose.addEventListener('click',() => {
+      add(x.name);
+      resetAddSearch(false);
+    });
+
+    const del = document.createElement('button');
+    del.className = 'trash';
+    del.innerHTML = '&#128465;';
+    del.setAttribute(
+      'aria-label',
+      'Ta bort ' + x.name + ' ur biblioteket'
+    );
+
+    del.addEventListener('click',() => {
+      if (!confirm(
+        'Ta bort ' + x.name +
+        ' ur varubiblioteket? Varan ligger kvar i eventuell inköpslista.'
+      )) return;
+
+      delete data.catalog[norm(x.name)];
+      delete data.memory[norm(x.name)];
+      data.deletedCatalog[norm(x.name)] = true;
+
+      save();
+      renderLibrary();
+    });
+
+    row.append(choose,del);
+    host.append(row);
+  });
+
+  if (!entries.length) {
+    const p = document.createElement('p');
+    p.className = 'muted';
+    p.style.padding = '15px';
+
+    p.textContent = q
+      ? 'Ingen sparad vara matchar. Tryck Enter för att lägga till ' +
+        $('addSearch').value + '.'
+      : 'Inga sparade varor ännu.';
+
+    host.append(p);
+  }
+}
+
+$('openAdd').addEventListener('click',openAdd);
+$('closeAdd').addEventListener('click',closeAdd);
+
+$('clearSearch').addEventListener('click',() => {
+  $('addSearch').value = '';
+  renderLibrary();
+  $('addSearch').focus();
+});
+
+$('addSearch').addEventListener('input',renderLibrary);
+
+$('addSearch').addEventListener('keydown',e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+
+    const value = $('addSearch').value;
+
+    if (value.trim()) {
+      add(value);
+      resetAddSearch(true);
+    }
+  }
+
+  if (e.key === 'Escape') closeAdd();
+});
+
+$('addTyped').addEventListener('click',() => {
+  const value = $('addSearch').value;
+
+  if (value.trim()) {
+    add(value);
+    resetAddSearch(true);
+  }
+});
+
+let editing = null;
+
+function editItem(itemId) {
+  editing = itemId;
+
+  const x = data.items.find(x => x.id === itemId);
+  if (!x) return;
+
+  $('editName').value = x.name;
+  options($('editCategory'),x.zone);
+  $('editDialog').showModal();
+}
+
+$('cancelEdit').addEventListener('click',() => {
+  $('editDialog').close();
+});
+
+$('saveEdit').addEventListener('click',() => {
+  const x = data.items.find(x => x.id === editing);
+  if (!x) return;
+
+  const name = proper($('editName').value);
+  if (!name) return;
+
+  const old = norm(x.name);
+
+  x.name = name;
+  x.zone = $('editCategory').value;
+
+  if (old !== norm(name)) {
+    delete data.catalog[old];
+    delete data.memory[old];
+  }
+
+  data.memory[norm(name)] = x.zone;
+  data.catalog[norm(name)] = {name,zone:x.zone};
+
+  delete data.deletedCatalog[norm(name)];
+
+  save();
+  $('editDialog').close();
+  renderList();
+});
+
+$('deleteItem').addEventListener('click',() => {
+  const removed=clone(data.items.find(x=>x.id===editing));
+  if(!removed)return;
+  data.items=data.items.filter(x=>x.id!==editing);
+  save();$('editDialog').close();renderList();
+  offerUndo(removed.name+' borttagen',()=>{
+    if(!data.items.some(x=>x.id===removed.id)){data.items.push(removed);save();renderList();}
+  });
+});
+
+$('showImport').addEventListener('click',() => {
+  $('importPanel').classList.remove('hidden');
+  $('importText').focus();
+});
+
+$('cancelImport').addEventListener('click',() => {
+  $('importPanel').classList.add('hidden');
+});
+
+$('importButton').addEventListener('click',() => {
+  const names = $('importText').value
+    .split(/\r?\n/)
+    .map(x => x.trim())
+    .filter(Boolean);
+
+  names.forEach(add);
+
+  $('importText').value = '';
+  $('importMessage').textContent =
+    names.length + ' varor behandlade.';
+
+  renderList();
+});
+
+function setAdmin(on) {
+  $('adminView').classList.toggle('hidden',!on);
+  $('listView').classList.toggle('hidden',on);
+
+  $('tabList').setAttribute('aria-selected',String(!on));
+  $('tabAdmin').setAttribute('aria-selected',String(on));
+
+  if (on) {
+    renderRoute();
+    renderMap();
+  }
+}
+
+$('tabList').addEventListener('click',() => setAdmin(false));
+$('tabAdmin').addEventListener('click',() => setAdmin(true));
+
+$('tabWeek').addEventListener('click',() => {
+  $('listView').classList.add('hidden');
+  $('adminView').classList.add('hidden');
+  $('weekView').classList.remove('hidden');
+
+  ['tabList','tabAdmin','tabWeek'].forEach(k =>
+    $(k).setAttribute('aria-selected',String(k === 'tabWeek'))
+  );
+
+  renderWeek();
+  renderRecipes();
+});
+
+const originalSetAdmin = setAdmin;
+
+setAdmin = function(on) {
+  originalSetAdmin(on);
+  $('weekView').classList.add('hidden');
+  $('tabWeek').setAttribute('aria-selected','false');
+  if (on) renderRoute();
+};
+
+function ensureMeals() {
+  data.recipes = Array.isArray(data.recipes) ? data.recipes : [];
+  data.weeklyPlan =
+    Array.isArray(data.weeklyPlan) && data.weeklyPlan.length === 7
+      ? data.weeklyPlan
+      : Array.from({length:7},() => ({recipeId:'',text:''}));
+}
+
+const dayNames = [
+  'Måndag','Tisdag','Onsdag','Torsdag',
+  'Fredag','Lördag','Söndag'
+];
+
+function make(tag,text) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+let editingDayIndex=null;
+function renderWeek() {
+  ensureMeals();
+  const host=$('weekDays');host.replaceChildren();
+  dayNames.forEach((day,i)=>{
+    const d=data.weeklyPlan[i];
+    const recipe=data.recipes.find(r=>r.id===d.recipeId) || d.temporaryRecipe;
+    const name=d.text?.trim() || recipe?.name || '';
+    const row=make('div');row.className='mealDay';
+    const button=make('button');button.type='button';button.className='daySummary';
+    button.setAttribute('aria-label',day+': '+(name || 'Inte planerat')+'. Tryck för att ändra');
+    const label=make('span',day);label.className='dayLabel';
+    const meal=make('span',name || 'Inte planerat');meal.className='dayMeal'+(name?'':' empty');
+    const edit=make('span',name?'✎':'+');edit.className='dayEditIcon';edit.setAttribute('aria-hidden','true');
+    button.append(label,meal,edit);button.onclick=()=>openDayEditor(i);
+    row.append(button);host.append(row);
+  });
+}
+function openDayEditor(index){
+  ensureMeals();editingDayIndex=index;
+  const d=data.weeklyPlan[index];
+  $('dayEditorTitle').textContent=dayNames[index];
+  $('dayOwnMeal').value=d.text || '';
+  $('dayOwnStatus').textContent='';
+  $('dayEditorModal').classList.remove('hidden');
+  updateModalHeight();
+}
+function closeDayEditor(){
+  $('dayEditorModal').classList.add('hidden');
+  $('dayOwnMeal').blur();editingDayIndex=null;renderWeek();
+}
+$('dayEditorClose').onclick=closeDayEditor;
+$('dayOwnSave').onclick=()=>{
+  if(editingDayIndex==null)return;
+  const value=$('dayOwnMeal').value.trim();
+  if(!value){$('dayOwnStatus').textContent='Skriv en maträtt först, eller välj Rensa dagen.';return;}
+  const d=data.weeklyPlan[editingDayIndex];
+  d.text=value;d.recipeId='';delete d.temporaryRecipe;
+  save();$('dayOwnStatus').textContent='Sparat: '+value;
+  closeDayEditor();
+};
+$('dayOwnMeal').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('dayOwnSave').click();}};
+$('dayClearMeal').onclick=()=>{
+  if(editingDayIndex==null)return;
+  const d=data.weeklyPlan[editingDayIndex];d.text='';d.recipeId='';delete d.temporaryRecipe;
+  save();closeDayEditor();
+};
+$('dayFindRecipe').onclick=()=>{
+  const index=editingDayIndex;
+  closeDayEditor();
+  openRecipeModal(index);
+};
+function showDayRecipe(recipe){openRecipeModal(null);renderRecipeDetail(recipe,null,true);}
+function renderRecipes() {
+  ensureMeals();
+
+  const host = $('recipeLibrary');
+  host.replaceChildren();
+
+  if (!data.recipes.length) {
+    host.append(make('p','Inga recept ännu. Skapa ditt första!'));
+  }
+
+  data.recipes.forEach(r => {
+    const card = make('div');
+    card.className = 'recipeCard';
+
+    card.append(
+      make('strong',r.name),
+      make('p',`${r.portions || 4} portioner · ${r.ingredients.length} ingredienser`)
+    );
+
+    const row = make('div');
+    row.className = 'row';
+
+    [
+      ['Redigera',() => editRecipe(r.id)],
+      ['Lägg till i inköpslistan',() => openPicker([r],r.name)],
+      ['Ta bort',() => {
+        if (confirm('Ta bort receptet?')) {
+          data.recipes = data.recipes.filter(x => x.id !== r.id);
+          save();
+          renderRecipes();
+          renderWeek();
+        }
+      }]
+    ].forEach(([label,fn]) => {
+      const b = make('button',label);
+      b.onclick = fn;
+      row.append(b);
+    });
+
+    card.append(row);
+    host.append(card);
+  });
+}
+
+
+// Ny2: Receptsökning per veckodag i samma helskärmsmönster som varuväljaren.
+const RECEPT_API_FUNCTION='https://xtwouiubxjtjyfccrkzg.supabase.co/functions/v1/hello-world';
+let recipeTargetDay=null;
+function recipeApiData(result){return result?.data ?? result;}
+function recipeApiName(x){return proper(x?.ingredient?.name_sv || x?.name_sv || x?.name || x?.raw_text || '');}
+function recipeApiIngredients(recipe){return (recipe.ingredients || []).map(x=>({
+  name:recipeApiName(x),qty:x.amount==null?'':String(x.amount),unit:String(x.unit || ''),
+  note:x.note || '',rawText:x.raw_text || ''
+})).filter(x=>x.name);}
+function recipeFromApi(recipe,result){return {
+  id:id(),name:recipe.title || 'Namnlöst recept',portions:Math.max(1,Number(recipe.servings)||4),
+  instructions:(recipe.steps || []).map(x=>typeof x==='string'?x:x?.text || '').filter(Boolean).join('\n\n'),
+  ingredients:recipeApiIngredients(recipe),source:'receptapi',sourceSlug:recipe.slug || '',
+  sourceUrl:recipe.url || '',originalSourceUrl:recipe.source?.url || '',
+  sourceName:recipe.source?.name || 'ReceptAPI',
+  attribution:result?.meta?.attribution || 'Data från ReceptAPI – receptapi.se',
+  textStatus:recipe.text_status || ''
+};}
+async function callRecipeApi(payload){
+  const headers={'Content-Type':'application/json',apikey:CLOUD_KEY};
+  if(client){const {data:session}=await client.auth.getSession();
+    if(session?.session?.access_token)headers.Authorization='Bearer '+session.session.access_token;}
+  const response=await fetch(RECEPT_API_FUNCTION,{method:'POST',headers,body:JSON.stringify(payload)});
+  let result;try{result=await response.json();}catch{throw Error('API:et returnerade inte JSON.');}
+  if(!response.ok || result?.error)throw Error(result?.error || result?.message || 'HTTP '+response.status);
+  return result;
+}
+function recipeStatus(text,error=false){const e=$('apiRecipeStatus');e.textContent=text;e.style.color=error?'#a53c4c':'';}
+// Endast receptvyn justeras. Den befintliga varuväljaren påverkas inte.
+function updateRecipeViewport(){
+  const v=window.visualViewport;
+  const root=document.documentElement;
+  const height=v?.height || window.innerHeight;
+  const width=v?.width || window.innerWidth;
+  root.style.setProperty('--recipe-viewport-top',(v?.offsetTop || 0)+'px');
+  root.style.setProperty('--recipe-viewport-left',(v?.offsetLeft || 0)+'px');
+  root.style.setProperty('--recipe-viewport-height',Math.max(200,height)+'px');
+  root.style.setProperty('--recipe-viewport-width',width+'px');
+}
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',updateRecipeViewport);
+  window.visualViewport.addEventListener('scroll',updateRecipeViewport);
+}
+window.addEventListener('orientationchange',updateRecipeViewport);
+$('apiRecipeSearch').addEventListener('focus',()=>{
+  updateRecipeViewport();
+  requestAnimationFrame(updateRecipeViewport);
+  setTimeout(updateRecipeViewport,300);
+});
+$('apiRecipeSearch').addEventListener('blur',()=>setTimeout(updateRecipeViewport,100));
+function openRecipeModal(day){
+  recipeTargetDay=day;
+  $('recipeModalTitle').textContent=day==null?'Visa recept':'Recept för '+dayNames[day];
+  updateRecipeViewport();
+  document.documentElement.classList.add('recipe-search-open');
+  document.body.classList.add('recipe-search-open');
+  $('recipeModal').classList.remove('hidden');
+  $('apiRecipeDetail').classList.add('hidden');
+  $('apiRecipeResults').replaceChildren();$('apiRecipeSearch').value='';recipeStatus('');
+  renderModalSaved();updateRecipeViewport();
+}
+function closeRecipeModal(){
+  $('recipeModal').classList.add('hidden');$('apiRecipeSearch').blur();
+  document.documentElement.classList.remove('recipe-search-open');
+  document.body.classList.remove('recipe-search-open');
+  recipeTargetDay=null;renderWeek();renderRecipes();
+}
+$('recipeModalClose').onclick=closeRecipeModal;
+function assignRecipeToDay(recipe,temporary){
+  if(recipeTargetDay==null)return;
+  const day=data.weeklyPlan[recipeTargetDay];
+  day.recipeId=temporary?'':recipe.id;day.text='';
+  if(temporary)day.temporaryRecipe=JSON.parse(JSON.stringify(recipe));
+  else delete day.temporaryRecipe;
+  save();closeRecipeModal();
+}
+function renderModalSaved(){
+  ensureMeals();const host=$('recipeModalSaved');host.replaceChildren();
+  if(!data.recipes.length)host.append(make('p','Inga sparade recept ännu.'));
+  data.recipes.forEach(recipe=>{
+    const card=make('div');card.className='apiRecipeCard';card.append(make('strong',recipe.name));
+    const row=make('div');row.className='row';
+    if(recipeTargetDay!=null){const use=make('button','Välj till '+dayNames[recipeTargetDay]);use.className='primary';use.onclick=()=>assignRecipeToDay(recipe,false);row.append(use);}
+    const view=make('button','Visa');view.onclick=()=>renderRecipeDetail(recipe,null,true);row.append(view);
+    card.append(row);host.append(card);
+  });
+}
+async function searchApiRecipes(){
+  const q=$('apiRecipeSearch').value.trim();if(!q){recipeStatus('Skriv ett sökord.');return;}
+  const button=$('apiRecipeSearchButton');button.disabled=true;
+  $('apiRecipeResults').replaceChildren();$('apiRecipeDetail').classList.add('hidden');recipeStatus('Söker…');
+  try{
+    const result=await callRecipeApi({action:'search',q,limit:10});const recipes=recipeApiData(result);
+    if(!Array.isArray(recipes)||!recipes.length){recipeStatus('Inga recept hittades.');return;}
+    recipeStatus(recipes.length+' recept hittades.');
+    recipes.forEach(recipe=>{
+      const card=make('div');card.className='apiRecipeCard';
+      card.append(make('strong',recipe.title || 'Namnlöst recept'),make('p',[
+        recipe.servings?recipe.servings+' portioner':'',recipe.total_minutes?recipe.total_minutes+' minuter':'',recipe.difficulty || ''
+      ].filter(Boolean).join(' · ')));
+      if(recipe.description)card.append(make('p',recipe.description));
+      const b=make('button','Visa recept');b.className='primary';b.disabled=!recipe.slug;
+      b.onclick=()=>loadApiRecipe(recipe.slug);card.append(b);$('apiRecipeResults').append(card);
+    });
+  }catch(e){recipeStatus('Kunde inte söka: '+e.message,true);}
+  finally{button.disabled=false;}
+}
+async function loadApiRecipe(slug){
+  if(!slug)return;recipeStatus('Hämtar recept…');$('apiRecipeDetail').classList.add('hidden');
+  try{const result=await callRecipeApi({action:'get',slug});const recipe=recipeApiData(result);
+    if(!recipe?.title)throw Error('Receptet saknar innehåll.');
+    renderRecipeDetail(recipe,result,false);recipeStatus('Receptet är hämtat.');
+  }catch(e){recipeStatus('Kunde inte hämta recept: '+e.message,true);}
+}
+function renderRecipeDetail(recipe,result,isSaved){
+  const host=$('apiRecipeDetail');host.replaceChildren();host.classList.remove('hidden');
+  const r=isSaved?recipe:recipeFromApi(recipe,result);
+  const box=make('div');box.className='apiRecipeCard';box.append(make('h3',r.name));
+  if(recipe.description)box.append(make('p',recipe.description));
+  box.append(make('p',r.portions+' portioner'));
+  box.append(make('h3','Ingredienser'));
+  const ingredientHost=make('div');ingredientHost.id='apiIngredients';
+  r.ingredients.forEach((ingredient,index)=>{
+    const row=make('label');row.className='apiIngredient';
+    const check=make('input');check.type='checkbox';check.checked=true;check.dataset.index=String(index);
+    const text=make('span',ingredient.name);
+    const details=[ingredient.qty,ingredient.unit,ingredient.note].filter(Boolean).join(' ');
+    if(details)text.append(make('small',details));row.append(check,text);ingredientHost.append(row);
+  });box.append(ingredientHost);
+  if(r.instructions){box.append(make('h3','Tillagning'));const p=make('p',r.instructions);p.style.whiteSpace='pre-line';box.append(p);}
+  if(r.attribution){const p=make('p',r.attribution);p.className='muted';box.append(p);}
+  for(const [url,label] of [[r.originalSourceUrl,'Visa originalkälla'],[r.sourceUrl,'Visa recept hos ReceptAPI']]){
+    if(url && /^https?:\/\//i.test(url)){const p=make('p'),a=make('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';p.append(a);box.append(p);}
+  }
+  const actions=make('div');actions.className='row';actions.style.marginTop='12px';
+  if(recipeTargetDay!=null){
+    const use=make('button',isSaved?'Välj till '+dayNames[recipeTargetDay]:'Använd tillfälligt');use.className='primary';
+    use.onclick=()=>assignRecipeToDay(r,!isSaved);actions.append(use);
+  }
+  if(!isSaved){
+    const saveButton=make('button','Spara i mina recept');
+    saveButton.onclick=()=>{
+      ensureMeals();const existing=data.recipes.find(x=>x.source==='receptapi'&&x.sourceSlug===r.sourceSlug);
+      if(existing && !confirm('Receptet finns redan. Ersätta det?'))return;
+      const saved={...r,id:existing?.id || id()};
+      if(existing)data.recipes[data.recipes.findIndex(x=>x.id===existing.id)]=saved;
+      else data.recipes.push(saved);
+      save();renderRecipes();renderModalSaved();recipeStatus('Receptet sparat i mina recept.');
+      if(recipeTargetDay!=null && confirm('Vill du också välja receptet till '+dayNames[recipeTargetDay]+'?'))assignRecipeToDay(saved,false);
+    };actions.append(saveButton);
+  }
+  const addButton=make('button','Lägg valda ingredienser i inköpslistan');
+  addButton.onclick=()=>{
+    if(activeListId&&!cloudWritable){recipeStatus('Gemensam lista är skrivskyddad. Uppdatera anslutningen.',true);return;}
+    const selected=[...ingredientHost.querySelectorAll('input:checked')].map(c=>r.ingredients[Number(c.dataset.index)]).filter(Boolean);
+    if(!selected.length){recipeStatus('Markera minst en ingrediens.',true);return;}
+    selected.forEach(x=>add(x.name));recipeStatus(selected.length+' ingredienser tillagda.');
+  };actions.append(addButton);box.append(actions);host.append(box);
+  host.scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('apiRecipeSearchButton').onclick=searchApiRecipes;
+$('apiRecipeSearch').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();searchApiRecipes();}};
+
+let editingRecipe = null;
+
+function ingredientRow(v = {}) {
+  const row = make('div');
+  row.className = 'ingredientRow';
+
+  const name = make('input');
+  name.placeholder = 'Ingrediens';
+  name.value = v.name || '';
+  name.className = 'ingName';
+
+  const qty = make('input');
+  qty.placeholder = 'Mängd';
+  qty.value = v.qty || '';
+  qty.className = 'ingQty';
+
+  const unit = make('input');
+  unit.placeholder = 'Enhet';
+  unit.value = v.unit || '';
+  unit.className = 'ingUnit';
+
+  const remove = make('button','×');
+  remove.type = 'button';
+  remove.onclick = () => row.remove();
+
+  row.append(name,qty,unit,remove);
+  $('ingredientRows').append(row);
+}
+
+function editRecipe(recipeId) {
+  ensureMeals();
+  editingRecipe = recipeId;
+
+  const r = data.recipes.find(x => x.id === recipeId);
+
+  $('recipeHeading').textContent =
+    r ? 'Redigera recept' : 'Nytt recept';
+
+  $('recipeName').value = r?.name || '';
+  $('recipePortions').value = r?.portions || 4;
+  $('recipeInstructions').value = r?.instructions || '';
+
+  $('ingredientRows').replaceChildren();
+
+  (r?.ingredients?.length ? r.ingredients : [{}])
+    .forEach(ingredientRow);
+
+  $('recipeEditor').classList.remove('hidden');
+}
+
+$('newRecipe').onclick = () => editRecipe(null);
+$('addIngredient').onclick = () => ingredientRow();
+
+$('cancelRecipe').onclick = () =>
+  $('recipeEditor').classList.add('hidden');
+
+$('saveRecipe').onclick = () => {
+  const name = $('recipeName').value.trim();
+
+  if (!name) {
+    alert('Ange receptnamn.');
+    return;
+  }
+
+  const ingredients = [...$('ingredientRows').children]
+    .map(row => ({
+      name: row.querySelector('.ingName').value.trim(),
+      qty: row.querySelector('.ingQty').value.trim(),
+      unit: row.querySelector('.ingUnit').value.trim()
+    }))
+    .filter(x => x.name);
+
+  const previous=data.recipes.find(x=>x.id===editingRecipe);
+  const r = {
+    ...(previous || {}),
+    id: editingRecipe || id(),
+    name,
+    portions: Math.max(1,Number($('recipePortions').value) || 4),
+    instructions: $('recipeInstructions').value,
+    ingredients
+  };
+
+  const index = data.recipes.findIndex(x => x.id === r.id);
+
+  if (index < 0) data.recipes.push(r);
+  else data.recipes[index] = r;
+
+  save();
+  $('recipeEditor').classList.add('hidden');
+  renderRecipes();
+  renderWeek();
+};
+
+let pickerOrigin = 'weekView';
+let pickerEntries = [];
+
+function openPicker(recipes,title) {
+  pickerOrigin = $('adminView').classList.contains('hidden')
+    ? 'weekView'
+    : 'adminView';
+
+  // Samla samma varunamn från flera recept till ett enda val.
+  // Mängderna i recepten påverkar inte inköpslistans antal.
+  const grouped = new Map();
+  recipes.flatMap(r => r.ingredients || []).forEach(x => {
+    const name = proper(x.name);
+    const key = norm(name);
+    if (!key) return;
+    const detail = [x.qty || '',x.unit || ''].filter(Boolean).join(' ');
+    if (!grouped.has(key)) grouped.set(key,{
+      name,qty:detail,unit:'',occurrences:0,
+      alreadyInList:data.items.some(item => norm(item.name) === key),
+      checked:!data.items.some(item => norm(item.name) === key)
+    });
+    const entry=grouped.get(key);
+    entry.occurrences++;
+  });
+  pickerEntries=[...grouped.values()];
+  if (!pickerEntries.length) {
+    alert('Det finns inga ingredienser att lägga till.');
+    return;
+  }
+
+  $('pickerTitle').textContent = title;
+
+  $('listView').classList.add('hidden');
+  $('adminView').classList.add('hidden');
+  $('weekView').classList.add('hidden');
+
+  $('ingredientPicker').classList.remove('hidden');
+  renderPicker();
+}
+
+function renderPicker() {
+  const host = $('pickerItems');
+  host.replaceChildren();
+
+  pickerEntries.forEach((entry,i) => {
+    const label = make('label');
+    label.className = 'pickItem';
+
+    const check = make('input');
+    check.type = 'checkbox';
+    check.checked = entry.checked;
+
+    check.onchange = () => {
+      entry.checked = check.checked;
+      updatePickerCount();
+    };
+
+    const text = make('span',entry.name);
+
+    const details = [entry.qty,entry.unit]
+      .filter(Boolean)
+      .join(' ');
+
+    if (details) text.append(make('small',' · ' + details));
+    if (entry.alreadyInList) text.append(make('small','Finns redan i inköpslistan'));
+    if (entry.occurrences > 1) text.append(make('small','Förekommer i '+entry.occurrences+' receptingredienser'));
+
+    const remove = make('button','×');
+    remove.type = 'button';
+    remove.title = 'Ta bort från urval';
+
+    remove.onclick = e => {
+      e.preventDefault();
+      pickerEntries.splice(i,1);
+      renderPicker();
+    };
+
+    label.append(check,text,remove);
+    host.append(label);
+  });
+
+  updatePickerCount();
+}
+
+function updatePickerCount() {
+  $('pickerConfirm').textContent =
+    'Lägg till ' +
+    pickerEntries.filter(x => x.checked).length +
+    ' olika varor';
+}
+
+function closePicker() {
+  $('ingredientPicker').classList.add('hidden');
+  $(pickerOrigin).classList.remove('hidden');
+
+  if (pickerOrigin === 'adminView') renderRoute();
+  else {renderWeek();renderRecipes();}
+}
+
+$('pickerBack').onclick = closePicker;
+
+$('pickerExtraAdd').onclick = () => {
+  const input = $('pickerExtra');
+  const name = input.value.trim();
+
+  if (!name) return;
+
+  pickerEntries.push({name,checked:true});
+  input.value = '';
+  renderPicker();
+};
+
+$('pickerExtra').onkeydown = e => {
+  if (e.key === 'Enter') $('pickerExtraAdd').click();
+};
+
+$('pickerConfirm').onclick = () => {
+  const chosen = pickerEntries.filter(x => x.checked);
+  if (!chosen.length) {
+    alert('Inga varor är markerade. Välj varor eller tryck Tillbaka.');
+    return;
+  }
+  if (activeListId && !cloudWritable) {
+    alert('Den gemensamma listan kan inte ändras just nu. Uppdatera anslutningen.');
+    return;
+  }
+  const before = new Set(data.items.map(x => norm(x.name)));
+  const newCount = chosen.filter(x => !before.has(norm(x.name))).length;
+  const existingCount = chosen.length - newCount;
+  // Varje unikt namn läggs till en gång. add() behåller kategoriminne.
+  chosen.forEach(x => add(x.name));
+  renderList();
+  closePicker();
+  if (pickerOrigin === 'weekView') {
+    $('weekStatus').textContent =
+      newCount + ' nya varor tillagda' +
+      (existingCount ? ', antal ökat för ' + existingCount + ' befintliga varor' : '') +
+      '. Totalt ' + data.items.length + ' olika varor i inköpslistan.';
+  }
+};
+
+$('addWeek').onclick = () => {
+  ensureMeals();
+
+  const recipes = data.weeklyPlan
+    .map(d => data.recipes.find(x => x.id === d.recipeId) || d.temporaryRecipe)
+    .filter(Boolean);
+
+  openPicker(recipes,'Veckans ingredienser');
+};
+
+/*
+ * KATEGORISORTERING MED LÅNGTRYCK
+ *
+ * 500 ms långtryck krävs innan dragningen aktiveras.
+ * Rörelse över 8 px innan aktivering avbryter försöket.
+ */
+function dragSort(handle,row,host) {
+  const HOLD_MS = 500;
+  const MOVE_TOLERANCE = 8;
+
+  let pending = null;
+  let drag = null;
+
+  handle.addEventListener('pointerdown',e => {
+    if (e.button !== 0 || pending || drag) return;
+
+    const pointerId = e.pointerId;
+
+    pending = {
+      pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      timer: null
+    };
+
+    document.addEventListener('pointermove',onMove,{passive:false});
+    document.addEventListener('pointerup',onUp);
+    document.addEventListener('pointercancel',onCancel);
+
+    pending.timer = setTimeout(() => {
+      if (!pending || pending.pointerId !== pointerId) return;
+
+      const r = row.getBoundingClientRect();
+      const ghost = row.cloneNode(true);
+      const placeholder = document.createElement('div');
+
+      ghost.classList.add('ghost');
+
+      Object.assign(ghost.style,{
+        left: r.left + 'px',
+        top: r.top + 'px',
+        width: r.width + 'px',
+        height: r.height + 'px'
+      });
+
+      document.body.append(ghost);
+
+      placeholder.className = 'placeholder';
+      placeholder.style.height = r.height + 'px';
+      placeholder.dataset.id = row.dataset.id;
+
+      host.insertBefore(placeholder,row);
+      row.style.display = 'none';
+
+      drag = {
+        pointerId,
+        ghost,
+        placeholder,
+        offset: pending.y - r.top
+      };
+
+      pending = null;
+
+      if (navigator.vibrate) {
+        try { navigator.vibrate(20); } catch {}
+      }
+    },HOLD_MS);
+  });
+
+  function onMove(e) {
+    if (pending && e.pointerId === pending.pointerId) {
+      const distance = Math.hypot(
+        e.clientX - pending.x,
+        e.clientY - pending.y
+      );
+
+      if (distance > MOVE_TOLERANCE) {
+        clearTimeout(pending.timer);
+        pending = null;
+        cleanup();
+      }
+
+      return;
+    }
+
+    if (!drag || e.pointerId !== drag.pointerId) return;
+
+    if (e.cancelable) e.preventDefault();
+
+    drag.ghost.style.top =
+      e.clientY - drag.offset + 'px';
+
+    let before = null;
+
+    for (const sibling of [...host.children]) {
+      if (
+        sibling === row ||
+        sibling === drag.placeholder ||
+        !sibling.dataset.id
+      ) continue;
+
+      const r = sibling.getBoundingClientRect();
+
+      if (e.clientY < r.top + r.height / 2) {
+        before = sibling;
+        break;
+      }
+    }
+
+    host.insertBefore(drag.placeholder,before);
+  }
+
+  function onUp(e) {
+    if (pending && e.pointerId === pending.pointerId) {
+      clearTimeout(pending.timer);
+      pending = null;
+      cleanup();
+      return;
+    }
+
+    if (drag && e.pointerId === drag.pointerId) {
+      finish(false);
+    }
+  }
+
+  function onCancel(e) {
+    if (pending && e.pointerId === pending.pointerId) {
+      clearTimeout(pending.timer);
+      pending = null;
+      cleanup();
+      return;
+    }
+
+    if (drag && e.pointerId === drag.pointerId) {
+      finish(true);
+    }
+  }
+
+  function cleanup() {
+    document.removeEventListener('pointermove',onMove);
+    document.removeEventListener('pointerup',onUp);
+    document.removeEventListener('pointercancel',onCancel);
+  }
+
+  function finish(cancelled) {
+    if (!drag) return;
+
+    cleanup();
+
+    const ids = [...host.children]
+      .filter(n =>
+        n !== row &&
+        n.dataset.id &&
+        data.zones.some(z => z.id === n.dataset.id)
+      )
+      .map(n => n.dataset.id);
+
+    drag.ghost.remove();
+    drag.placeholder.remove();
+
+    row.style.display = '';
+    drag = null;
+
+    if (cancelled) return;
+
+    const all = ordered();
+    const visible = new Set(ids);
+    let i = 0;
+
+    const merged = all.map(z =>
+      visible.has(z.id) ? ids[i++] : z.id
+    );
+
+    merged.forEach((zoneId,index) => {
+      const zone = data.zones.find(z => z.id === zoneId);
+
+      if (zone) zone.order = index + 1;
+    });
+
+    save();
+    renderList();
+
+    if (!$('adminView').classList.contains('hidden')) {
+      renderRoute();
+    }
+  }
+}
+
+function renderRoute() {
+  const host = $('route');
+  host.replaceChildren();
+
+  ordered().forEach((z,i) => {
+    const row = document.createElement('div');
+    row.className = 'routeRow';
+    row.dataset.id = z.id;
+
+    const grip = document.createElement('span');
+    grip.className = 'grip';
+    grip.textContent = '☰';
+
+    const label = document.createElement('span');
+    label.className = 'label';
+    label.textContent = (i + 1) + '. ' + z.name;
+
+    const edit = document.createElement('button');
+    edit.textContent = '✎';
+    edit.setAttribute('aria-label','Redigera ' + z.name);
+    edit.addEventListener('click',() => selectZone(z.id));
+
+    const up = document.createElement('button');
+    up.textContent = '↑';
+    up.disabled = i === 0;
+    up.addEventListener('click',() => moveZone(z.id,-1));
+
+    const down = document.createElement('button');
+    down.textContent = '↓';
+    down.disabled = i === data.zones.length - 1;
+    down.addEventListener('click',() => moveZone(z.id,1));
+
+    row.append(grip,label,edit,up,down);
+    host.append(row);
+
+    dragSort(grip,row,host);
+  });
+}
+
+function moveZone(zoneId,dir) {
+  const arr = ordered();
+  const i = arr.findIndex(z => z.id === zoneId);
+  const j = i + dir;
+
+  if (j < 0 || j >= arr.length) return;
+
+  [arr[i],arr[j]] = [arr[j],arr[i]];
+
+  arr.forEach((z,i) => z.order = i + 1);
+
+  save();
+  renderRoute();
+  renderList();
+}
+
+let selected = null;
+let drag = null;
+
+function selectZone(zoneId,skipMap=false) {
+  selected = zoneId;
+
+  const z = data.zones.find(z => z.id === selected);
+
+  $('zoneEditor').classList.toggle('hidden',!z);
+
+  if (z) {
+    $('zoneName').value = z.name;
+    $('zoneOrder').value = z.order;
+  }
+
+  if (!skipMap) renderMap();
+}
+
+$('addZone').addEventListener('click',() => {
+  let name = 'Nytt område';
+  let n = 2;
+
+  while (data.zones.some(z => norm(z.name) === norm(name))) {
+    name = 'Nytt område ' + n++;
+  }
+
+  const z = {
+    id: id(),
+    name,
+    order: data.zones.length + 1,
+    x: 10 + (data.zones.length % 5) * 8,
+    y: 10 + (data.zones.length % 4) * 8,
+    w: 25,
+    h: 20
+  };
+
+  data.zones.push(z);
+
+  save();
+  renderRoute();
+  selectZone(z.id);
+
+  $('zoneName').focus();
+  $('zoneName').select();
+});
+
+$('saveZone').addEventListener('click',() => {
+  const z = data.zones.find(z => z.id === selected);
+  if (!z) return;
+
+  const name = proper($('zoneName').value);
+  if (!name) return;
+
+  if (data.zones.some(x =>
+    x.id !== z.id && norm(x.name) === norm(name)
+  )) {
+    alert('Det finns redan ett område som heter ' + name + '.');
+    return;
+  }
+
+  z.name = name;
+
+  const target = clamp(
+    parseInt($('zoneOrder').value,10) || z.order,
+    1,
+    data.zones.length
+  );
+
+  const arr = ordered().filter(x => x.id !== z.id);
+  arr.splice(target - 1,0,z);
+  arr.forEach((x,i) => x.order = i + 1);
+
+  save();
+  renderRoute();
+  renderMap();
+  renderList();
+});
+
+$('removeZone').addEventListener('click',() => {
+  const z = data.zones.find(z => z.id === selected);
+
+  if (!z || !confirm(
+    'Ta bort ' + z.name + '? Varorna blir okategoriserade.'
+  )) return;
+
+  data.items.forEach(x => {
+    if (x.zone === z.id) x.zone = '';
+  });
+
+  Object.keys(data.memory).forEach(k => {
+    if (data.memory[k] === z.id) data.memory[k] = '';
+  });
+
+  Object.values(data.catalog).forEach(x => {
+    if (x.zone === z.id) x.zone = '';
+  });
+
+  data.zones = data.zones.filter(x => x.id !== z.id);
+  selected = null;
+
+  $('zoneEditor').classList.add('hidden');
+
+  save();
+  renderRoute();
+  renderMap();
+  renderList();
+});
+
+function renderMap() {
+  const map = $('map');
+  map.replaceChildren();
+
+  data.zones.forEach(z => {
+    const el = document.createElement('div');
+    el.className = 'zone' + (z.id === selected ? ' selected' : '');
+
+    Object.assign(el.style,{
+      left: z.x + '%',
+      top: z.y + '%',
+      width: z.w + '%',
+      height: z.h + '%'
+    });
+
+    const name = document.createElement('strong');
+    name.textContent = z.name;
+
+    const products = document.createElement('small');
+    products.textContent = data.items
+      .filter(x => x.zone === z.id && !x.done)
+      .map(x =>
+        x.name + (x.qty > 1 ? ' (' + x.qty + ')' : '')
+      )
+      .slice(0,5)
+      .join(' · ');
+
+    const resize = document.createElement('span');
+    resize.className = 'resize';
+    resize.textContent = '↘';
+
+    el.append(name,products,resize);
+
+    el.addEventListener('pointerdown',e => {
+      if (e.button !== 0) return;
+
+      selectZone(z.id,true);
+
+      map.querySelectorAll('.zone').forEach(node => {
+        node.classList.toggle('selected',node === el);
+      });
+
+      const r = map.getBoundingClientRect();
+
+      drag = {
+        id: z.id,
+        resize: e.target === resize,
+        sx: e.clientX,
+        sy: e.clientY,
+        x: z.x,
+        y: z.y,
+        w: z.w,
+        h: z.h,
+        mw: r.width,
+        mh: r.height
+      };
+
+      el.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+
+    el.addEventListener('pointermove',e => {
+      if (!drag || drag.id !== z.id) return;
+
+      const dx = (e.clientX - drag.sx) / drag.mw * 100;
+      const dy = (e.clientY - drag.sy) / drag.mh * 100;
+
+      if (drag.resize) {
+        z.w = clamp(drag.w + dx,12,100 - z.x);
+        z.h = clamp(drag.h + dy,12,100 - z.y);
+      } else {
+        z.x = clamp(drag.x + dx,0,100 - z.w);
+        z.y = clamp(drag.y + dy,0,100 - z.h);
+      }
+
+      Object.assign(el.style,{
+        left: z.x + '%',
+        top: z.y + '%',
+        width: z.w + '%',
+        height: z.h + '%'
+      });
+    });
+
+    el.addEventListener('pointerup',() => {
+      if (drag) {
+        drag = null;
+        save();
+      }
+    });
+
+    el.addEventListener('pointercancel',() => {
+      drag = null;
+      save();
+    });
+
+    map.append(el);
+  });
+}
+
+$('exportJson').addEventListener('click',() => {
+  const obj = {
+    format: 'surmi-mat-backup',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    data
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(obj,null,2)],
+    {type:'application/json'}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+
+  a.href = url;
+  a.download =
+    'surmi-mat-backup-' +
+    new Date().toISOString().slice(0,10) +
+    '.json';
+
+  document.body.append(a);
+  a.click();
+  a.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+
+$('importJson').addEventListener('click',() => {
+  $('backupFile').click();
+});
+
+$('backupFile').addEventListener('change',async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  try {
+    const parsed = JSON.parse(await file.text());
+
+    if (
+      parsed.format !== 'surmi-mat-backup' ||
+      !Array.isArray(parsed.data?.zones) ||
+      !Array.isArray(parsed.data?.items) ||
+      !parsed.data.memory ||
+      !parsed.data.catalog
+    ) {
+      throw Error('Ogiltigt format');
+    }
+
+    if (!confirm(
+      'Ersätta nuvarande uppgifter med säkerhetskopian?'
+    )) return;
+
+    data = parsed.data;
+    data.deletedCatalog ??= {};
+    ensureMeals();
+
+    normalizeZones();
+
+    data.items.forEach(x => {
+      x.name = proper(x.name);
+      x.qty = Math.max(1,Number(x.qty) || 1);
+    });
+
+    Object.values(data.catalog).forEach(x => {
+      x.name = proper(x.name);
+    });
+
+    selected = null;
+    $('zoneEditor').classList.add('hidden');
+
+    save();
+    renderList();
+    renderRoute();
+    renderMap();
+
+    alert('Återställning klar.');
+  } catch (err) {
+    alert('Kunde inte återställa: ' + err.message);
+  } finally {
+    e.target.value = '';
+  }
+});
+
+ensureMeals();
+renderList();
+cloudInit();
+
+})();
+</script>
+</body>
+</html>
