@@ -659,25 +659,34 @@ body.cloud-booting #listView::before{content:"Hämtar inköpslistan…";display:
 #recipeModal .recipeModalBody{min-height:0;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #recipeModal .modalHeader{flex-shrink:0}
 html.recipe-search-open,body.recipe-search-open{overscroll-behavior:none}
-  /* Ny9: Dagredigeraren följer iPhones synliga viewport vid tangentbord. */
-  #dayEditorModal{
-    position:fixed!important;
-    top:var(--day-viewport-top,0px)!important;
-    left:var(--day-viewport-left,0px)!important;
-    right:auto!important;
-    width:var(--day-viewport-width,100%)!important;
-    height:var(--day-viewport-height,100dvh)!important;
-    max-height:none!important;
-    overflow:hidden;
-    z-index:2500;
-  }
-  #dayEditorModal .modalHeader{flex:0 0 auto}
-  #dayEditorModal .recipeModalBody{
-    flex:1 1 auto;min-height:0;overflow-y:auto;
-    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-    padding-bottom:24px;
-  }
-  html.day-editor-open,body.day-editor-open{overflow:hidden;overscroll-behavior:none}
+/* Dagredigeraren och receptvyn följer tangentbordets synliga yta. */
+#recipeModal{position:fixed!important;top:var(--app-vv-top,0px)!important;left:var(--app-vv-left,0px)!important;right:auto!important;width:var(--app-vv-width,100%)!important;height:var(--app-vv-height,100dvh)!important;max-height:none!important;overflow:hidden;z-index:2500}
+#recipeModal .modalHeader{flex:0 0 auto}
+#recipeModal .recipeModalBody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:24px}
+html.day-editor-open,body.day-editor-open,html.recipe-search-open,body.recipe-search-open{overflow:hidden;overscroll-behavior:none}
+/* Ny10: biblioteket tar inte över sökvyn vid många sparade recept. */
+#recipeModalSaved{max-height:none;overflow:visible;overscroll-behavior:contain;border:1px solid #dce8e8;border-radius:12px;background:white}
+#recipeModalSaved .savedRecipeRow{display:flex;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid #e2eaea;min-height:54px}
+#recipeModalSaved .savedRecipeRow:last-child{border-bottom:0}
+#recipeModalSaved .savedRecipeName{flex:1;min-width:0;font-weight:650;overflow-wrap:anywhere}
+#recipeModalSaved .savedRecipeRow button{flex:0 0 auto;padding:9px 10px}
+#recipeModalSaved .savedRecipeRow .savedSelect{font-weight:700}
+#recipeModalSaved .savedRecipeRow .savedView{background:transparent;text-decoration:underline}
+#recipeSavedSearch{font-size:16px;margin:8px 0 9px}
+#recipeModal .recipeModalBody{scroll-padding-top:8px}
+
+/* Ny11: tre tydliga lägen, en enda helskärmsvy. */
+#recipeModal{background:#f8fafa;isolation:isolate}
+#recipeModal .modalHeader{background:#f3f8f8;z-index:2}
+.mealModeTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:9px 10px;background:#f3f8f8;border-bottom:1px solid #dce8e8;flex-shrink:0}
+.mealModeTabs button{font-size:clamp(11px,3.2vw,15px);font-weight:650;padding:11px 4px;white-space:normal;line-height:1.25}
+.mealModeTabs button.active{background:#087d88;color:white}
+#recipeModal .recipeModalBody{padding:12px 12px 36px;overscroll-behavior:contain;scrollbar-gutter:stable}
+#recipeModal .mealMode.panel{margin:0;box-shadow:none}
+#recipeModalSaved{border:0;background:transparent}
+#recipeSavedSearch{width:100%;margin:10px 0 14px}
+#mealDetailBack{margin-bottom:12px}
+#mealDetailMode .apiRecipeCard{margin:0}
 </style>
 </head>
 
@@ -900,35 +909,41 @@ html.recipe-search-open,body.recipe-search-open{overscroll-behavior:none}
   </div>
 </main>
 
-  <div id="dayEditorModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Planera veckodag">
-    <div class="modalHeader"><button id="dayEditorClose" type="button">Klar</button><strong id="dayEditorTitle">Planera dag</strong></div>
-    <div class="recipeModalBody">
-      <section class="panel">
+  <!-- Ny11: en gemensam helskärmsvy för alla tre sätten att planera en dag. -->
+  <div id="recipeModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Planera veckodag">
+    <div class="modalHeader"><button id="recipeModalClose" type="button">Klar</button><strong id="recipeModalTitle">Planera dag</strong></div>
+    <nav id="mealModeTabs" class="mealModeTabs" aria-label="Välj sätt att planera">
+      <button type="button" data-mode="name">✏️ Skriv maträtt</button>
+      <button type="button" data-mode="saved">📚 Mina recept</button>
+      <button type="button" data-mode="search">🔎 Sök recept</button>
+    </nav>
+    <div class="recipeModalBody" id="mealModalBody">
+      <section id="mealNameMode" class="mealMode panel hidden">
         <h3>Vad ska vi äta?</h3>
-        <label for="dayOwnMeal" class="muted">Skriv egen maträtt, t.ex. Rester, Pyttipanna eller Äta ute</label>
+        <label for="dayOwnMeal" class="muted">Skriv en maträtt utan recept, till exempel Rester eller Äta ute.</label>
         <input id="dayOwnMeal" type="text" placeholder="Skriv maträtt" autocomplete="off">
         <button id="dayOwnSave" class="primary wide" type="button" style="margin-top:12px">Spara maträtt</button>
         <p id="dayOwnStatus" class="muted" role="status" aria-live="polite"></p>
-        <hr style="border:0;border-top:1px solid #e0e9e9;margin:22px 0">
-        <h3>Vill du använda ett recept?</h3>
-        <button id="dayFindRecipe" class="wide" type="button">🔎 Välj eller sök recept</button>
-        <button id="daySaveTemporary" class="wide hidden" type="button" style="margin-top:12px">⭐ Spara i mina recept</button>
-        <button id="dayViewRecipe" class="wide hidden" type="button" style="margin-top:12px">Visa recept</button>
         <button id="dayClearMeal" class="wide danger" type="button" style="margin-top:16px">Rensa dagen</button>
+        <button id="daySaveTemporary" class="wide hidden" type="button">⭐ Spara i mina recept</button>
+        <button id="dayViewRecipe" class="wide hidden" type="button">Visa recept</button>
+        <button id="dayFindRecipe" class="hidden" type="button">Välj recept</button>
       </section>
-    </div>
-  </div>
-  <div id="recipeModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Välj recept">
-    <div class="modalHeader"><button id="recipeModalClose" type="button">Klar</button><strong id="recipeModalTitle">Hitta recept</strong></div>
-    <div class="recipeModalBody">
-      <div class="panel">
-        <h3>Mina recept</h3><div id="recipeModalSaved"></div>
-        <h3 style="margin-top:18px">Sök nya recept</h3>
-        <div class="row recipeSearchRow"><input id="apiRecipeSearch" type="text" placeholder="T.ex. kyckling eller pasta" aria-label="Sök recept"><button id="apiRecipeSearchButton" class="primary" type="button">Sök</button></div>
+      <section id="mealSavedMode" class="mealMode panel hidden">
+        <h3>Mina recept</h3>
+        <input id="recipeSavedSearch" type="search" placeholder="Sök bland mina recept" aria-label="Sök sparade recept" autocomplete="off">
+        <div id="recipeModalSaved"></div>
+      </section>
+      <section id="mealSearchMode" class="mealMode panel hidden">
+        <div class="row recipeSearchRow"><input id="apiRecipeSearch" type="text" placeholder="Sök nya recept" aria-label="Sök recept" autocomplete="off"><button id="apiRecipeSearchButton" class="primary" type="button">Sök</button></div>
         <p id="apiRecipeStatus" class="muted" aria-live="polite"></p>
-        <div id="apiRecipeResults"></div><div id="apiRecipeDetail" class="hidden"></div>
+        <div id="apiRecipeResults"></div>
         <p class="muted">Data från <a href="https://receptapi.se" target="_blank" rel="noopener noreferrer">ReceptAPI</a>.</p>
-      </div>
+      </section>
+      <section id="mealDetailMode" class="mealMode hidden">
+        <button id="mealDetailBack" type="button">← Tillbaka</button>
+        <div id="apiRecipeDetail" class="hidden"></div>
+      </section>
     </div>
   </div>
 <div id="undoToast" class="undoToast hidden" role="status" aria-live="polite"><span id="undoText"></span><button id="undoButton">Ångra</button></div>
@@ -1995,46 +2010,36 @@ function renderWeek() {
     row.append(button);host.append(row);
   });
 }
-function updateDayViewport(){
-  if($('dayEditorModal').classList.contains('hidden'))return;
-  const v=window.visualViewport;
-  const root=document.documentElement;
-  root.style.setProperty('--day-viewport-top',(v?.offsetTop||0)+'px');
-  root.style.setProperty('--day-viewport-left',(v?.offsetLeft||0)+'px');
-  root.style.setProperty('--day-viewport-width',(v?.width||window.innerWidth)+'px');
-  root.style.setProperty('--day-viewport-height',Math.max(180,v?.height||window.innerHeight)+'px');
+function updateAppViewport(){
+  const v=window.visualViewport,root=document.documentElement;
+  root.style.setProperty('--app-vv-top',(v?.offsetTop||0)+'px');
+  root.style.setProperty('--app-vv-left',(v?.offsetLeft||0)+'px');
+  root.style.setProperty('--app-vv-width',(v?.width||window.innerWidth)+'px');
+  root.style.setProperty('--app-vv-height',Math.max(180,v?.height||window.innerHeight)+'px');
 }
 if(window.visualViewport){
-  window.visualViewport.addEventListener('resize',updateDayViewport);
-  window.visualViewport.addEventListener('scroll',updateDayViewport);
+  window.visualViewport.addEventListener('resize',updateAppViewport);
+  window.visualViewport.addEventListener('scroll',updateAppViewport);
 }
-window.addEventListener('orientationchange',updateDayViewport);
-$('dayOwnMeal').addEventListener('focus',()=>{
-  updateDayViewport();
-  requestAnimationFrame(updateDayViewport);
-  setTimeout(updateDayViewport,300);
-});
-$('dayOwnMeal').addEventListener('blur',()=>setTimeout(updateDayViewport,100));
+window.addEventListener('orientationchange',updateAppViewport);
+for(const inputId of ['dayOwnMeal','apiRecipeSearch','recipeSavedSearch']){
+  $(inputId).addEventListener('focus',()=>{updateAppViewport();requestAnimationFrame(updateAppViewport);setTimeout(updateAppViewport,300);});
+}
 function openDayEditor(index){
   ensureMeals();editingDayIndex=index;
   const d=data.weeklyPlan[index];
-  $('dayEditorTitle').textContent=dayNames[index];
-  $('dayOwnMeal').value=d.text || '';
+  $('dayOwnMeal').value=d.text||'';
   $('dayOwnStatus').textContent='';
   $('daySaveTemporary').classList.toggle('hidden',!d.temporaryRecipe);
-  $('dayViewRecipe').classList.toggle('hidden',!d.temporaryRecipe && !d.recipeId);
-  document.documentElement.classList.add('day-editor-open');
-  document.body.classList.add('day-editor-open');
-  $('dayEditorModal').classList.remove('hidden');
-  updateDayViewport();
+  $('dayViewRecipe').classList.toggle('hidden',!d.temporaryRecipe&&!d.recipeId);
+  openRecipeModal(index);
+  setMealMode('name');
 }
 function closeDayEditor(){
-  $('dayEditorModal').classList.add('hidden');
-  document.documentElement.classList.remove('day-editor-open');
-  document.body.classList.remove('day-editor-open');
-  $('dayOwnMeal').blur();editingDayIndex=null;renderWeek();
+  if(!$('recipeModal').classList.contains('hidden'))closeRecipeModal();
+  editingDayIndex=null;renderWeek();
 }
-$('dayEditorClose').onclick=closeDayEditor;
+
 $('dayOwnSave').onclick=()=>{
   if(editingDayIndex==null)return;
   const value=$('dayOwnMeal').value.trim();
@@ -2050,11 +2055,7 @@ $('dayClearMeal').onclick=()=>{
   const d=data.weeklyPlan[editingDayIndex];d.text='';d.recipeId='';delete d.temporaryRecipe;
   save();closeDayEditor();
 };
-$('dayFindRecipe').onclick=()=>{
-  const index=editingDayIndex;
-  closeDayEditor();
-  openRecipeModal(index);
-};
+$('dayFindRecipe').onclick=()=>setMealMode('saved');
 function showDayRecipe(recipe){openRecipeModal(null);renderRecipeDetail(recipe,null,true);}
 let recipeLibraryExpanded=false;
 $('toggleRecipeLibrary').onclick=()=>{
@@ -2174,24 +2175,44 @@ $('apiRecipeSearch').addEventListener('focus',()=>{
   setTimeout(updateRecipeViewport,300);
 });
 $('apiRecipeSearch').addEventListener('blur',()=>setTimeout(updateRecipeViewport,100));
+let mealMode='name', previousMealMode='saved';
+function setMealMode(mode){
+  mealMode=mode;
+  for(const [key,id] of Object.entries({name:'mealNameMode',saved:'mealSavedMode',search:'mealSearchMode',detail:'mealDetailMode'})){
+    $(id).classList.toggle('hidden',key!==mode);
+  }
+  $('mealModeTabs').classList.toggle('hidden',mode==='detail'||recipeTargetDay==null);
+  $('mealModeTabs').querySelectorAll('button').forEach(b=>{
+    const selected=b.dataset.mode===mode;
+    b.classList.toggle('active',selected);
+    b.setAttribute('aria-pressed',String(selected));
+  });
+  $('mealModalBody').scrollTop=0;
+  updateAppViewport();
+}
+$('mealModeTabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setMealMode(b.dataset.mode)));
+$('mealDetailBack').onclick=()=>setMealMode(previousMealMode);
 function openRecipeModal(day){
   recipeTargetDay=day;
-  $('recipeModalTitle').textContent=day==null?'Visa recept':'Recept för '+dayNames[day];
-  updateRecipeViewport();
+  $('recipeModalTitle').textContent=day==null?'Visa recept':'Planera '+dayNames[day];
   document.documentElement.classList.add('recipe-search-open');
   document.body.classList.add('recipe-search-open');
   $('recipeModal').classList.remove('hidden');
   $('apiRecipeDetail').classList.add('hidden');
-  $('apiRecipeResults').replaceChildren();$('apiRecipeSearch').value='';recipeStatus('');
-  renderModalSaved();updateRecipeViewport();
+  $('apiRecipeResults').replaceChildren();
+  $('apiRecipeSearch').value='';$('recipeSavedSearch').value='';recipeStatus('');
+  renderModalSaved();
+  setMealMode(day==null?'saved':'name');
 }
 function closeRecipeModal(){
-  $('recipeModal').classList.add('hidden');$('apiRecipeSearch').blur();
+  $('recipeModal').classList.add('hidden');
+  for(const el of $('recipeModal').querySelectorAll('input'))el.blur();
   document.documentElement.classList.remove('recipe-search-open');
   document.body.classList.remove('recipe-search-open');
-  recipeTargetDay=null;renderWeek();renderRecipes();
+  recipeTargetDay=null;editingDayIndex=null;renderWeek();renderRecipes();
 }
 $('recipeModalClose').onclick=closeRecipeModal;
+
 function assignRecipeToDay(recipe,temporary){
   if(recipeTargetDay==null)return;
   const day=data.weeklyPlan[recipeTargetDay];
@@ -2202,15 +2223,19 @@ function assignRecipeToDay(recipe,temporary){
 }
 function renderModalSaved(){
   ensureMeals();const host=$('recipeModalSaved');host.replaceChildren();
-  if(!data.recipes.length)host.append(make('p','Inga sparade recept ännu.'));
-  data.recipes.forEach(recipe=>{
-    const card=make('div');card.className='apiRecipeCard';card.append(make('strong',recipe.name));
-    const row=make('div');row.className='row';
-    if(recipeTargetDay!=null){const use=make('button','Välj till '+dayNames[recipeTargetDay]);use.className='primary';use.onclick=()=>assignRecipeToDay(recipe,false);row.append(use);}
-    const view=make('button','Visa');view.onclick=()=>renderRecipeDetail(recipe,null,true);row.append(view);
-    card.append(row);host.append(card);
+  const q=norm($('recipeSavedSearch').value);
+  const recipes=[...data.recipes].filter(r=>norm(r.name).includes(q))
+    .sort((a,b)=>a.name.localeCompare(b.name,'sv'));
+  if(!recipes.length){const p=make('p',data.recipes.length?'Inga matchande recept.':'Inga sparade recept ännu.');p.className='muted';p.style.padding='12px';host.append(p);return;}
+  recipes.forEach(recipe=>{
+    const row=make('div');row.className='savedRecipeRow';
+    const name=make('span',recipe.name);name.className='savedRecipeName';row.append(name);
+    if(recipeTargetDay!=null){const use=make('button','Välj');use.className='primary savedSelect';use.setAttribute('aria-label','Välj '+recipe.name+' till '+dayNames[recipeTargetDay]);use.onclick=()=>assignRecipeToDay(recipe,false);row.append(use);}
+    const view=make('button','Visa');view.className='savedView';view.setAttribute('aria-label','Visa '+recipe.name);view.onclick=()=>renderRecipeDetail(recipe,null,true);row.append(view);
+    host.append(row);
   });
 }
+$('recipeSavedSearch').addEventListener('input',renderModalSaved);
 async function searchApiRecipes(){
   const q=$('apiRecipeSearch').value.trim();if(!q){recipeStatus('Skriv ett sökord.');return;}
   const button=$('apiRecipeSearchButton');button.disabled=true;
@@ -2239,6 +2264,7 @@ async function loadApiRecipe(slug){
   }catch(e){recipeStatus('Kunde inte hämta recept: '+e.message,true);}
 }
 function renderRecipeDetail(recipe,result,isSaved){
+  previousMealMode=mealMode==='detail'?previousMealMode:mealMode;
   const host=$('apiRecipeDetail');host.replaceChildren();host.classList.remove('hidden');
   const r=isSaved?recipe:recipeFromApi(recipe,result);
   const box=make('div');box.className='apiRecipeCard';box.append(make('h3',r.name));
@@ -2282,7 +2308,7 @@ function renderRecipeDetail(recipe,result,isSaved){
     if(!selected.length){recipeStatus('Markera minst en ingrediens.',true);return;}
     selected.forEach(x=>add(x.name));recipeStatus(selected.length+' ingredienser tillagda.');
   };actions.append(addButton);box.append(actions);host.append(box);
-  host.scrollIntoView({behavior:'smooth',block:'start'});
+  setMealMode('detail');
 }
 $('apiRecipeSearchButton').onclick=searchApiRecipes;
 $('apiRecipeSearch').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();searchApiRecipes();}};
