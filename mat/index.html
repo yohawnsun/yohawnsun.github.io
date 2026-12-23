@@ -744,6 +744,12 @@ main{padding-top:9px;padding-bottom:18px}
 .tabs button[aria-selected=true]{background:#087d88;color:#fff;box-shadow:0 3px 9px #087d8824}
 .tabs button:focus-visible{outline:3px solid #61adff;outline-offset:-2px}
 @media(min-width:700px){.tabs .navIcon{width:21px;height:21px}}
+
+/* Ny20: konsekventa linjeikoner i receptvyn och sidhuvudet. */
+#recipesView #browseMyRecipes,#recipesView #browseNewRecipes{display:flex;align-items:center;justify-content:center;gap:11px}
+.actionIcon{display:inline-block;width:22px;height:22px;flex:0 0 22px;vertical-align:middle}
+header .cart{display:flex;align-items:center;justify-content:center;min-width:43px;min-height:43px}
+header .cart .actionIcon{width:25px;height:25px;flex-basis:25px}
 </style>
 </head>
 
@@ -754,7 +760,7 @@ main{padding-top:9px;padding-bottom:18px}
     <span class="brand">SURMI<span class="dot">.</span>SE</span>
     <span class="crumb">/ MATLISTAN</span>
   </div>
-  <span class="cart">🛒</span>
+  <span class="cart"><svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4 2 2h2l2.2 9.2a2 2 0 0 0 2 1.5h8.4a2 2 0 0 0 2-1.5L23 8H7"/><circle cx="11" cy="21" r="1"/><circle cx="20" cy="21" r="1"/></svg></span>
 </header>
 
 <div class="hero">
@@ -841,8 +847,8 @@ main{padding-top:9px;padding-bottom:18px}
     <section class="panel">
       <h2>Recept</h2>
       <p class="muted">Samla era favoriter och hitta nya maträtter. Recepten kan sedan väljas i veckomenyn.</p>
-      <button id="browseMyRecipes" type="button" class="primary wide">📚 Mina recept</button>
-      <button id="browseNewRecipes" type="button" class="wide" style="margin-top:10px">🔎 Sök nya recept</button>
+      <button id="browseMyRecipes" type="button" class="primary wide"><svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.5-1.5-5.5-1.7-9-1v14c3.5-.7 6.5-.5 9 1 2.5-1.5 5.5-1.7 9-1V6c-3.5-.7-6.5-.5-9 1Z"/><path d="M12 7v14M6 10h3M15 10h3M6 14h3M15 14h3"/></svg><span>Mina recept</span></button>
+      <button id="browseNewRecipes" type="button" class="wide" style="margin-top:10px"><svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Sök nya recept</span></button>
     </section>
   </div>
   <div id="adminView" class="hidden">
