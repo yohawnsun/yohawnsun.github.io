@@ -123,8 +123,8 @@ main {
 
 .tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 6px;
   margin-bottom: 16px;
 }
 
@@ -686,7 +686,15 @@ html.day-editor-open,body.day-editor-open,html.recipe-search-open,body.recipe-se
 #recipeModalSaved{border:0;background:transparent}
 #recipeSavedSearch{width:100%;margin:10px 0 14px}
 #mealDetailBack{margin-bottom:12px}
-#mealDetailMode .apiRecipeCard{margin:0}
+  #mealDetailMode .apiRecipeCard{margin:0}
+  #mealEditorMode .editor{margin:0;border:0;background:transparent;padding:0}
+  #mealEditorMode .ingredientRow{grid-template-columns:minmax(0,1fr) 62px 65px auto}
+  #mealEditorMode .ingredientRow button{padding:9px}
+/* Ny13: fyra huvudflikar på mobil. */
+.tabs button{min-width:0;padding:12px 5px;font-size:clamp(11px,3.2vw,15px)}
+/* Ny15: lika stora huvudknappar i inköpslistan. */
+.listQuickActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.listQuickActions button{width:100%;min-width:0;min-height:56px;padding:12px 8px;font-weight:700;line-height:1.25}
 </style>
 </head>
 
@@ -712,16 +720,14 @@ html.day-editor-open,body.day-editor-open,html.recipe-search-open,body.recipe-se
   <nav class="tabs">
     <button id="tabList" aria-selected="true">Inköpslista</button>
     <button id="tabWeek" aria-selected="false">Veckomeny</button>
+    <button id="tabRecipes" aria-selected="false">Recept</button>
     <button id="tabAdmin" aria-selected="false">Admin</button>
   </nav>
 
   <div id="listView">
     <section class="panel">
-      <button class="primary wide" id="openAdd">
-        + Lägg till vara
-      </button>
-
-      <div class="row" style="margin-top:12px">
+      <div class="listQuickActions">
+        <button class="primary" id="openAdd">+ Lägg till vara</button>
         <button id="showImport">Importera lista</button>
       </div>
     </section>
@@ -780,42 +786,17 @@ html.day-editor-open,body.day-editor-open,html.recipe-search-open,body.recipe-se
       <button id="clearWeek" class="danger wide" type="button" style="margin-top:10px">Rensa veckomenyn</button>
       <p class="muted" id="weekStatus" role="status" aria-live="polite"></p>
     </section>
-    <section class="panel">
-      <h2>Receptbibliotek</h2>
-      <p class="muted">
-        Spara recept en gång och återanvänd dem i veckomenyn.
-      </p>
-      <button id="toggleRecipeLibrary" type="button" class="wide" aria-expanded="false" aria-controls="recipeLibraryBody">Visa mina recept (0) ▾</button>
-      <div id="recipeLibraryBody" class="hidden">
-        <label for="recipeLibrarySearch" class="muted" style="display:block;margin:12px 0 6px">Sök bland sparade recept</label>
-        <input id="recipeLibrarySearch" type="text" placeholder="Sök recept..." autocomplete="off">
-        <div id="recipeLibrary"></div>
-      </div>
-      <button id="newRecipe" class="primary">+ Nytt recept</button>
-
-      <div id="recipeEditor" class="editor hidden" style="margin-top:16px">
-        <h3 id="recipeHeading">Recept</h3>
-        <label>Receptnamn</label>
-        <input id="recipeName" placeholder="T.ex. Kycklingcurry">
-        <label>Portioner</label>
-        <input id="recipePortions" type="number" min="1" value="4">
-        <label>Tillagning (valfritt)</label>
-        <textarea id="recipeInstructions" placeholder="Så här gör du..."></textarea>
-        <h3>Ingredienser</h3>
-        <p class="muted">
-          Mängd och enhet är valfria. Varans namn används i inköpslistan.
-        </p>
-        <div id="ingredientRows"></div>
-        <button id="addIngredient">+ Ingrediens</button>
-        <div class="row" style="margin-top:16px">
-          <button id="cancelRecipe">Avbryt</button>
-          <button id="saveRecipe" class="primary">Spara recept</button>
-        </div>
-      </div>
-    </section>
 
   </div>
 
+  <div id="recipesView" class="hidden">
+    <section class="panel">
+      <h2>Recept</h2>
+      <p class="muted">Samla era favoriter och hitta nya maträtter. Recepten kan sedan väljas i veckomenyn.</p>
+      <button id="browseMyRecipes" type="button" class="primary wide">📚 Mina recept</button>
+      <button id="browseNewRecipes" type="button" class="wide" style="margin-top:10px">🔎 Sök nya recept</button>
+    </section>
+  </div>
   <div id="adminView" class="hidden">
     <section class="panel syncPanel">
       <h2>☁️ Gemensam inköpslista</h2>
@@ -932,7 +913,8 @@ html.day-editor-open,body.day-editor-open,html.recipe-search-open,body.recipe-se
       <section id="mealSavedMode" class="mealMode panel hidden">
         <h3>Mina recept</h3>
         <input id="recipeSavedSearch" type="search" placeholder="Sök bland mina recept" aria-label="Sök sparade recept" autocomplete="off">
-        <div id="recipeModalSaved"></div>
+          <button id="newRecipe" class="primary wide" type="button" style="margin:8px 0 14px">+ Nytt recept</button>
+          <div id="recipeModalSaved"></div>
       </section>
       <section id="mealSearchMode" class="mealMode panel hidden">
         <div class="row recipeSearchRow"><input id="apiRecipeSearch" type="text" placeholder="Sök nya recept" aria-label="Sök recept" autocomplete="off"><button id="apiRecipeSearchButton" class="primary" type="button">Sök</button></div>
@@ -940,7 +922,29 @@ html.day-editor-open,body.day-editor-open,html.recipe-search-open,body.recipe-se
         <div id="apiRecipeResults"></div>
         <p class="muted">Data från <a href="https://receptapi.se" target="_blank" rel="noopener noreferrer">ReceptAPI</a>.</p>
       </section>
-      <section id="mealDetailMode" class="mealMode hidden">
+              <section id="mealEditorMode" class="mealMode panel hidden">
+      <div id="recipeEditor" class="editor hidden" style="margin-top:16px">
+        <h3 id="recipeHeading">Recept</h3>
+        <label>Receptnamn</label>
+        <input id="recipeName" placeholder="T.ex. Kycklingcurry">
+        <label>Portioner</label>
+        <input id="recipePortions" type="number" min="1" value="4">
+        <label>Tillagning (valfritt)</label>
+        <textarea id="recipeInstructions" placeholder="Så här gör du..."></textarea>
+        <h3>Ingredienser</h3>
+        <p class="muted">
+          Mängd och enhet är valfria. Varans namn används i inköpslistan.
+        </p>
+        <div id="ingredientRows"></div>
+        <button id="addIngredient">+ Ingrediens</button>
+        <div class="row" style="margin-top:16px">
+          <button id="cancelRecipe">Avbryt</button>
+          <button id="saveRecipe" class="primary">Spara recept</button>
+        </div>
+      </div>
+
+        </section>
+        <section id="mealDetailMode" class="mealMode hidden">
         <button id="mealDetailBack" type="button">← Tillbaka</button>
         <div id="apiRecipeDetail" class="hidden"></div>
       </section>
@@ -1955,8 +1959,9 @@ $('tabWeek').addEventListener('click',() => {
   $('listView').classList.add('hidden');
   $('adminView').classList.add('hidden');
   $('weekView').classList.remove('hidden');
+  $('recipesView').classList.add('hidden');
 
-  ['tabList','tabAdmin','tabWeek'].forEach(k =>
+  ['tabList','tabAdmin','tabWeek','tabRecipes'].forEach(k =>
     $(k).setAttribute('aria-selected',String(k === 'tabWeek'))
   );
 
@@ -1969,10 +1974,20 @@ const originalSetAdmin = setAdmin;
 setAdmin = function(on) {
   originalSetAdmin(on);
   $('weekView').classList.add('hidden');
+  $('recipesView').classList.add('hidden');
+  $('tabRecipes').setAttribute('aria-selected','false');
   $('tabWeek').setAttribute('aria-selected','false');
   if (on) renderRoute();
 };
 
+$('tabRecipes').addEventListener('click',()=>{
+  $('listView').classList.add('hidden');
+  $('adminView').classList.add('hidden');
+  $('weekView').classList.add('hidden');
+  $('ingredientPicker').classList.add('hidden');
+  $('recipesView').classList.remove('hidden');
+  ['tabList','tabWeek','tabRecipes','tabAdmin'].forEach(k=>$(k).setAttribute('aria-selected',String(k==='tabRecipes')));
+});
 function ensureMeals() {
   data.recipes = Array.isArray(data.recipes) ? data.recipes : [];
   data.weeklyPlan =
@@ -2057,42 +2072,12 @@ $('dayClearMeal').onclick=()=>{
 };
 $('dayFindRecipe').onclick=()=>setMealMode('saved');
 function showDayRecipe(recipe){openRecipeModal(null);renderRecipeDetail(recipe,null,true);}
-let recipeLibraryExpanded=false;
-$('toggleRecipeLibrary').onclick=()=>{
-  recipeLibraryExpanded=!recipeLibraryExpanded;
-  $('recipeLibraryBody').classList.toggle('hidden',!recipeLibraryExpanded);
-  renderRecipes();
-};
-$('recipeLibrarySearch').addEventListener('input',renderRecipes);
-function renderRecipes() {
-  ensureMeals();
-  const host=$('recipeLibrary');host.replaceChildren();
-  const count=data.recipes.length;
-  $('toggleRecipeLibrary').textContent=(recipeLibraryExpanded?'Dölj':'Visa')+' mina recept ('+count+') '+(recipeLibraryExpanded?'▴':'▾');
-  $('toggleRecipeLibrary').setAttribute('aria-expanded',String(recipeLibraryExpanded));
-  const q=norm($('recipeLibrarySearch').value);
-  const matches=[...data.recipes].filter(r=>norm(r.name).includes(q))
-    .sort((a,b)=>a.name.localeCompare(b.name,'sv'));
-  if(!matches.length)host.append(make('p',count?'Inga recept matchar sökningen.':'Inga sparade recept ännu.'));
-  matches.forEach(r=>{
-    const card=make('details');card.className='recipeLibraryEntry';
-    const summary=make('summary',r.name);
-    summary.append(make('small',`${r.portions||4} portioner · ${(r.ingredients||[]).length} ingredienser`));
-    card.append(summary);
-    const row=make('div');row.className='row';
-    [
-      ['Visa recept',()=>showDayRecipe(r)],
-      ['Redigera',()=>editRecipe(r.id)],
-      ['Lägg till i inköpslistan',()=>openPicker([r],r.name)],
-      ['Ta bort',()=>{
-        if(!confirm('Ta bort receptet '+r.name+' från biblioteket?'))return;
-        data.recipes=data.recipes.filter(x=>x.id!==r.id);
-        save();renderRecipes();renderWeek();
-      }]
-    ].forEach(([label,fn])=>{const b=make('button',label);b.type='button';b.onclick=fn;row.append(b);});
-    card.append(row);host.append(card);
-  });
-}
+  function renderRecipes(){
+    // Recepten hanteras i samma helskärmsvy; ingen separat lista på veckosidan.
+    if(!$('recipeModal').classList.contains('hidden') && mealMode==='saved')renderModalSaved();
+  }
+  $('browseMyRecipes').onclick=()=>{openRecipeModal(null);setMealMode('saved');};
+$('browseNewRecipes').onclick=()=>{openRecipeModal(null);setMealMode('search');};
 $('clearWeek').onclick=()=>{
   ensureMeals();
   if(!data.weeklyPlan.some(d=>d.text||d.recipeId||d.temporaryRecipe)){
@@ -2178,10 +2163,11 @@ $('apiRecipeSearch').addEventListener('blur',()=>setTimeout(updateRecipeViewport
 let mealMode='name', previousMealMode='saved';
 function setMealMode(mode){
   mealMode=mode;
-  for(const [key,id] of Object.entries({name:'mealNameMode',saved:'mealSavedMode',search:'mealSearchMode',detail:'mealDetailMode'})){
+  for(const [key,id] of Object.entries({name:'mealNameMode',saved:'mealSavedMode',search:'mealSearchMode',detail:'mealDetailMode',editor:'mealEditorMode'})){
     $(id).classList.toggle('hidden',key!==mode);
   }
-  $('mealModeTabs').classList.toggle('hidden',mode==='detail'||recipeTargetDay==null);
+  $('mealModeTabs').classList.toggle('hidden',mode==='detail'||mode==='editor');
+  $('mealModeTabs').querySelector('[data-mode=name]').classList.toggle('hidden',recipeTargetDay==null);
   $('mealModeTabs').querySelectorAll('button').forEach(b=>{
     const selected=b.dataset.mode===mode;
     b.classList.toggle('active',selected);
@@ -2194,7 +2180,7 @@ $('mealModeTabs').querySelectorAll('button').forEach(b=>b.addEventListener('clic
 $('mealDetailBack').onclick=()=>setMealMode(previousMealMode);
 function openRecipeModal(day){
   recipeTargetDay=day;
-  $('recipeModalTitle').textContent=day==null?'Visa recept':'Planera '+dayNames[day];
+  $('recipeModalTitle').textContent=day==null?'Recept':'Planera '+dayNames[day];
   document.documentElement.classList.add('recipe-search-open');
   document.body.classList.add('recipe-search-open');
   $('recipeModal').classList.remove('hidden');
@@ -2289,7 +2275,8 @@ function renderRecipeDetail(recipe,result,isSaved){
     const use=make('button',isSaved?'Välj till '+dayNames[recipeTargetDay]:'Använd tillfälligt');use.className='primary';
     use.onclick=()=>assignRecipeToDay(r,!isSaved);actions.append(use);
   }
-  if(!isSaved){
+  if(isSaved){const editButton=make('button','Redigera recept');editButton.onclick=()=>editRecipe(r.id);actions.append(editButton); }
+    if(!isSaved){
     const saveButton=make('button','Spara i mina recept');
     saveButton.onclick=()=>{
       ensureMeals();const existing=data.recipes.find(x=>x.source==='receptapi'&&x.sourceSlug===r.sourceSlug);
@@ -2360,14 +2347,18 @@ function editRecipe(recipeId) {
   (r?.ingredients?.length ? r.ingredients : [{}])
     .forEach(ingredientRow);
 
-  $('recipeEditor').classList.remove('hidden');
+      previousMealMode=mealMode==='detail'?previousMealMode:mealMode;
+    $('recipeEditor').classList.remove('hidden');
+    setMealMode('editor');
 }
 
 $('newRecipe').onclick = () => editRecipe(null);
 $('addIngredient').onclick = () => ingredientRow();
 
-$('cancelRecipe').onclick = () =>
-  $('recipeEditor').classList.add('hidden');
+  $('cancelRecipe').onclick = () => {
+    $('recipeEditor').classList.add('hidden');
+    setMealMode('saved');
+  };
 
 $('saveRecipe').onclick = () => {
   const name = $('recipeName').value.trim();
@@ -2401,9 +2392,11 @@ $('saveRecipe').onclick = () => {
   else data.recipes[index] = r;
 
   save();
-  $('recipeEditor').classList.add('hidden');
-  renderRecipes();
-  renderWeek();
+      $('recipeEditor').classList.add('hidden');
+    $('recipeSavedSearch').value='';
+    renderModalSaved();
+    setMealMode('saved');
+    renderWeek();
 };
 
 let pickerOrigin = 'weekView';
