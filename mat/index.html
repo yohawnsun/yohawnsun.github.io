@@ -702,6 +702,40 @@ html.day-editor-open,body.day-editor-open,html.recipe-search-open,body.recipe-se
 .importSecondary button{background:transparent;color:#31737d;font-size:13px;font-weight:650;padding:8px 14px;text-decoration:underline;text-underline-offset:3px}
 #listView .syncBadge{font-size:12px;padding:4px 4px 8px;line-height:1.25}
 #listView .syncBadge:not(.error)::before{content:'●';font-size:9px;color:#21876c;margin-right:7px}
+
+/* Matlistan 2.0: endast presentation. All Supabase- och receptlogik kvar. */
+:root{--brand:#087d88;--ink:#10363e;--surface:#f3f6f6;--line:#e0e9e9}
+body{background:var(--surface);padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+header{padding-top:12px;padding-bottom:12px}
+.hero{padding-top:17px;padding-bottom:0}
+.hero h1{font-size:clamp(31px,8vw,46px);margin:4px 0 8px}
+.eyebrow{font-size:9px}
+main{padding-top:9px;padding-bottom:18px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0;padding:7px max(9px,calc((100vw - 860px)/2)) calc(8px + env(safe-area-inset-bottom,0px));background:rgba(248,251,251,.98);border-top:1px solid #d7e3e4;box-shadow:0 -5px 22px #12343b12}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;border-radius:11px;padding:7px 3px!important;min-height:52px;font-size:12px!important;font-weight:700;line-height:1.1;color:#4d7278}
+.tabs button span:first-child{font-size:20px;line-height:1.2}
+.tabs button[aria-selected=true]{background:#dceeee;color:#075d69}
+#listView > .panel:first-child{border:0;box-shadow:none;background:transparent;padding:0 0 5px;margin-bottom:2px}
+#listView #openAdd{min-height:49px;border-radius:13px;font-size:16px}
+.importSecondary{margin-top:0}
+.importSecondary button{font-size:12px;padding:8px 10px}
+#listView .syncBadge{font-size:11px;padding:3px 5px 9px}
+#items .section{margin:10px 0;border-radius:13px}
+#items .sectionHead{padding:9px 12px;font-size:14px;min-height:43px;background:#e0eded}
+#items .sectionHead .grip{font-size:17px}
+#items .item{min-height:49px;padding:8px 12px;gap:10px}
+#items .item button{padding:5px 10px}
+#items .item input{width:21px;height:21px}
+#weekView .panel:first-child{padding-top:15px}
+.weekProgress{font-size:12px;font-weight:750;color:#087d88;background:#e7f3f2;border-radius:20px;display:inline-block;padding:7px 12px;margin:1px 0 12px}
+.mealDay .daySummary{min-height:58px;padding:12px 5px}
+.mealRecipeBadge{font-size:11px;font-weight:500;color:#397a82;white-space:nowrap}
+#recipesView .panel{border-radius:18px}
+#recipesView .panel button{border-radius:12px;min-height:50px}
+#recipeModalSaved .savedRecipeRow{min-height:55px}
+#recipeModalSaved .savedRecipeRow button{border-radius:10px}
+#adminView .panel{border-radius:15px}
+@media(min-width:700px){.tabs{left:50%;right:auto;transform:translateX(-50%);width:min(860px,100%);border:1px solid #d7e3e4;border-bottom:0;border-radius:16px 16px 0 0}.tabs button{flex-direction:row;gap:8px}.tabs button span:first-child{font-size:17px}}
 </style>
 </head>
 
@@ -725,10 +759,10 @@ html.day-editor-open,body.day-editor-open,html.recipe-search-open,body.recipe-se
 
 <main>
   <nav class="tabs">
-    <button id="tabList" aria-selected="true">Inköpslista</button>
-    <button id="tabWeek" aria-selected="false">Veckomeny</button>
-    <button id="tabRecipes" aria-selected="false">Recept</button>
-    <button id="tabAdmin" aria-selected="false">Admin</button>
+    <button id="tabList" aria-selected="true"><span aria-hidden="true">🛒</span><span>Handla</span></button>
+    <button id="tabWeek" aria-selected="false"><span aria-hidden="true">📅</span><span>Veckan</span></button>
+    <button id="tabRecipes" aria-selected="false"><span aria-hidden="true">📖</span><span>Recept</span></button>
+    <button id="tabAdmin" aria-selected="false"><span aria-hidden="true">⚙️</span><span>Admin</span></button>
   </nav>
 
   <div id="listView">
@@ -784,6 +818,7 @@ html.day-editor-open,body.day-editor-open,html.recipe-search-open,body.recipe-se
       <p class="muted">
         Tryck på en dag för att skriva en maträtt eller välja recept.
       </p>
+      <p class="weekProgress" id="weekProgress" aria-live="polite"></p>
       <div id="weekDays"></div>
       <button class="primary wide" id="addWeek" style="margin-top:16px">
         + Lägg veckans ingredienser i inköpslistan
@@ -2086,6 +2121,7 @@ function renderWeek() {
     button.setAttribute('aria-label',day+': '+(name || 'Inte planerat')+'. Tryck för att ändra');
     const label=make('span',day);label.className='dayLabel';
     const meal=make('span',name || 'Inte planerat');meal.className='dayMeal'+(name?'':' empty');
+    if(recipe && name){const badge=make('small','  · Recept');badge.className='mealRecipeBadge';meal.append(badge);}
     const edit=make('span',name?'✎':'+');edit.className='dayEditIcon';edit.setAttribute('aria-hidden','true');
     button.append(label,meal,edit);button.onclick=()=>openDayEditor(i);
     row.append(button);host.append(row);
