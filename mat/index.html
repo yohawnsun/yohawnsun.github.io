@@ -695,6 +695,13 @@ html.day-editor-open,body.day-editor-open,html.recipe-search-open,body.recipe-se
 /* Ny15: lika stora huvudknappar i inköpslistan. */
 .listQuickActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .listQuickActions button{width:100%;min-width:0;min-height:56px;padding:12px 8px;font-weight:700;line-height:1.25}
+/* Ny16: en tydlig huvudåtgärd, sekundär import och kompakt status. */
+#listView > .panel:first-child{padding:12px 13px 9px;margin-bottom:8px}
+#listView #openAdd{min-height:52px}
+.importSecondary{text-align:center;margin-top:4px}
+.importSecondary button{background:transparent;color:#31737d;font-size:13px;font-weight:650;padding:8px 14px;text-decoration:underline;text-underline-offset:3px}
+#listView .syncBadge{font-size:12px;padding:4px 4px 8px;line-height:1.25}
+#listView .syncBadge:not(.error)::before{content:'●';font-size:9px;color:#21876c;margin-right:7px}
 </style>
 </head>
 
@@ -726,10 +733,8 @@ html.day-editor-open,body.day-editor-open,html.recipe-search-open,body.recipe-se
 
   <div id="listView">
     <section class="panel">
-      <div class="listQuickActions">
-        <button class="primary" id="openAdd">+ Lägg till vara</button>
-        <button id="showImport">Importera lista</button>
-      </div>
+      <button class="primary wide" id="openAdd">+ Lägg till vara</button>
+      <div class="importSecondary"><button id="showImport" type="button">↥ Importera lista</button></div>
     </section>
 
     <section class="panel hidden" id="importPanel">
