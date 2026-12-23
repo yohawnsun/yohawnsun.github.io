@@ -1172,7 +1172,46 @@ let knownCloud = null;
 let saveChain = Promise.resolve();
 let queuedSaves = 0;
 let reloadTimer = null;
-let cloudLoading = false;
+  let cloudLoading = false;
+  // Ny17: uppdatera efter iOS-vila, utan att skriva över osparat arbete.
+  let resumeRefreshPending = false;
+  let lastResumeCheck = 0;
+  let cloudReconnectNeeded = false;
+  function editingInProgress(){
+    return !$('recipeModal').classList.contains('hidden') ||
+      !$('addModal').classList.contains('hidden') ||
+      $('editDialog').open ||
+      !$('importPanel').classList.contains('hidden') ||
+      !$('zoneEditor').classList.contains('hidden') ||
+      !$('ingredientPicker').classList.contains('hidden') ||
+      !!document.querySelector('input:focus,textarea:focus,select:focus');
+  }
+  function refreshAfterResume(){
+    if(!activeListId || !currentUser || !client || document.hidden)return;
+    resumeRefreshPending=true;
+    if(editingInProgress() || queuedSaves || cloudLoading)return;
+    resumeRefreshPending=false;
+    // Även om Realtime inte rapporterade en ändring kan iOS ha pausat anslutningen.
+    if(cloudReconnectNeeded || !cloudChannel){
+      cloudReconnectNeeded=false;
+      subscribeCloud();
+    }
+    fetchCloud();
+  }
+  function scheduleResumeCheck(){
+    if(!activeListId || document.hidden)return;
+    const now=Date.now();
+    if(now-lastResumeCheck<900)return;
+    lastResumeCheck=now;
+    setTimeout(refreshAfterResume,150);
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleResumeCheck();});
+  window.addEventListener('pageshow',scheduleResumeCheck);
+  window.addEventListener('focus',scheduleResumeCheck);
+  window.addEventListener('online',scheduleResumeCheck);
+  document.addEventListener('click',()=>{
+    if(resumeRefreshPending)setTimeout(refreshAfterResume,250);
+  });
 
 const clone = x => JSON.parse(JSON.stringify(x));
 function cacheKey(listId){return CLOUD_CACHE_PREFIX+(currentUser?.id||'unknown')+'-'+listId;}
@@ -1275,21 +1314,36 @@ async function fetchCloud() {
     renderAll();
     cloudStatus('Synkroniserad: '+($('syncListSelect').selectedOptions[0]?.textContent || 'Gemensam lista'));
   } catch(e) {cloudWritable=false;if(!cachedShared(activeListId)){data={items:[],zones:[],memory:{},catalog:{},deletedCatalog:{},recipes:[],weeklyPlan:[]};renderAll();}bootDone();cloudStatus('Offline: senast sparade lista visas endast för läsning. '+e.message,true);}
-  finally { cloudLoading=false; }
-}
-function scheduleCloudReload() {
+      finally {
+      cloudLoading=false;
+      if(resumeRefreshPending && !queuedSaves && !editingInProgress())
+        setTimeout(refreshAfterResume,300);
+    }
+  }
+  function scheduleCloudReload() {
   clearTimeout(reloadTimer);
-  reloadTimer=setTimeout(() => { if (queuedSaves) scheduleCloudReload(); else fetchCloud(); },350);
+      reloadTimer=setTimeout(() => {
+      if(queuedSaves){scheduleCloudReload();return;}
+      if(editingInProgress()){resumeRefreshPending=true;return;}
+      fetchCloud();
+    },350);
 }
-function subscribeCloud() {
-  if (cloudChannel) { client.removeChannel(cloudChannel); cloudChannel=null; }
+  function subscribeCloud() {
+    if (cloudChannel) { client.removeChannel(cloudChannel); cloudChannel=null; }
   if (!activeListId) return;
   cloudChannel=client.channel('list-'+activeListId)
     .on('postgres_changes',{event:'*',schema:'public',table:'shopping_items',filter:'list_id=eq.'+activeListId},scheduleCloudReload)
     .on('postgres_changes',{event:'*',schema:'public',table:'list_settings',filter:'list_id=eq.'+activeListId},scheduleCloudReload)
-    .subscribe();
-}
-function queueCloudSave() {
+          .subscribe(status=>{
+        if(status==='SUBSCRIBED'){
+          cloudReconnectNeeded=false;
+          if(!document.hidden)scheduleCloudReload();
+        }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+          cloudReconnectNeeded=true;
+        }
+      });
+  }
+  function queueCloudSave() {
   if (!activeListId || !knownCloud || !cloudWritable) return;
   const listId=activeListId;
   const snapshot=cloudSnapshot();
@@ -1346,13 +1400,20 @@ function queueCloudSave() {
   }).catch(e=>{
     cloudWritable=false;
     cloudStatus('Kunde inte spara. Ändra inget mer innan du uppdaterat listan: '+e.message,true);
-  }).finally(()=>{queuedSaves--;if(!queuedSaves && cloudWritable)scheduleCloudReload();});
+      }).finally(()=>{
+      queuedSaves--;
+      if(!queuedSaves && cloudWritable){
+        if(resumeRefreshPending)setTimeout(refreshAfterResume,250);
+        else scheduleCloudReload();
+      }
+    });
 }
 
 async function chooseList(listId) {
   await saveChain;
   if (cloudChannel) { await client.removeChannel(cloudChannel); cloudChannel=null; }
-  activeListId=listId || null;cloudWritable=false;
+      activeListId=listId || null;cloudWritable=false;
+    resumeRefreshPending=false;cloudReconnectNeeded=false;
   if (activeListId) localStorage.setItem(SELECTED_LIST_KEY,activeListId);
   else localStorage.removeItem(SELECTED_LIST_KEY);
   knownCloud=null;
@@ -1741,10 +1802,10 @@ function resetAddSearch(keepKeyboard = false) {
 }
 function closeAdd() {
   $('addModal').classList.add('hidden');
-  $('addSearch').blur();
-}
-
-function renderLibrary() {
+      $('addSearch').blur();
+    if(resumeRefreshPending)setTimeout(refreshAfterResume,0);
+  }
+  function renderLibrary() {
   const host = $('libraryList');
   host.replaceChildren();
 
@@ -2200,7 +2261,8 @@ function closeRecipeModal(){
   for(const el of $('recipeModal').querySelectorAll('input'))el.blur();
   document.documentElement.classList.remove('recipe-search-open');
   document.body.classList.remove('recipe-search-open');
-  recipeTargetDay=null;editingDayIndex=null;renderWeek();renderRecipes();
+      recipeTargetDay=null;editingDayIndex=null;renderWeek();renderRecipes();
+    if(resumeRefreshPending)setTimeout(refreshAfterResume,0);
 }
 $('recipeModalClose').onclick=closeRecipeModal;
 
