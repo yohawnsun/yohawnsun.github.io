@@ -1348,3 +1348,29 @@ footer {
 @media(max-width:580px){.surmi-lab-teaser{margin-top:55px;padding:56px 20px 62px}.surmi-lab-teaser h2{font-size:clamp(42px,10.6vw,58px)}.lab-teaser-card{grid-template-columns:minmax(0,1fr) 125px;gap:10px;padding:17px;border-radius:17px}.lab-card-copy h3{font-size:clamp(22px,6vw,30px)}.lab-card-copy p{font-size:12px}.lab-ui-top{height:33px}.lab-ui-row{margin:8px 8px 0}.lab-ui-xhead{height:33px}.lab-ui-tiles span{padding:7px 2px;font-size:14px}.lab-explore{width:100%;justify-content:center}}
 @media(max-width:350px){.lab-teaser-card{grid-template-columns:minmax(0,1fr) 95px;padding:13px}.lab-card-copy h3{font-size:22px}.lab-card-copy p{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.lab-teaser-card{transition:none}}
+
+/* SURMI LAB layout alignment: desktop uses the same .wrap width as Mindset.
+   All other components and their styling remain unchanged. */
+@media (min-width:1156px) {
+  .surmi-lab-teaser {
+    width:100%;
+    margin:70px 0 0;
+    border-radius:24px;
+    padding:clamp(55px,6vw,80px) 48px;
+  }
+  .surmi-lab-inner { width:100%; }
+}
+/* Both sections intentionally go edge-to-edge on tablet/mobile,
+   with a modest, consistent light separation. */
+@media (max-width:1155px) {
+  .surmi-lab-teaser {
+    width:100vw;
+    margin-left:calc(50% - 50vw);
+    margin-right:calc(50% - 50vw);
+    border-radius:0;
+  }
+  .surmi-lab-teaser + .mindset { margin-top:32px; }
+}
+@media (max-width:580px) {
+  .surmi-lab-teaser + .mindset { margin-top:24px; }
+}
