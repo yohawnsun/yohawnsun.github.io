@@ -1359,6 +1359,7 @@ footer {
     padding:clamp(55px,6vw,80px) 48px;
   }
   .surmi-lab-inner { width:100%; }
+  
 }
 /* Both sections intentionally go edge-to-edge on tablet/mobile,
    with a modest, consistent light separation. */
@@ -1370,6 +1371,13 @@ footer {
     border-radius:0;
   }
   .surmi-lab-teaser + .mindset { margin-top:32px; }
+}
+
+/* Same rounded corners for LAB and Mindset on desktop */
+@media (min-width:1156px) {
+  .mindset {
+    border-radius:24px;
+  }
 }
 @media (max-width:580px) {
   .surmi-lab-teaser + .mindset { margin-top:24px; }
