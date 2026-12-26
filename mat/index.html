@@ -751,53 +751,46 @@ main{padding-top:9px;padding-bottom:18px}
 header .cart{display:flex;align-items:center;justify-content:center;min-width:43px;min-height:43px}
 header .cart .actionIcon{width:25px;height:25px;flex-basis:25px}
 
-  /* Ny kompakt inköpsvy: övrig logik och navigering är oförändrad. */
-  .compactHeader{max-width:880px;margin:auto;border:0;background:transparent;padding:20px 16px 8px;display:flex;gap:10px;align-items:center}
-  .compactTitle{font-weight:850;font-size:clamp(25px,6.5vw,34px);letter-spacing:-.055em;line-height:1.1;color:#092f34;white-space:nowrap}
-  .compactHeaderActions{display:flex;align-items:center;gap:10px;margin-left:auto}
-  .compactHeader .pill{font-size:12px;padding:9px 12px}
-  .infoTrigger{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border:1px solid #dce6e8;border-radius:14px;background:#fff;color:#10363e;padding:9px}
-  .infoTrigger svg{width:25px;height:25px}
-  #listView{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center}
-  #listView > .panel:first-child{grid-column:1 / -1;margin:0;padding:0}
-  #listView #openAdd{min-height:48px}
-  #listView .importSecondary{text-align:right;margin:0}
-  #listView .importSecondary button{font-size:12px;padding:7px 2px}
-  #listView #syncBadge{grid-column:1;grid-row:2;font-size:11px;padding:5px 0;min-width:0;overflow-wrap:anywhere}
-  #listView .importSecondary{grid-column:2;grid-row:2}
-  #listView #importPanel{grid-column:1 / -1;grid-row:auto}
-  #listView #items{grid-column:1 / -1}
-  .infoOverlay{position:fixed;inset:0;z-index:2100;background:#09252d80;display:flex;align-items:flex-end;justify-content:center}
-  .infoSheet{width:min(100%,520px);max-height:85dvh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:12px 22px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 32px #09252d25;color:#10363e}
-  .infoGrab{width:42px;height:5px;border-radius:8px;background:#b4babe;margin:0 auto 10px}
-  .infoSheetTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .infoSheet h2{font-size:23px;margin:10px 0 15px}
-  .infoClose{background:transparent;font-size:26px;padding:5px 10px}
-  .infoFeature{display:flex;align-items:flex-start;gap:13px;margin:16px 0}
-  .infoFeatureIcon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #dce6e8;border-radius:12px;color:#087d88;font-size:19px}
-  .infoFeature strong{display:block;font-size:15px}
-  .infoFeature p{margin:3px 0 0;font-size:13px;line-height:1.45;color:#50656c}
-  .infoFooter{border-top:1px solid #dce6e8;margin-top:22px;padding-top:16px;font-size:12px;color:#50656c}
-  .infoFooter strong{display:block;color:#10363e}
-  body.infoOpen{overflow:hidden}
-  @media(max-width:380px){.compactHeader{padding:14px 10px 7px}.compactTitle{font-size:25px}.compactHeaderActions{gap:6px}.compactHeader .pill{padding:8px 9px}.infoTrigger{width:40px;height:40px;flex-basis:40px}#listView .importSecondary button{font-size:11px}#listView #syncBadge{font-size:10px}}
-
-.infoFeatureIcon .navIcon{width:23px;height:23px;display:block;flex-shrink:0}
-
-/* Receptflikarnas ikoner återanvänder appens linjeikonstil. */
-.mealModeTabs button{display:flex;align-items:center;justify-content:center;gap:6px}
-.mealModeTabs button .actionIcon{width:19px;height:19px;flex:0 0 19px}
-@media(max-width:380px){.mealModeTabs button{gap:4px}.mealModeTabs button .actionIcon{width:17px;height:17px;flex-basis:17px}}
+/* Kompakt Matlistan med diskret, klickbar synkstatus. */
+.compactHeader{position:relative;max-width:880px;margin:auto;border:0;background:transparent;padding:20px 16px 8px;display:flex;align-items:center;gap:9px}
+.compactTitle{font-weight:850;font-size:clamp(25px,6.5vw,34px);letter-spacing:-.055em;white-space:nowrap;color:#092f34}
+.compactHeaderActions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.compactHeader .pill{font-size:12px;padding:9px 12px}
+.infoTrigger{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border:1px solid #dce6e8;border-radius:14px;background:#fff;padding:9px;color:#10363e}
+.infoTrigger svg{width:25px;height:25px}
+.syncIndicator{flex:0 0 26px;width:26px;height:36px;padding:0;background:transparent;display:grid;place-items:center;border-radius:50%;margin-left:-8px}
+.syncDot{width:10px;height:10px;border-radius:50%;background:#a0adb0}
+.syncIndicator[data-state=synced] .syncDot{background:#21876c}
+.syncIndicator[data-state=saving] .syncDot{background:#d49a28}
+.syncIndicator[data-state=error] .syncDot{background:#c34555}
+.syncIndicator[data-state=local] .syncDot{background:#9aaeb1}
+.syncDetails{position:absolute;left:16px;top:100%;z-index:950;max-width:min(340px,calc(100vw - 32px));padding:11px 14px;border:1px solid #dce6e8;border-radius:12px;background:white;box-shadow:0 8px 25px #12343b22;font-size:13px;overflow-wrap:anywhere}
+main{padding-top:9px}
+#listView #syncBadge{display:none!important}
+#listView>.panel:first-child{margin-bottom:0}
+#listView .syncErrorBanner{background:#fff1f1;color:#a53c4c;border:1px solid #e9c6cd;border-radius:10px;padding:10px 12px;font-size:12px;margin:7px 0}
+.infoOverlay{position:fixed;inset:0;z-index:2100;background:#09252d80;display:flex;align-items:flex-end;justify-content:center}
+.infoSheet{width:min(100%,520px);max-height:85dvh;overflow:auto;background:white;border-radius:24px 24px 0 0;padding:12px 22px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 32px #09252d25}
+.infoGrab{width:42px;height:5px;border-radius:8px;background:#b4babe;margin:0 auto 10px}
+.infoSheetTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.infoSheet h2{font-size:23px;margin:10px 0 15px}
+#closeInfo{font-size:26px;background:transparent;padding:5px 10px}
+.infoFeature{display:flex;align-items:flex-start;gap:13px;margin:16px 0}
+.infoFeatureIcon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #dce6e8;border-radius:12px;color:#087d88}
+.infoFeatureIcon svg{width:23px;height:23px}
+.infoFeature strong{display:block;font-size:15px}
+.infoFeature p{margin:3px 0 0;font-size:13px;line-height:1.45;color:#50656c}
+.infoFooter{border-top:1px solid #dce6e8;margin-top:22px;padding-top:16px;font-size:12px;color:#50656c}
+.infoFooter strong{color:#10363e}
+body.infoOpen{overflow:hidden}
+.mealModeTabs button{display:flex;align-items:center;justify-content:center;gap:5px}
+.mealModeTabs button .actionIcon{width:18px;height:18px;flex:0 0 18px}
+@media(max-width:380px){.compactHeader{padding:14px 10px 7px;gap:5px}.compactTitle{font-size:25px}.compactHeaderActions{gap:6px}.compactHeader .pill{padding:8px 9px}.infoTrigger{width:40px;height:40px;flex-basis:40px}.syncIndicator{flex-basis:20px;width:20px;margin-left:-6px}}
 </style>
 </head>
 <body class="cloud-booting">
-<header class="compactHeader">
-<div class="compactTitle">Matlistan<span class="dot">.</span></div>
-<div class="compactHeaderActions">
-<span class="pill" id="count">0 kvar</span>
-<button aria-haspopup="dialog" aria-label="Så fungerar Matlistan" class="infoTrigger" id="openInfo" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg></button>
-</div>
-</header>
+<header class="compactHeader"><div class="compactTitle">Matlistan<span class="dot">.</span></div><button aria-controls="syncDetails" aria-expanded="false" aria-label="Visa synkstatus" class="syncIndicator" id="syncIndicator" type="button"><span class="syncDot"></span></button><div class="compactHeaderActions"><span class="pill" id="count">0 kvar</span><button aria-label="Så fungerar Matlistan" class="infoTrigger" id="openInfo" type="button"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg></button></div><div class="syncDetails hidden" id="syncDetails" role="status"></div></header>
+
 <main>
 <nav class="tabs">
 <button aria-selected="true" id="tabList"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m3 4 2 2h2l2.2 9.2a2 2 0 0 0 2 1.5h8.4a2 2 0 0 0 2-1.5L23 8H7"></path><circle cx="11" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle></svg><span>Handla</span></button>
@@ -825,7 +818,7 @@ Havregryn"></textarea>
 <p class="muted" id="importMessage"></p>
 </section>
 <div aria-live="polite" class="syncBadge" id="syncBadge" role="status"></div>
-<div id="items"></div>
+<div class="syncErrorBanner hidden" id="syncErrorBanner" role="alert"></div><div id="items"></div>
 </div>
 <div class="hidden" id="ingredientPicker">
 <section class="panel">
@@ -948,7 +941,7 @@ Havregryn"></textarea>
 <div aria-label="Planera veckodag" aria-modal="true" class="modal hidden" id="recipeModal" role="dialog">
 <div class="modalHeader"><button id="recipeModalClose" type="button">Klar</button><strong id="recipeModalTitle">Planera dag</strong></div>
 <nav aria-label="Välj sätt att planera" class="mealModeTabs" id="mealModeTabs">
-<button data-mode="name" type="button"><svg aria-hidden="true" class="actionIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m4 20 4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"></path><path d="m14.5 7.5 3 3"></path></svg> Skriv maträtt</button>
+<button data-mode="name" type="button"><svg class="actionIcon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m4 20 4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"></path><path d="m14.5 7.5 3 3"></path></svg> Skriv maträtt</button>
 <button data-mode="saved" type="button"><svg aria-hidden="true" class="actionIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 7c-2.5-1.5-5.5-1.7-9-1v14c3.5-.7 6.5-.5 9 1 2.5-1.5 5.5-1.7 9-1V6c-3.5-.7-6.5-.5-9 1Z"></path><path d="M12 7v14M6 10h3M15 10h3M6 14h3M15 14h3"></path></svg> Mina recept</button>
 <button data-mode="search" type="button"><svg aria-hidden="true" class="actionIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg> Sök recept</button>
 </nav>
@@ -1037,17 +1030,6 @@ Havregryn"></textarea>
 </div>
 </div>
 </dialog>
-<div class="infoOverlay hidden" id="infoOverlay" role="presentation">
-<section aria-labelledby="infoTitle" aria-modal="true" class="infoSheet" role="dialog" tabindex="-1">
-<div aria-hidden="true" class="infoGrab"></div>
-<div class="infoSheetTop"><h2 id="infoTitle">Så fungerar Matlistan</h2><button aria-label="Stäng information" class="infoClose" id="closeInfo" type="button">×</button></div>
-<div class="infoFeature"><span aria-hidden="true" class="infoFeatureIcon"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m3 4 2 2h2l2.2 9.2a2 2 0 0 0 2 1.5h8.4a2 2 0 0 0 2-1.5L23 8H7"></path><circle cx="11" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle></svg></span><div><strong>Handla</strong><p>Lägg till, bocka av eller importera varor. Ordna kategorierna efter din butik.</p></div></div>
-<div class="infoFeature"><span aria-hidden="true" class="infoFeatureIcon"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-2a6 6 0 0 1 12 0v2"></path><path d="M17 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"></path></svg></span><div><strong>Delad lista</strong><p>Logga in under Admin och välj en gemensam lista för att synka mellan enheter.</p></div></div>
-<div class="infoFeature"><span aria-hidden="true" class="infoFeatureIcon"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg></span><div><strong>Veckan</strong><p>Planera måltider för veckans dagar och lägg ingredienser i inköpslistan.</p></div></div>
-<div class="infoFeature"><span aria-hidden="true" class="infoFeatureIcon"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 7c-2.5-1.5-5.5-1.7-9-1v14c3.5-.7 6.5-.5 9 1 2.5-1.5 5.5-1.7 9-1V6c-3.5-.7-6.5-.5-9 1Z"></path><path d="M12 7v14M6 10h3M15 10h3M6 14h3M15 14h3"></path></svg></span><div><strong>Recept</strong><p>Spara egna recept, sök nya och välj vilka ingredienser du vill handla.</p></div></div>
-<div class="infoFooter"><strong>En del av SURMI LAB</strong>Think big. Ship small. Learn fast.</div>
-</section>
-</div>
 <script>
 (() => {
 'use strict';
@@ -3194,21 +3176,23 @@ $('backupFile').addEventListener('change',async e => {
   }
 });
 
-
-  // Informationspanelen påverkar inte inköpslistans data eller synkronisering.
-  const infoOverlay=$('infoOverlay'),infoTrigger=$('openInfo'),infoClose=$('closeInfo');
-  let infoPreviousFocus=null;
-  function showInfo(){infoPreviousFocus=document.activeElement;infoOverlay.classList.remove('hidden');document.body.classList.add('infoOpen');infoClose.focus();}
-  function hideInfo(){infoOverlay.classList.add('hidden');document.body.classList.remove('infoOpen');infoPreviousFocus?.focus();}
-  infoTrigger.addEventListener('click',showInfo);
-  infoClose.addEventListener('click',hideInfo);
-  infoOverlay.addEventListener('click',e=>{if(e.target===infoOverlay)hideInfo();});
-  document.addEventListener('keydown',e=>{if(infoOverlay.classList.contains('hidden'))return;if(e.key==='Escape')hideInfo();if(e.key==='Tab'){const focusables=[infoClose];e.preventDefault();focusables[0].focus();}});
 ensureMeals();
 renderList();
 cloudInit();
 
 })();
 </script>
-</body>
+<div class="infoOverlay hidden" id="infoOverlay"><section aria-labelledby="infoTitle" aria-modal="true" class="infoSheet" role="dialog"><div class="infoGrab"></div><div class="infoSheetTop"><h2 id="infoTitle">Så fungerar Matlistan</h2><button aria-label="Stäng information" id="closeInfo" type="button">×</button></div><div class="infoFeature"><span class="infoFeatureIcon"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m3 4 2 2h2l2.2 9.2a2 2 0 0 0 2 1.5h8.4a2 2 0 0 0 2-1.5L23 8H7"></path><circle cx="11" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle></svg></span><div><strong>Handla</strong><p>Lägg till, bocka av eller importera varor.</p></div></div><div class="infoFeature"><span class="infoFeatureIcon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"></path></svg></span><div><strong>Delad lista</strong><p>Välj en gemensam lista under Admin för synkronisering.</p></div></div><div class="infoFeature"><span class="infoFeatureIcon"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg></span><div><strong>Veckan</strong><p>Planera veckans måltider.</p></div></div><div class="infoFeature"><span class="infoFeatureIcon"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 7c-2.5-1.5-5.5-1.7-9-1v14c3.5-.7 6.5-.5 9 1 2.5-1.5 5.5-1.7 9-1V6c-3.5-.7-6.5-.5-9 1Z"></path><path d="M12 7v14M6 10h3M15 10h3M6 14h3M15 14h3"></path></svg></span><div><strong>Recept</strong><p>Spara recept och lägg till ingredienser.</p></div></div><div class="infoFooter"><strong>En del av SURMI LAB</strong><br/>Think big. Ship small. Learn fast.</div></section></div><script>(()=>{
+'use strict';
+const badge=document.getElementById('syncBadge'),indicator=document.getElementById('syncIndicator'),details=document.getElementById('syncDetails'),banner=document.getElementById('syncErrorBanner');
+function update(){const text=badge.textContent.trim()||'Kontrollerar synkronisering…',error=badge.classList.contains('error'),saving=/sparar|hämtar|kontrollerar|anslut/i.test(text),local=/lokal lista/i.test(text);indicator.dataset.state=error?'error':saving?'saving':local?'local':'synced';indicator.setAttribute('aria-label','Synkstatus: '+text+'. Visa detaljer');details.textContent=text;banner.textContent=error?text:'';banner.classList.toggle('hidden',!error);}
+indicator.addEventListener('click',()=>{const open=details.classList.contains('hidden');details.classList.toggle('hidden',!open);indicator.setAttribute('aria-expanded',String(open));});
+document.addEventListener('click',e=>{if(!indicator.contains(e.target)&&!details.contains(e.target)){details.classList.add('hidden');indicator.setAttribute('aria-expanded','false');}});
+new MutationObserver(update).observe(badge,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});update();
+const overlay=document.getElementById('infoOverlay'),openInfo=document.getElementById('openInfo'),closeInfo=document.getElementById('closeInfo');let previousFocus;
+function close(){overlay.classList.add('hidden');document.body.classList.remove('infoOpen');previousFocus?.focus();}
+openInfo.addEventListener('click',()=>{previousFocus=document.activeElement;overlay.classList.remove('hidden');document.body.classList.add('infoOpen');closeInfo.focus();});
+closeInfo.addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!overlay.classList.contains('hidden'))close();details.classList.add('hidden');indicator.setAttribute('aria-expanded','false');}else if(e.key==='Tab'&&!overlay.classList.contains('hidden')){e.preventDefault();closeInfo.focus();}});
+})();</script></body>
 </html>
