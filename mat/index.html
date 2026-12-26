@@ -1,17 +1,17 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="sv">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Made with AI" name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure"/>
 <title>Matlistan | Surmi.se</title>
-<meta name="theme-color" content="#0c6076">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-192.png">
+<meta content="#0c6076" name="theme-color"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link href="./manifest.webmanifest" rel="manifest"/>
+<link href="./icon-192.png" rel="apple-touch-icon"/>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-
 <style>
 :root {
   font-family: system-ui,-apple-system,Arial,sans-serif;
@@ -750,312 +750,304 @@ main{padding-top:9px;padding-bottom:18px}
 .actionIcon{display:inline-block;width:22px;height:22px;flex:0 0 22px;vertical-align:middle}
 header .cart{display:flex;align-items:center;justify-content:center;min-width:43px;min-height:43px}
 header .cart .actionIcon{width:25px;height:25px;flex-basis:25px}
+
+  /* Ny kompakt inköpsvy: övrig logik och navigering är oförändrad. */
+  .compactHeader{max-width:880px;margin:auto;border:0;background:transparent;padding:20px 16px 8px;display:flex;gap:10px;align-items:center}
+  .compactTitle{font-weight:850;font-size:clamp(25px,6.5vw,34px);letter-spacing:-.055em;line-height:1.1;color:#092f34;white-space:nowrap}
+  .compactHeaderActions{display:flex;align-items:center;gap:10px;margin-left:auto}
+  .compactHeader .pill{font-size:12px;padding:9px 12px}
+  .infoTrigger{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border:1px solid #dce6e8;border-radius:14px;background:#fff;color:#10363e;padding:9px}
+  .infoTrigger svg{width:25px;height:25px}
+  #listView{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center}
+  #listView > .panel:first-child{grid-column:1 / -1;margin:0;padding:0}
+  #listView #openAdd{min-height:48px}
+  #listView .importSecondary{text-align:right;margin:0}
+  #listView .importSecondary button{font-size:12px;padding:7px 2px}
+  #listView #syncBadge{grid-column:1;grid-row:2;font-size:11px;padding:5px 0;min-width:0;overflow-wrap:anywhere}
+  #listView .importSecondary{grid-column:2;grid-row:2}
+  #listView #importPanel{grid-column:1 / -1;grid-row:auto}
+  #listView #items{grid-column:1 / -1}
+  .infoOverlay{position:fixed;inset:0;z-index:2100;background:#09252d80;display:flex;align-items:flex-end;justify-content:center}
+  .infoSheet{width:min(100%,520px);max-height:85dvh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:12px 22px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 32px #09252d25;color:#10363e}
+  .infoGrab{width:42px;height:5px;border-radius:8px;background:#b4babe;margin:0 auto 10px}
+  .infoSheetTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .infoSheet h2{font-size:23px;margin:10px 0 15px}
+  .infoClose{background:transparent;font-size:26px;padding:5px 10px}
+  .infoFeature{display:flex;align-items:flex-start;gap:13px;margin:16px 0}
+  .infoFeatureIcon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #dce6e8;border-radius:12px;color:#087d88;font-size:19px}
+  .infoFeature strong{display:block;font-size:15px}
+  .infoFeature p{margin:3px 0 0;font-size:13px;line-height:1.45;color:#50656c}
+  .infoFooter{border-top:1px solid #dce6e8;margin-top:22px;padding-top:16px;font-size:12px;color:#50656c}
+  .infoFooter strong{display:block;color:#10363e}
+  body.infoOpen{overflow:hidden}
+  @media(max-width:380px){.compactHeader{padding:14px 10px 7px}.compactTitle{font-size:25px}.compactHeaderActions{gap:6px}.compactHeader .pill{padding:8px 9px}.infoTrigger{width:40px;height:40px;flex-basis:40px}#listView .importSecondary button{font-size:11px}#listView #syncBadge{font-size:10px}}
+
+.infoFeatureIcon .navIcon{width:23px;height:23px;display:block;flex-shrink:0}
+
+/* Receptflikarnas ikoner återanvänder appens linjeikonstil. */
+.mealModeTabs button{display:flex;align-items:center;justify-content:center;gap:6px}
+.mealModeTabs button .actionIcon{width:19px;height:19px;flex:0 0 19px}
+@media(max-width:380px){.mealModeTabs button{gap:4px}.mealModeTabs button .actionIcon{width:17px;height:17px;flex-basis:17px}}
 </style>
 </head>
-
 <body class="cloud-booting">
-
-<header>
-  <div>
-    <span class="brand">SURMI<span class="dot">.</span>SE</span>
-    <span class="crumb">/ MATLISTAN</span>
-  </div>
-  <span class="cart"><svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4 2 2h2l2.2 9.2a2 2 0 0 0 2 1.5h8.4a2 2 0 0 0 2-1.5L23 8H7"/><circle cx="11" cy="21" r="1"/><circle cx="20" cy="21" r="1"/></svg></span>
-</header>
-
-<div class="hero">
-  <div class="eyebrow">DIN SMARTA INKÖPSLISTA</div>
-  <div class="heroLine">
-    <h1>Matlistan<span class="dot">.</span></h1>
-    <span class="pill" id="count">0 kvar</span>
-  </div>
+<header class="compactHeader">
+<div class="compactTitle">Matlistan<span class="dot">.</span></div>
+<div class="compactHeaderActions">
+<span class="pill" id="count">0 kvar</span>
+<button aria-haspopup="dialog" aria-label="Så fungerar Matlistan" class="infoTrigger" id="openInfo" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg></button>
 </div>
-
+</header>
 <main>
-  <nav class="tabs">
-    <button id="tabList" aria-selected="true"><svg class="navIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4 2 2h2l2.2 9.2a2 2 0 0 0 2 1.5h8.4a2 2 0 0 0 2-1.5L23 8H7"/><circle cx="11" cy="21" r="1"/><circle cx="20" cy="21" r="1"/></svg><span>Handla</span></button>
-    <button id="tabWeek" aria-selected="false"><svg class="navIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg><span>Veckan</span></button>
-    <button id="tabRecipes" aria-selected="false"><svg class="navIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.5-1.5-5.5-1.7-9-1v14c3.5-.7 6.5-.5 9 1 2.5-1.5 5.5-1.7 9-1V6c-3.5-.7-6.5-.5-9 1Z"/><path d="M12 7v14M6 10h3M15 10h3M6 14h3M15 14h3"/></svg><span>Recept</span></button>
-    <button id="tabAdmin" aria-selected="false"><svg class="navIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.6 2.3 1.8.8 2.1-1.2 2.8 2.8-1.2 2.1.8 1.8 2.1.6v4l-2.1.6-.8 1.8 1.2 2.1-2.8 2.8-2.1-1.2-1.8.8L14 22h-4l-.6-2.3-1.8-.8-2.1 1.2-2.8-2.8 1.2-2.1-.8-1.8L1 14v-4l2.1-.6.8-1.8-1.2-2.1 2.8-2.8 2.1 1.2 1.8-.8L10 2Z"/></svg><span>Admin</span></button>
-  </nav>
-
-  <div id="listView">
-    <section class="panel">
-      <button class="primary wide" id="openAdd">+ Lägg till vara</button>
-      <div class="importSecondary"><button id="showImport" type="button">↥ Importera lista</button></div>
-    </section>
-
-    <section class="panel hidden" id="importPanel">
-      <h2>Importera lista</h2>
-
-      <textarea id="importText"
-        placeholder="Mjöl&#10;Mjölk&#10;Havregryn"></textarea>
-
-      <p class="muted">
+<nav class="tabs">
+<button aria-selected="true" id="tabList"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m3 4 2 2h2l2.2 9.2a2 2 0 0 0 2 1.5h8.4a2 2 0 0 0 2-1.5L23 8H7"></path><circle cx="11" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle></svg><span>Handla</span></button>
+<button aria-selected="false" id="tabWeek"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg><span>Veckan</span></button>
+<button aria-selected="false" id="tabRecipes"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 7c-2.5-1.5-5.5-1.7-9-1v14c3.5-.7 6.5-.5 9 1 2.5-1.5 5.5-1.7 9-1V6c-3.5-.7-6.5-.5-9 1Z"></path><path d="M12 7v14M6 10h3M15 10h3M6 14h3M15 14h3"></path></svg><span>Recept</span></button>
+<button aria-selected="false" id="tabAdmin"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M10 2h4l.6 2.3 1.8.8 2.1-1.2 2.8 2.8-1.2 2.1.8 1.8 2.1.6v4l-2.1.6-.8 1.8 1.2 2.1-2.8 2.8-2.1-1.2-1.8.8L14 22h-4l-.6-2.3-1.8-.8-2.1 1.2-2.8-2.8 1.2-2.1-.8-1.8L1 14v-4l2.1-.6.8-1.8-1.2-2.1 2.8-2.8 2.1 1.2 1.8-.8L10 2Z"></path></svg><span>Admin</span></button>
+</nav>
+<div id="listView">
+<section class="panel">
+<button class="primary wide" id="openAdd">+ Lägg till vara</button>
+<div class="importSecondary"><button id="showImport" type="button">↥ Importera lista</button></div>
+</section>
+<section class="panel hidden" id="importPanel">
+<h2>Importera lista</h2>
+<textarea id="importText" placeholder="Mjöl
+Mjölk
+Havregryn"></textarea>
+<p class="muted">
         En vara per rad. Tidigare kategorier används automatiskt.
       </p>
-
-      <div class="row">
-        <button id="cancelImport">Avbryt</button>
-        <button class="primary" id="importButton">Importera</button>
-      </div>
-
-      <p class="muted" id="importMessage"></p>
-    </section>
-
-    <div id="syncBadge" class="syncBadge" role="status" aria-live="polite"></div>
-    <div id="items"></div>
-  </div>
-
-  <div id="ingredientPicker" class="hidden">
-    <section class="panel">
-      <button id="pickerBack">← Tillbaka</button>
-      <h2 id="pickerTitle">Välj ingredienser</h2>
-      <p class="muted">
+<div class="row">
+<button id="cancelImport">Avbryt</button>
+<button class="primary" id="importButton">Importera</button>
+</div>
+<p class="muted" id="importMessage"></p>
+</section>
+<div aria-live="polite" class="syncBadge" id="syncBadge" role="status"></div>
+<div id="items"></div>
+</div>
+<div class="hidden" id="ingredientPicker">
+<section class="panel">
+<button id="pickerBack">← Tillbaka</button>
+<h2 id="pickerTitle">Välj ingredienser</h2>
+<p class="muted">
         Alla är markerade från början. Avmarkera det du redan har hemma,
         eller lägg till en extra vara.
       </p>
-      <div id="pickerItems"></div>
-      <div class="row" style="margin-top:14px">
-        <input id="pickerExtra" placeholder="Lägg till en vara...">
-        <button id="pickerExtraAdd">+</button>
-      </div>
-      <button id="pickerConfirm" class="primary wide" style="margin-top:16px">
+<div id="pickerItems"></div>
+<div class="row" style="margin-top:14px">
+<input id="pickerExtra" placeholder="Lägg till en vara..."/>
+<button id="pickerExtraAdd">+</button>
+</div>
+<button class="primary wide" id="pickerConfirm" style="margin-top:16px">
         Lägg till markerade varor
       </button>
-    </section>
-  </div>
-
-  <div id="weekView" class="hidden">
-    <section class="panel">
-      <h2>Veckans mat</h2>
-      <p class="muted">
+</section>
+</div>
+<div class="hidden" id="weekView">
+<section class="panel">
+<h2>Veckans mat</h2>
+<p class="muted">
         Tryck på en dag för att skriva en maträtt eller välja recept.
       </p>
-      <p class="weekProgress" id="weekProgress" aria-live="polite"></p>
-      <div id="weekDays"></div>
-      <button class="primary wide" id="addWeek" style="margin-top:16px">
+<p aria-live="polite" class="weekProgress" id="weekProgress"></p>
+<div id="weekDays"></div>
+<button class="primary wide" id="addWeek" style="margin-top:16px">
         + Lägg veckans ingredienser i inköpslistan
       </button>
-      <button id="clearWeek" class="danger wide" type="button" style="margin-top:10px">Rensa veckomenyn</button>
-      <p class="muted" id="weekStatus" role="status" aria-live="polite"></p>
-    </section>
-
-  </div>
-
-  <div id="recipesView" class="hidden">
-    <section class="panel">
-      <h2>Recept</h2>
-      <p class="muted">Samla era favoriter och hitta nya maträtter. Recepten kan sedan väljas i veckomenyn.</p>
-      <button id="browseMyRecipes" type="button" class="primary wide"><svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.5-1.5-5.5-1.7-9-1v14c3.5-.7 6.5-.5 9 1 2.5-1.5 5.5-1.7 9-1V6c-3.5-.7-6.5-.5-9 1Z"/><path d="M12 7v14M6 10h3M15 10h3M6 14h3M15 14h3"/></svg><span>Mina recept</span></button>
-      <button id="browseNewRecipes" type="button" class="wide" style="margin-top:10px"><svg class="actionIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Sök nya recept</span></button>
-    </section>
-  </div>
-  <div id="adminView" class="hidden">
-    <section class="panel syncPanel">
-      <h2>☁️ Gemensam inköpslista</h2>
-      <div id="syncStatus" class="syncStatus" role="status" aria-live="polite">Lokal lista. Ingen inloggning krävs.</div>
-      <div id="syncLoggedOut">
-        <label for="syncEmail">Din e-postadress</label>
-        <input id="syncEmail" type="email" autocomplete="email" placeholder="namn@exempel.se">
-        <button id="syncLogin" class="primary">Skicka inloggningskod</button>
-        <div id="syncOtpArea" class="hidden"><label for="syncOtp">Engångskod från mejlet</label><input id="syncOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Ange koden (6–8 siffror)"><button id="syncVerify" class="primary">Logga in med kod</button></div><p class="muted">Läs koden i mejlet och skriv in den här i appen. Inloggningen sparas normalt.</p>
-      </div>
-      <div id="syncLoggedIn" class="hidden">
-        <p class="muted" id="syncAccount"></p>
-        <label for="syncListSelect">Gemensam lista</label>
-        <select id="syncListSelect"></select>
-        <div class="row">
-          <button id="syncCreate" class="primary">Skapa gemensam lista</button>
-          <button id="syncRefresh">Uppdatera</button>
-          <button id="syncLocal">Använd lokal lista</button>
-          <button id="syncLogout">Logga ut</button>
-        </div>
-        <div id="syncOwnerControls" class="hidden" style="margin-top:12px">
-          <h3 id="syncInviteTarget">Dela vald lista</h3>
-          <label for="syncInviteEmail">Lägg till befintlig användare via e-postadress</label>
-          <input id="syncInviteEmail" type="email" placeholder="E-postadress till personen">
-          <button id="syncInvite">Ge tillgång till listan</button>
-          <p class="muted">Personen måste först ha loggat in i Matlistan och bekräftat sin e-postadress. Endast listans ägare kan ge åtkomst.</p>
-        </div>
-        <p class="muted">Inköpslista, recept och veckomeny synkroniseras för den valda gemensamma listan. Befintliga lokala recept förs över första gången om molnlistan saknar recept.</p>
-      </div>
-    </section>
-    <section class="panel">
-      <h2>Butikens områden</h2>
-
-      <p class="muted">
+<button class="danger wide" id="clearWeek" style="margin-top:10px" type="button">Rensa veckomenyn</button>
+<p aria-live="polite" class="muted" id="weekStatus" role="status"></p>
+</section>
+</div>
+<div class="hidden" id="recipesView">
+<section class="panel">
+<h2>Recept</h2>
+<p class="muted">Samla era favoriter och hitta nya maträtter. Recepten kan sedan väljas i veckomenyn.</p>
+<button class="primary wide" id="browseMyRecipes" type="button"><svg aria-hidden="true" class="actionIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 7c-2.5-1.5-5.5-1.7-9-1v14c3.5-.7 6.5-.5 9 1 2.5-1.5 5.5-1.7 9-1V6c-3.5-.7-6.5-.5-9 1Z"></path><path d="M12 7v14M6 10h3M15 10h3M6 14h3M15 14h3"></path></svg><span>Mina recept</span></button>
+<button class="wide" id="browseNewRecipes" style="margin-top:10px" type="button"><svg aria-hidden="true" class="actionIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Sök nya recept</span></button>
+</section>
+</div>
+<div class="hidden" id="adminView">
+<section class="panel syncPanel">
+<h2>☁️ Gemensam inköpslista</h2>
+<div aria-live="polite" class="syncStatus" id="syncStatus" role="status">Lokal lista. Ingen inloggning krävs.</div>
+<div id="syncLoggedOut">
+<label for="syncEmail">Din e-postadress</label>
+<input autocomplete="email" id="syncEmail" placeholder="namn@exempel.se" type="email"/>
+<button class="primary" id="syncLogin">Skicka inloggningskod</button>
+<div class="hidden" id="syncOtpArea"><label for="syncOtp">Engångskod från mejlet</label><input autocomplete="one-time-code" id="syncOtp" inputmode="numeric" maxlength="8" placeholder="Ange koden (6–8 siffror)" type="text"/><button class="primary" id="syncVerify">Logga in med kod</button></div><p class="muted">Läs koden i mejlet och skriv in den här i appen. Inloggningen sparas normalt.</p>
+</div>
+<div class="hidden" id="syncLoggedIn">
+<p class="muted" id="syncAccount"></p>
+<label for="syncListSelect">Gemensam lista</label>
+<select id="syncListSelect"></select>
+<div class="row">
+<button class="primary" id="syncCreate">Skapa gemensam lista</button>
+<button id="syncRefresh">Uppdatera</button>
+<button id="syncLocal">Använd lokal lista</button>
+<button id="syncLogout">Logga ut</button>
+</div>
+<div class="hidden" id="syncOwnerControls" style="margin-top:12px">
+<h3 id="syncInviteTarget">Dela vald lista</h3>
+<label for="syncInviteEmail">Lägg till befintlig användare via e-postadress</label>
+<input id="syncInviteEmail" placeholder="E-postadress till personen" type="email"/>
+<button id="syncInvite">Ge tillgång till listan</button>
+<p class="muted">Personen måste först ha loggat in i Matlistan och bekräftat sin e-postadress. Endast listans ägare kan ge åtkomst.</p>
+</div>
+<p class="muted">Inköpslista, recept och veckomeny synkroniseras för den valda gemensamma listan. Befintliga lokala recept förs över första gången om molnlistan saknar recept.</p>
+</div>
+</section>
+<section class="panel">
+<h2>Butikens områden</h2>
+<p class="muted">
         Håll in ett område innan du drar det till den ordning
         du går genom butiken. Alla områden visas här, även tomma.
       </p>
-
-      <div class="route" id="route"></div>
-
-      <button id="addZone" class="primary" style="margin-top:12px">
+<div class="route" id="route"></div>
+<button class="primary" id="addZone" style="margin-top:12px">
         + Nytt område
       </button>
-
-      <div class="editor hidden" id="zoneEditor">
-        <h3>Redigera område</h3>
-
-        <label for="zoneName">Namn</label>
-        <input id="zoneName" type="text">
-
-        <label for="zoneOrder">Ordning (1 = först)</label>
-        <input id="zoneOrder" type="number" min="1" max="999">
-
-        <div class="row" style="margin-top:12px">
-          <button id="saveZone" class="primary">Spara</button>
-          <button id="removeZone" class="danger">Ta bort</button>
-        </div>
-      </div>
-
-      <h3 style="margin-top:24px">Butikskarta (valfri)</h3>
-
-      <p class="muted">
+<div class="editor hidden" id="zoneEditor">
+<h3>Redigera område</h3>
+<label for="zoneName">Namn</label>
+<input id="zoneName" type="text"/>
+<label for="zoneOrder">Ordning (1 = först)</label>
+<input id="zoneOrder" max="999" min="1" type="number"/>
+<div class="row" style="margin-top:12px">
+<button class="primary" id="saveZone">Spara</button>
+<button class="danger" id="removeZone">Ta bort</button>
+</div>
+</div>
+<h3 style="margin-top:24px">Butikskarta (valfri)</h3>
+<p class="muted">
         Dra och ändra storlek på områden.
         Tryck på ett område för att redigera det.
       </p>
-
-      <div class="map" id="map"></div>
-
-      <div class="backup">
-        <h3>Säkerhetskopia</h3>
-
-        <p class="muted">
+<div class="map" id="map"></div>
+<div class="backup">
+<h3>Säkerhetskopia</h3>
+<p class="muted">
           Exportera alla varor, kategorier, ordning och butikskarta
           som JSON, eller återställ från en tidigare fil.
         </p>
-
-        <div class="row">
-          <button id="exportJson" class="primary">
+<div class="row">
+<button class="primary" id="exportJson">
             ↓ Exportera JSON
           </button>
-
-          <button id="importJson">
+<button id="importJson">
             ↑ Återställ JSON
           </button>
-
-          <input class="hidden" type="file" id="backupFile"
-            accept=".json,application/json">
-        </div>
-      </div>
-    </section>
-  </div>
+<input accept=".json,application/json" class="hidden" id="backupFile" type="file"/>
+</div>
+</div>
+</section>
+</div>
 </main>
-
-  <!-- Ny11: en gemensam helskärmsvy för alla tre sätten att planera en dag. -->
-  <div id="recipeModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Planera veckodag">
-    <div class="modalHeader"><button id="recipeModalClose" type="button">Klar</button><strong id="recipeModalTitle">Planera dag</strong></div>
-    <nav id="mealModeTabs" class="mealModeTabs" aria-label="Välj sätt att planera">
-      <button type="button" data-mode="name">✏️ Skriv maträtt</button>
-      <button type="button" data-mode="saved">📚 Mina recept</button>
-      <button type="button" data-mode="search">🔎 Sök recept</button>
-    </nav>
-    <div class="recipeModalBody" id="mealModalBody">
-      <section id="mealNameMode" class="mealMode panel hidden">
-        <h3>Vad ska vi äta?</h3>
-        <label for="dayOwnMeal" class="muted">Skriv en maträtt utan recept, till exempel Rester eller Äta ute.</label>
-        <input id="dayOwnMeal" type="text" placeholder="Skriv maträtt" autocomplete="off">
-        <button id="dayOwnSave" class="primary wide" type="button" style="margin-top:12px">Spara maträtt</button>
-        <p id="dayOwnStatus" class="muted" role="status" aria-live="polite"></p>
-        <button id="dayClearMeal" class="wide danger" type="button" style="margin-top:16px">Rensa dagen</button>
-        <button id="daySaveTemporary" class="wide hidden" type="button">⭐ Spara i mina recept</button>
-        <button id="dayViewRecipe" class="wide hidden" type="button">Visa recept</button>
-        <button id="dayFindRecipe" class="hidden" type="button">Välj recept</button>
-      </section>
-      <section id="mealSavedMode" class="mealMode panel hidden">
-        <h3>Mina recept</h3>
-        <input id="recipeSavedSearch" type="search" placeholder="Sök bland mina recept" aria-label="Sök sparade recept" autocomplete="off">
-          <button id="newRecipe" class="primary wide" type="button" style="margin:8px 0 14px">+ Nytt recept</button>
-          <div id="recipeModalSaved"></div>
-      </section>
-      <section id="mealSearchMode" class="mealMode panel hidden">
-        <div class="row recipeSearchRow"><input id="apiRecipeSearch" type="text" placeholder="Sök nya recept" aria-label="Sök recept" autocomplete="off"><button id="apiRecipeSearchButton" class="primary" type="button">Sök</button></div>
-        <p id="apiRecipeStatus" class="muted" aria-live="polite"></p>
-        <div id="apiRecipeResults"></div>
-        <p class="muted">Data från <a href="https://receptapi.se" target="_blank" rel="noopener noreferrer">ReceptAPI</a>.</p>
-      </section>
-              <section id="mealEditorMode" class="mealMode panel hidden">
-      <div id="recipeEditor" class="editor hidden" style="margin-top:16px">
-        <h3 id="recipeHeading">Recept</h3>
-        <label>Receptnamn</label>
-        <input id="recipeName" placeholder="T.ex. Kycklingcurry">
-        <label>Portioner</label>
-        <input id="recipePortions" type="number" min="1" value="4">
-        <label>Tillagning (valfritt)</label>
-        <textarea id="recipeInstructions" placeholder="Så här gör du..."></textarea>
-        <h3>Ingredienser</h3>
-        <p class="muted">
+<!-- Ny11: en gemensam helskärmsvy för alla tre sätten att planera en dag. -->
+<div aria-label="Planera veckodag" aria-modal="true" class="modal hidden" id="recipeModal" role="dialog">
+<div class="modalHeader"><button id="recipeModalClose" type="button">Klar</button><strong id="recipeModalTitle">Planera dag</strong></div>
+<nav aria-label="Välj sätt att planera" class="mealModeTabs" id="mealModeTabs">
+<button data-mode="name" type="button"><svg aria-hidden="true" class="actionIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m4 20 4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"></path><path d="m14.5 7.5 3 3"></path></svg> Skriv maträtt</button>
+<button data-mode="saved" type="button"><svg aria-hidden="true" class="actionIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 7c-2.5-1.5-5.5-1.7-9-1v14c3.5-.7 6.5-.5 9 1 2.5-1.5 5.5-1.7 9-1V6c-3.5-.7-6.5-.5-9 1Z"></path><path d="M12 7v14M6 10h3M15 10h3M6 14h3M15 14h3"></path></svg> Mina recept</button>
+<button data-mode="search" type="button"><svg aria-hidden="true" class="actionIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg> Sök recept</button>
+</nav>
+<div class="recipeModalBody" id="mealModalBody">
+<section class="mealMode panel hidden" id="mealNameMode">
+<h3>Vad ska vi äta?</h3>
+<label class="muted" for="dayOwnMeal">Skriv en maträtt utan recept, till exempel Rester eller Äta ute.</label>
+<input autocomplete="off" id="dayOwnMeal" placeholder="Skriv maträtt" type="text"/>
+<button class="primary wide" id="dayOwnSave" style="margin-top:12px" type="button">Spara maträtt</button>
+<p aria-live="polite" class="muted" id="dayOwnStatus" role="status"></p>
+<button class="wide danger" id="dayClearMeal" style="margin-top:16px" type="button">Rensa dagen</button>
+<button class="wide hidden" id="daySaveTemporary" type="button">⭐ Spara i mina recept</button>
+<button class="wide hidden" id="dayViewRecipe" type="button">Visa recept</button>
+<button class="hidden" id="dayFindRecipe" type="button">Välj recept</button>
+</section>
+<section class="mealMode panel hidden" id="mealSavedMode">
+<h3>Mina recept</h3>
+<input aria-label="Sök sparade recept" autocomplete="off" id="recipeSavedSearch" placeholder="Sök bland mina recept" type="search"/>
+<button class="primary wide" id="newRecipe" style="margin:8px 0 14px" type="button">+ Nytt recept</button>
+<div id="recipeModalSaved"></div>
+</section>
+<section class="mealMode panel hidden" id="mealSearchMode">
+<div class="row recipeSearchRow"><input aria-label="Sök recept" autocomplete="off" id="apiRecipeSearch" placeholder="Sök nya recept" type="text"/><button class="primary" id="apiRecipeSearchButton" type="button">Sök</button></div>
+<p aria-live="polite" class="muted" id="apiRecipeStatus"></p>
+<div id="apiRecipeResults"></div>
+<p class="muted">Data från <a href="https://receptapi.se" rel="noopener noreferrer" target="_blank">ReceptAPI</a>.</p>
+</section>
+<section class="mealMode panel hidden" id="mealEditorMode">
+<div class="editor hidden" id="recipeEditor" style="margin-top:16px">
+<h3 id="recipeHeading">Recept</h3>
+<label>Receptnamn</label>
+<input id="recipeName" placeholder="T.ex. Kycklingcurry"/>
+<label>Portioner</label>
+<input id="recipePortions" min="1" type="number" value="4"/>
+<label>Tillagning (valfritt)</label>
+<textarea id="recipeInstructions" placeholder="Så här gör du..."></textarea>
+<h3>Ingredienser</h3>
+<p class="muted">
           Mängd och enhet är valfria. Varans namn används i inköpslistan.
         </p>
-        <div id="ingredientRows"></div>
-        <button id="addIngredient">+ Ingrediens</button>
-        <div class="row" style="margin-top:16px">
-          <button id="cancelRecipe">Avbryt</button>
-          <button id="saveRecipe" class="primary">Spara recept</button>
-        </div>
-      </div>
-
-        </section>
-        <section id="mealDetailMode" class="mealMode hidden">
-        <button id="mealDetailBack" type="button">← Tillbaka</button>
-        <div id="apiRecipeDetail" class="hidden"></div>
-      </section>
-    </div>
-  </div>
-<div id="undoToast" class="undoToast hidden" role="status" aria-live="polite"><span id="undoText"></span><button id="undoButton">Ångra</button></div>
-
-<div id="addModal" class="modal hidden"
-     role="dialog" aria-modal="true"
-     aria-label="Lägg till vara">
-
-  <div class="modalHeader">
-    <button id="closeAdd">Klar</button>
-
-    <div class="addSearchWrap">
-      <input id="addSearch" type="text"
-        placeholder="Hitta eller lägg till"
-        autocomplete="off"
-        aria-label="Sök bland varor">
-      <button id="clearSearch" type="button" aria-label="Rensa sökning">×</button>
-    </div>
-    <button class="primary" id="addTyped" type="button">+ Lägg till</button>
-  </div>
-
-  <div class="modalHint">
+<div id="ingredientRows"></div>
+<button id="addIngredient">+ Ingrediens</button>
+<div class="row" style="margin-top:16px">
+<button id="cancelRecipe">Avbryt</button>
+<button class="primary" id="saveRecipe">Spara recept</button>
+</div>
+</div>
+</section>
+<section class="mealMode hidden" id="mealDetailMode">
+<button id="mealDetailBack" type="button">← Tillbaka</button>
+<div class="hidden" id="apiRecipeDetail"></div>
+</section>
+</div>
+</div>
+<div aria-live="polite" class="undoToast hidden" id="undoToast" role="status"><span id="undoText"></span><button id="undoButton">Ångra</button></div>
+<div aria-label="Lägg till vara" aria-modal="true" class="modal hidden" id="addModal" role="dialog">
+<div class="modalHeader">
+<button id="closeAdd">Klar</button>
+<div class="addSearchWrap">
+<input aria-label="Sök bland varor" autocomplete="off" id="addSearch" placeholder="Hitta eller lägg till" type="text"/>
+<button aria-label="Rensa sökning" id="clearSearch" type="button">×</button>
+</div>
+<button class="primary" id="addTyped" type="button">+ Lägg till</button>
+</div>
+<div class="modalHint">
     Lägg till flera varor i följd. Tryck Klar när du är färdig.
     Enter lägger till exakt det du skrivit.
     Papperskorgen tar bort varan ur biblioteket.
   </div>
-
-  <div class="modalList" id="libraryList"></div>
-
+<div class="modalList" id="libraryList"></div>
 </div>
-
-<dialog id="editDialog" class="editDialog">
-  <h2>Redigera vara</h2>
-
-  <label for="editName">Namn</label>
-  <input id="editName" type="text">
-
-  <label for="editCategory">Butiksområde</label>
-  <select id="editCategory"></select>
-
-  <p class="muted">
+<dialog class="editDialog" id="editDialog">
+<h2>Redigera vara</h2>
+<label for="editName">Namn</label>
+<input id="editName" type="text"/>
+<label for="editCategory">Butiksområde</label>
+<select id="editCategory"></select>
+<p class="muted">
     Kategorin sparas till nästa gång.
   </p>
-
-  <div class="row" style="justify-content:space-between;margin-top:20px">
-    <button class="danger" id="deleteItem">Ta bort</button>
-
-    <div class="row">
-      <button id="cancelEdit">Avbryt</button>
-      <button class="primary" id="saveEdit">Spara</button>
-    </div>
-  </div>
+<div class="row" style="justify-content:space-between;margin-top:20px">
+<button class="danger" id="deleteItem">Ta bort</button>
+<div class="row">
+<button id="cancelEdit">Avbryt</button>
+<button class="primary" id="saveEdit">Spara</button>
+</div>
+</div>
 </dialog>
-
+<div class="infoOverlay hidden" id="infoOverlay" role="presentation">
+<section aria-labelledby="infoTitle" aria-modal="true" class="infoSheet" role="dialog" tabindex="-1">
+<div aria-hidden="true" class="infoGrab"></div>
+<div class="infoSheetTop"><h2 id="infoTitle">Så fungerar Matlistan</h2><button aria-label="Stäng information" class="infoClose" id="closeInfo" type="button">×</button></div>
+<div class="infoFeature"><span aria-hidden="true" class="infoFeatureIcon"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m3 4 2 2h2l2.2 9.2a2 2 0 0 0 2 1.5h8.4a2 2 0 0 0 2-1.5L23 8H7"></path><circle cx="11" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle></svg></span><div><strong>Handla</strong><p>Lägg till, bocka av eller importera varor. Ordna kategorierna efter din butik.</p></div></div>
+<div class="infoFeature"><span aria-hidden="true" class="infoFeatureIcon"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-2a6 6 0 0 1 12 0v2"></path><path d="M17 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"></path></svg></span><div><strong>Delad lista</strong><p>Logga in under Admin och välj en gemensam lista för att synka mellan enheter.</p></div></div>
+<div class="infoFeature"><span aria-hidden="true" class="infoFeatureIcon"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg></span><div><strong>Veckan</strong><p>Planera måltider för veckans dagar och lägg ingredienser i inköpslistan.</p></div></div>
+<div class="infoFeature"><span aria-hidden="true" class="infoFeatureIcon"><svg aria-hidden="true" class="navIcon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 7c-2.5-1.5-5.5-1.7-9-1v14c3.5-.7 6.5-.5 9 1 2.5-1.5 5.5-1.7 9-1V6c-3.5-.7-6.5-.5-9 1Z"></path><path d="M12 7v14M6 10h3M15 10h3M6 14h3M15 14h3"></path></svg></span><div><strong>Recept</strong><p>Spara egna recept, sök nya och välj vilka ingredienser du vill handla.</p></div></div>
+<div class="infoFooter"><strong>En del av SURMI LAB</strong>Think big. Ship small. Learn fast.</div>
+</section>
+</div>
 <script>
 (() => {
 'use strict';
@@ -3202,6 +3194,16 @@ $('backupFile').addEventListener('change',async e => {
   }
 });
 
+
+  // Informationspanelen påverkar inte inköpslistans data eller synkronisering.
+  const infoOverlay=$('infoOverlay'),infoTrigger=$('openInfo'),infoClose=$('closeInfo');
+  let infoPreviousFocus=null;
+  function showInfo(){infoPreviousFocus=document.activeElement;infoOverlay.classList.remove('hidden');document.body.classList.add('infoOpen');infoClose.focus();}
+  function hideInfo(){infoOverlay.classList.add('hidden');document.body.classList.remove('infoOpen');infoPreviousFocus?.focus();}
+  infoTrigger.addEventListener('click',showInfo);
+  infoClose.addEventListener('click',hideInfo);
+  infoOverlay.addEventListener('click',e=>{if(e.target===infoOverlay)hideInfo();});
+  document.addEventListener('keydown',e=>{if(infoOverlay.classList.contains('hidden'))return;if(e.key==='Escape')hideInfo();if(e.key==='Tab'){const focusables=[infoClose];e.preventDefault();focusables[0].focus();}});
 ensureMeals();
 renderList();
 cloudInit();
