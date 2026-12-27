@@ -261,6 +261,27 @@
   .hero .signature { transform: translateY(15px) !important; }
   .hero .hero-scroll { transform: translateY(-12px) !important; }
 }
+
+/* Consistent mobile signature anchor in Safari and Chrome. */
+@media (max-width:650px) {
+  .hero { position:relative; }
+  .hero > .signature {
+    position:absolute !important;
+    left:58% !important;
+    right:3% !important;
+    bottom:70px !important;
+    top:auto !important;
+    margin:0 !important;
+    transform:none !important;
+    text-align:left !important;
+    width:auto !important;
+    max-width:none !important;
+  }
+  .hero > .hero-scroll {
+    bottom:12px !important;
+    transform:none !important;
+  }
+}
 </style><script defer="" src="/js/navigation.js?v=2"></script></head><body><div id="site-navigation"><a href="/">SURMI.SE · Home</a></div><main class="wrap" id="top"><header class="hero"><div class="hero-content"><span class="eyebrow"><span class="hero-eyebrow-desktop">Business · Tech · Change</span><span class="hero-eyebrow-mobile">Business · Tech · Change</span></span><h1 class="hero-title-desktop">I turn complexity<br/>into <span>clarity</span>.</h1><h1 class="hero-title-mobile">I turn complexity<br/>into <span>clarity</span>.</h1><p class="hero-lead hero-lead-desktop">I challenge assumptions, connect business with technical reality, and turn insight into practical progress.</p><p class="hero-lead hero-lead-mobile">I challenge assumptions, connect business with technical reality, and turn insight into practical progress.</p><div class="chips"><span class="chip-business">Business architecture</span><span class="chip-technology">Technology &amp; integration</span><span class="chip-process">Customer journeys &amp; processes</span><span class="chip-requirements">Requirements &amp; solution design</span><span class="chip-data">Data-driven decisions</span><span class="chip-ai">AI-enabled change</span></div></div><div class="hero-profile"><div class="profile-photo"><img alt="Portrait of Pontus Johansson" src="./profile12.png"/></div><div class="role-card"><small>Pontus Johansson</small><strong>Business Architect</strong></div></div><div class="signature">Think big. Ship small. Learn fast.<i></i></div><a aria-label="Scroll to About" class="hero-scroll" href="#about"><span aria-hidden="true"></span></a></header><section aria-label="About Pontus and how I create value" class="s11-story" id="about">
 <div class="s11-intro"><div class="s11-index">ABOUT ME</div><h2>See the whole.<br/><em>Make progress practical.</em></h2><p>I'm curious by default and practical by choice. I like understanding how things really work, questioning what we think we know and finding the connections others might miss.</p></div>
 <div class="s11-connect"><div class="s11-index">WHAT I BRING</div><h2>Understanding is good.<br/><em>Connecting is better.</em></h2><p>I connect business architecture, technology and data to make complex decisions clearer and turn insight into progress people can use.</p><div class="s11-lenses"><article class="s11-lens"><span class="s11-num">01</span><span class="s12-icon">▱</span><div class="s11-lens-copy"><h3>Business architecture</h3><p>Customer journeys, processes, capabilities and information models that make business knowledge usable.</p></div></article><article class="s11-lens"><span class="s11-num">02</span><span class="s12-icon">⌘</span><div class="s11-lens-copy"><h3>Technology, data &amp; solution thinking</h3><p>Integrations, APIs, information flows and data analysis, grounded in software engineering experience.</p></div></article><article class="s11-lens"><span class="s11-num">03</span><span class="s12-icon">✦</span><div class="s11-lens-copy"><h3>Transformation &amp; AI</h3><p>Combining business understanding, technology and AI to explore better ways of working, test ideas and make change practical.</p></div></article></div></div>
