@@ -592,7 +592,7 @@ h2 {
   padding:32px 46px;
   background:var(--accent);
   color:#fff;
-  border-radius:18px
+  border-radius:0px
 }
 .contact .kicker {
   color:#fff
