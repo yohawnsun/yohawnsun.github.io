@@ -1671,7 +1671,7 @@ with a modest, consistent light separation. */
   /* Move the complete name / role / pink underline group together:
   25px left, 15px down relative to the original desktop position. */
   .hero .role-card {
-    right: 51px;
+    right: 200px;
     top: 351px;
   }
 }
