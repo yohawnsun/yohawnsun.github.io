@@ -711,7 +711,10 @@ header{padding-top:12px;padding-bottom:12px}
 .hero h1{font-size:clamp(31px,8vw,46px);margin:4px 0 8px}
 .eyebrow{font-size:9px}
 main{padding-top:9px;padding-bottom:18px}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0;padding:7px max(9px,calc((100vw - 860px)/2)) calc(8px + env(safe-area-inset-bottom,0px));background:rgba(248,251,251,.98);border-top:1px solid #d7e3e4;box-shadow:0 -5px 22px #12343b12}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0;
+     padding: 7px 9px calc(8px + env(safe-area-inset-bottom, 0px));
+      
+      background:rgba(248,251,251,.98);border-top:1px solid #d7e3e4;box-shadow:0 -5px 22px #12343b12}
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;border-radius:11px;padding:7px 3px!important;min-height:52px;font-size:12px!important;font-weight:700;line-height:1.1;color:#4d7278}
 .tabs button span:first-child{font-size:20px;line-height:1.2}
 .tabs button[aria-selected=true]{background:#dceeee;color:#075d69}
