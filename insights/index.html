@@ -54,6 +54,17 @@
 @media(hover:hover){.insights-card:hover{transform:translateY(-3px);box-shadow:0 16px 35px #19334616}}
 @media(max-width:720px){.insights-cardbody p:not(.insights-meta){min-height:0}}
 @media(prefers-reduced-motion:reduce){.insights-card{transition:none}}
+
+  /* Insights desktop frame: align the coloured sections with the shared navigation. */
+  @media (min-width: 1156px) {
+    .insights-page > .insights-hero,
+    .insights-page > .insights-outro,
+    body > .insights-footer {
+      width: min(1180px, calc(100% - 44px));
+      margin-inline: auto;
+    }
+  }
+  /* Tablet and phone retain the existing full-width sections. */
 </style>
 <script defer="" src="/js/navigation.js?v=2"></script></head>
 <body>
