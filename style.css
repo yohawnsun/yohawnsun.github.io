@@ -2180,6 +2180,24 @@ original style.css remains authoritative */
   font-size:15px;
   font-weight:800
 }
+.s11-cv-link {
+  margin-top: 12px;
+  padding-top: 24px;
+  border-top: 1px solid #d7e2e8;
+}
+
+.s11-cv-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #00818c;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+
+
 .s11-motion .s11-principle:not(.s11-visible) {
   opacity:.15;
   transform:translateY(20px)
