@@ -1,4 +1,5 @@
 
+test
 JSON-import
 Appen accepterar både en lista med bus och en uppdelad fil. Ett enskilt bus kan exempelvis se ut så här:
 Viktigt: JSON-importen lägger till bus i den kategori som anges i filen. Saknas kategori hamnar buset i den kategori som är aktiv i appen.
