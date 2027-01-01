@@ -21,6 +21,24 @@
 <link href="/apple-touch-icon.png?v=3" rel="apple-touch-icon"/>
 <link href="./style.css" rel="stylesheet"/>
 <script defer="" src="/js/navigation.js?v=2"></script>
+<style>
+/* SURMI LAB: three equal cards, keeping the original illustrations intact. */
+#lab .lab-teaser-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.7vw,22px)}
+#lab .lab-teaser-card{min-width:0}
+#lab .lab-teaser-wallet .lab-wallet-dot{color:#d5a56e}
+#lab .lab-ui-wallet{background:linear-gradient(150deg,#32271f,#201d1b);border:1px solid #74563e;display:flex;flex-direction:column;gap:9px;padding:15px;color:#e6c79d;overflow:hidden}
+#lab .lab-wallet-head{display:flex;align-items:center;gap:8px;height:22px}
+#lab .lab-wallet-symbol{display:grid;place-items:center;width:26px;height:22px;border:1.5px solid #c59b6a;border-radius:6px;font-size:19px;line-height:1}
+#lab .lab-wallet-head i{display:block;width:39%;height:5px;background:#a47d58;border-radius:9px;opacity:.8}
+#lab .lab-wallet-head b{margin-left:auto;width:7px;height:7px;background:#e98ba9;border-radius:50%}
+#lab .lab-wallet-balance{background:#4a382c;border-radius:9px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#lab .lab-wallet-balance i{width:38%;height:5px;background:#c1a083;border-radius:5px;opacity:.8}
+#lab .lab-wallet-balance strong{width:31%;height:12px;background:#efd3ab;border-radius:4px}
+#lab .lab-wallet-line{display:flex;align-items:center;justify-content:space-between;padding:0 4px;gap:12px}
+#lab .lab-wallet-line span{width:51%;height:5px;border-radius:4px;background:#937660}
+#lab .lab-wallet-line i{width:23%;height:6px;border-radius:4px;background:#d4ad7c}
+@media(max-width:760px){#lab .lab-teaser-cards{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="site-navigation"><a href="/">SURMI.SE · Home</a>
@@ -182,6 +200,13 @@
 </div>
 <div class="lab-ui-tiles"><span>🎁<i></i></span><span>▤<i></i></span><span>▱<i></i></span>
 </div>
+</div></a><a aria-label="Explore Plånboken in SURMI LAB" class="lab-teaser-card lab-teaser-wallet" href="/lab/">
+<div class="lab-card-copy"><h3>Plånboken<span class="lab-wallet-dot">.</span></h3><p>Make everyday finances easier to understand.</p></div>
+<div aria-hidden="true" class="lab-ui lab-ui-wallet">
+  <div class="lab-wallet-head"><span class="lab-wallet-symbol">▱</span><i></i><b></b></div>
+  <div class="lab-wallet-balance"><i></i><strong></strong></div>
+  <div class="lab-wallet-line"><span></span><i></i></div>
+  <div class="lab-wallet-line"><span></span><i></i></div>
 </div></a>
 </div><a class="lab-explore" href="/lab/">Explore the LAB <span aria-hidden="true">↗</span></a>
 </div>
